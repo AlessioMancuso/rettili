@@ -10,24 +10,21 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <!-- Configurazione App Mobile PWA (iPhone & Android) -->
+  <!-- Collegamento Diretto ai File Reali PWA (manifest.json & Icona iOS) -->
   <meta name="theme-color" id="meta-theme-color" content="#05120E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ReptileCare" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="ReptileCare" />
-  <link id="pwa-manifest-link" rel="manifest" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%2305120E'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%2310B981' fill-opacity='0.18' stroke='%2334D399' stroke-width='14'/%3E%3Ctext x='256' y='315' font-size='220' text-anchor='middle'%3E%F0%9F%A6%8E%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* =======================================================================
-       VARIABILI TEMA SCURO & CHIARO + AMBIENTI (FORESTA, DESERTO, SERRA)
-       ======================================================================= */
     :root, [data-theme="dark"] {
       --bg-base: #05120E;
       --bg-grad-1: rgba(16, 185, 129, 0.20);
@@ -74,7 +71,6 @@
       --pill-idle-hover: rgba(16, 185, 129, 0.16);
     }
 
-    /* TEMA AMBIENTE PAGINA 1: FORESTA (JACK) */
     html[data-theme="dark"] body.env-forest {
       --bg-base: #04130D;
       --bg-grad-1: rgba(16, 185, 129, 0.28);
@@ -90,7 +86,6 @@
       --accent-main: #059669;
     }
 
-    /* TEMA AMBIENTE PAGINA 2: DESERTO (REX) */
     html[data-theme="dark"] body.env-desert {
       --bg-base: #150E08;
       --bg-grad-1: rgba(245, 158, 11, 0.26);
@@ -224,9 +219,7 @@
 </head>
 <body class="min-h-screen flex flex-col relative env-home">
 
-  <!-- ===================================================================== -->
-  <!-- TOAST DI CONFERMA (POSIZIONATO SOPRA LA BOTTOM BAR)                   -->
-  <!-- ===================================================================== -->
+  <!-- TOAST DI CONFERMA -->
   <div id="toast-banner" class="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
     <div class="botanical-card px-4 py-2.5 rounded-full border border-emerald-400/50 shadow-2xl flex items-center gap-2 text-xs font-bold text-theme-main">
       <span id="toast-icon">🌿</span>
@@ -234,11 +227,8 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- DECORAZIONE AMBIENTE DINAMICA (FORESTA vs DESERTO)                    -->
-  <!-- ===================================================================== -->
+  <!-- DECORAZIONE AMBIENTE DINAMICA -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <!-- Fronde Foresta / Botanica -->
     <div id="bg-decor-forest">
       <svg class="animate-canopy-left absolute -top-6 -left-8 w-64 h-64 sm:w-80 sm:h-80" style="color: var(--watermark-color);" viewBox="0 0 260 260" fill="none">
         <path d="M12 10 C 65 45, 125 105, 195 195" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -247,9 +237,6 @@
         <path d="M78 72 C 112 54, 148 58, 166 74 C 138 82, 106 80, 78 72 Z" fill="currentColor"/>
         <path d="M102 98 C 138 80, 174 84, 192 100 C 164 108, 132 106, 102 98 Z" fill="currentColor"/>
         <path d="M126 125 C 160 108, 192 112, 208 126 C 182 134, 152 132, 126 125 Z" fill="currentColor"/>
-        <path d="M26 42 C 12 72, 16 102, 28 118 C 36 94, 34 68, 26 42 Z" fill="currentColor"/>
-        <path d="M46 64 C 30 98, 34 132, 48 150 C 56 122, 54 92, 46 64 Z" fill="currentColor"/>
-        <path d="M68 88 C 50 124, 54 162, 70 182 C 78 150, 76 118, 68 88 Z" fill="currentColor"/>
       </svg>
       <svg class="animate-canopy-right absolute bottom-12 -right-10 w-72 h-72 sm:w-96 sm:h-96" style="color: var(--watermark-color);" viewBox="0 0 300 300" fill="none">
         <path d="M285 285 C 215 235, 155 170, 95 85" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -258,7 +245,6 @@
       </svg>
     </div>
 
-    <!-- Dune & Sole Deserto -->
     <div id="bg-decor-desert" class="hidden">
       <svg class="absolute -top-8 -left-8 w-72 h-72" style="color: var(--watermark-color);" viewBox="0 0 240 240" fill="none">
         <circle cx="55" cy="55" r="46" fill="currentColor"/>
@@ -270,9 +256,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODALE GUIDA INSTALLAZIONE PWA SU IPHONE / ANDROID                    -->
-  <!-- ===================================================================== -->
+  <!-- MODALE GUIDA INSTALLAZIONE PWA -->
   <div id="pwa-install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
     <div class="botanical-card max-w-md w-full rounded-3xl overflow-hidden border border-emerald-500/35">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
@@ -287,23 +271,21 @@
           <h4 class="font-extrabold text-theme-main">🍎 Su iPhone / iPad (Safari)</h4>
           <p>1. Tocca il tasto <strong>Condividi</strong> (quadrato con freccia in su) in basso su Safari.</p>
           <p>2. Scorri e tocca <strong>"Aggiungi alla schermata Home"</strong>.</p>
-          <p>3. Apri l'app dall'icona sulla Home per attivare le notifiche PWA a schermo intero.</p>
+          <p>3. Apri l'app dall'icona sulla Home per usarla a schermo intero anche offline.</p>
         </div>
         <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1">
           <h4 class="font-extrabold text-theme-main">🤖 Su Android (Chrome)</h4>
           <p>Tocca i <strong>3 puntini ⋮</strong> in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</p>
         </div>
         <div class="flex items-center justify-between pt-1">
-          <span id="sw-status-badge" class="text-[11px] font-bold text-emerald-500">Service Worker: Attivo ✓</span>
+          <span id="sw-status-badge" class="text-[11px] font-bold text-emerald-500">Verifica Service Worker...</span>
           <button type="button" onclick="closePwaModal()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold cursor-pointer">Ho capito</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODALE SCHEDA DI ALLEVAMENTO (JACK O REX)                             -->
-  <!-- ===================================================================== -->
+  <!-- MODALE SCHEDA DI ALLEVAMENTO -->
   <div id="caresheet-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/35">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
@@ -317,9 +299,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODALE MODIFICA RETTILE (DIETA & ORARIO PROMEMORIA)                   -->
-  <!-- ===================================================================== -->
+  <!-- MODALE MODIFICA RETTILE -->
   <div id="reptile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/40">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
@@ -387,9 +367,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODALE MODIFICA / AGGIUNGI PIANTA (FREQUENZA, ACQUA & ORARIO)         -->
-  <!-- ===================================================================== -->
+  <!-- MODALE MODIFICA / AGGIUNGI PIANTA -->
   <div id="plant-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-400/40">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
@@ -468,9 +446,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- HEADER SUPERIORE PULITO (SOLO TITOLO, PWA & TEMA CHIARO/SCURO)         -->
-  <!-- ===================================================================== -->
+  <!-- HEADER SUPERIORE PULITO -->
   <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-emerald-500/15 transition-colors duration-300" style="background-color: var(--header-bg);">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -509,12 +485,10 @@
 
   <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-4 py-4 space-y-5">
 
-    <!-- =================================================================== -->
-    <!-- PAGINA 0: HOME SEMPLICE, ORDINATA & ORARI PROMEMORIA                -->
-    <!-- =================================================================== -->
+    <!-- PAGINA 0: HOME -->
     <section id="page-home" class="space-y-5">
 
-      <!-- 1. ANELLO TELEMETRIA GIORNALIERA -->
+      <!-- ANELLO TELEMETRIA GIORNALIERA -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4">
         <div class="space-y-1 min-w-0">
           <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Riepilogo Giornaliero</span>
@@ -541,7 +515,7 @@
         </div>
       </div>
 
-      <!-- 2. ACCESSO RAPIDO AI 3 TERRARI -->
+      <!-- ACCESSO RAPIDO AI 3 TERRARI -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted px-1">I Tuoi 3 Terrari</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -574,13 +548,13 @@
         </div>
       </div>
 
-      <!-- 3. COSA FARE OGGI IN BREVE (ACQUA + PASTI DEL GIORNO) -->
+      <!-- COSA FARE OGGI IN BREVE -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted px-1">Attività di Oggi</h3>
         <div id="home-today-checklist" class="space-y-2.5"></div>
       </div>
 
-      <!-- 4. ORARI PROMEMORIA PERSONALIZZABILI (RETTILI E PIANTE) -->
+      <!-- ORARI PROMEMORIA PERSONALIZZABILI -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div>
@@ -619,9 +593,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- PAGINA 1: TERRARIO 1 — JACK (CAMALEONTE + PALMA DI BAMBÙ)           -->
-    <!-- =================================================================== -->
+    <!-- PAGINA 1: TERRARIO 1 — JACK -->
     <section id="page-jack" class="hidden space-y-5">
 
       <div class="flex items-center justify-between gap-3">
@@ -639,7 +611,6 @@
         </button>
       </div>
 
-      <!-- ICONA GRANDE STILIZZATA TERRARIO IN ALTEZZA (90 x 40 x 150 cm) -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-emerald-500/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-emerald-500 flex items-center gap-1.5">🌿 Sviluppo Verticale</span>
@@ -656,13 +627,11 @@
             <line x1="58" y1="362" x2="278" y2="362" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
             <text x="168" y="375" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">90 cm L × 40 cm P</text>
 
-            <!-- Barra LED Lunga Fredda 6500K -->
             <rect x="64" y="26" width="136" height="14" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
             <rect x="70" y="36" width="124" height="4" rx="2" fill="#E0F2FE"/>
             <polygon class="animate-lamp-beam" points="70,40 194,40 215,175 58,175" fill="url(#coldLedGrad)"/>
             <text x="132" y="18" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">LED LUNGA FREDDA 6500K</text>
 
-            <!-- Cupola Lampada Spot Calda -->
             <path d="M214 42 C 214 22, 266 22, 266 42 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
             <ellipse cx="240" cy="43" rx="20" ry="4" fill="#FDE68A"/>
             <polygon class="animate-lamp-beam" points="222,45 258,45 276,170 196,170" fill="url(#warmSpotGrad)"/>
@@ -677,7 +646,6 @@
             <path d="M62 245 C 125 220, 185 165, 274 125" stroke="#78350F" stroke-width="9" stroke-linecap="round"/>
             <path d="M145 202 C 165 170, 195 145, 225 105" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
 
-            <!-- Palma di Bambù -->
             <g transform="translate(82, 165)">
               <path d="M35 152 Q 30 95, 24 45" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
               <path d="M44 152 Q 48 90, 56 38" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
@@ -690,7 +658,6 @@
               <path d="M42 64 C 66 56, 80 68, 86 84 C 72 74, 56 68, 42 64 Z" fill="#10B981"/>
             </g>
 
-            <!-- Camaleonte Jack -->
             <g transform="translate(188, 128)">
               <path d="M46 28 C 62 28, 66 42, 54 45 C 46 47, 44 39, 50 37" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
               <path d="M14 26 C 16 12, 38 10, 48 26 C 38 32, 22 32, 14 26 Z" fill="#10B981"/>
@@ -717,7 +684,6 @@
         </div>
       </div>
 
-      <!-- PALMA DI BAMBÙ -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">🌴 Pianta nel Terrario · Palma di Bambù</h3>
@@ -726,7 +692,6 @@
         <div id="jack-plant-container"></div>
       </div>
 
-      <!-- DATI & DIETA DI JACK -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">🦎 Dati & Dieta di Jack</h3>
@@ -736,9 +701,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- PAGINA 2: TERRARIO 2 — REX (POGONA · TEMA DESERTO)                  -->
-    <!-- =================================================================== -->
+    <!-- PAGINA 2: TERRARIO 2 — REX -->
     <section id="page-rex" class="hidden space-y-5">
 
       <div class="flex items-center justify-between gap-3">
@@ -756,7 +719,6 @@
         </button>
       </div>
 
-      <!-- ICONA GRANDE STILIZZATA TERRARIO IN LARGHEZZA (90 x 60 x 60 cm) -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-amber-500/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-amber-500 flex items-center gap-1.5">☀️ Sviluppo Orizzontale</span>
@@ -817,7 +779,6 @@
         </div>
       </div>
 
-      <!-- DATI & DIETA DI REX -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-500">🐉 Dati & Dieta di Rex</h3>
@@ -827,9 +788,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- PAGINA 3: TERRARIO 3 — PIANTE (40 x 40 x 60 cm)                     -->
-    <!-- =================================================================== -->
+    <!-- PAGINA 3: TERRARIO 3 — PIANTE -->
     <section id="page-plants" class="hidden space-y-5">
 
       <div class="flex items-center justify-between gap-3">
@@ -849,7 +808,6 @@
       <!-- PULSANTE INTELLIGENTE: IRRIGA SOLO LE PIANTE IN SCADENZA OGGI -->
       <div id="water-due-today-banner"></div>
 
-      <!-- ICONA GRANDE STILIZZATA TERRARIO PIANTE IN ALTEZZA (40 x 40 x 60 cm) -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-sky-400/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-sky-500 flex items-center gap-1.5">💡 Serra Compatta in Altezza</span>
@@ -866,7 +824,6 @@
             <line x1="65" y1="270" x2="215" y2="270" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
             <text x="140" y="284" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">40 × 40 cm</text>
 
-            <!-- Piccola Lampada Bianca LED Superiore -->
             <rect x="104" y="24" width="72" height="15" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>
             <rect x="114" y="36" width="52" height="4" rx="2" fill="#FFFFFF"/>
             <polygon class="animate-lamp-beam" points="114,40 166,40 198,175 82,175" fill="url(#plantWhiteLampGrad)"/>
@@ -876,17 +833,14 @@
             <rect x="67" y="236" width="146" height="16" rx="4" fill="#44403C"/>
             <path d="M67 218 Q 140 212, 213 218 L 213 238 L 67 238 Z" fill="#291D16"/>
 
-            <!-- Olmo Cinese -->
             <path d="M168 218 Q 164 175, 172 140" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
             <ellipse cx="172" cy="134" rx="26" ry="15" fill="#15803D"/>
             <ellipse cx="162" cy="126" rx="18" ry="11" fill="#22C55E"/>
 
-            <!-- Falangio & Asparagina -->
             <path d="M102 218 C 82 185, 76 160, 84 142 C 94 162, 100 188, 102 218 Z" fill="#34D399"/>
             <path d="M104 218 C 102 180, 114 152, 128 140 C 122 166, 112 192, 104 218 Z" fill="#10B981"/>
             <path d="M100 218 C 86 196, 72 186, 68 176 C 82 184, 92 200, 100 218 Z" fill="#6EE7B7"/>
 
-            <!-- Goeppertia & Pianta del Mosaico -->
             <ellipse cx="132" cy="198" rx="14" ry="9" transform="rotate(-20 132 198)" fill="#059669"/>
             <ellipse cx="148" cy="202" rx="13" ry="8" transform="rotate(20 148 202)" fill="#34D399"/>
             <circle cx="116" cy="208" r="7" fill="#10B981"/>
@@ -902,7 +856,6 @@
         </div>
       </div>
 
-      <!-- SEZIONI DEDICATE PER OGNI TIPOLOGIA DI PIANTA -->
       <div class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-500">🌿 Tipologie di Piante (Frequenza Individuale)</h3>
@@ -914,9 +867,7 @@
 
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- BOTTOM NAVIGATION BAR FISSA IN BASSO (STILE APP MOBILE)               -->
-  <!-- ===================================================================== -->
+  <!-- BOTTOM NAVIGATION BAR FISSA IN BASSO -->
   <nav class="bottom-nav-bar fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl border-t border-emerald-500/20 pt-1.5 px-3 transition-colors duration-300" aria-label="Navigazione Terrari">
     <div class="max-w-2xl mx-auto grid grid-cols-4 gap-1.5">
       <button
@@ -964,83 +915,30 @@
 
   <script type="module">
     // =========================================================================
-    // 0. PWA MANIFEST DINAMICO & SERVICE WORKER (NOTIFICHE PUSH & INSTALLAZIONE)
+    // 0. REGISTRAZIONE SERVICE WORKER REALE (./sw.js) & INSTALLAZIONE PWA
     // =========================================================================
     let deferredInstallPrompt = null;
 
-    function setupPwaAndServiceWorker() {
-      // Icona SVG della PWA convertita in Data URI
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#05120E"/><circle cx="256" cy="256" r="190" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="14"/><text x="256" y="315" font-size="220" text-anchor="middle">🦎</text></svg>`;
-      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-
-      const appleIcon = document.getElementById('apple-touch-icon-link');
-      if (appleIcon) appleIcon.href = iconUrl;
-
-      const manifestObj = {
-        name: "ReptileCare Studio — Jack, Rex & Piante",
-        short_name: "ReptileCare",
-        description: "Gestione quotidiana terrari foresta, deserto e piante bio-attive",
-        start_url: window.location.href,
-        display: "standalone",
-        background_color: "#05120E",
-        theme_color: "#05120E",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      const manifestLink = document.getElementById('pwa-manifest-link');
-      if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-
-      // Cattura evento installazione nativa Android/Chrome
+    function registerRealServiceWorker() {
+      const swBadge = document.getElementById('sw-status-badge');
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
       });
 
-      // Registrazione Service Worker per gestione notifiche in background e click
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(() => {
+            if (swBadge) swBadge.textContent = "Service Worker (sw.js): Attivo ✓";
+          })
+          .catch((err) => {
+            console.warn("SW non registrato (es. anteprima locale senza server):", err);
+            if (swBadge) swBadge.textContent = "Modalità Browser Standard";
           });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('push', (event) => {
-            const data = event.data ? event.data.json() : { title: 'ReptileCare', body: 'Promemoria terrari attivo' };
-            event.waitUntil(
-              self.registration.showNotification(data.title || 'ReptileCare', {
-                body: data.body || '',
-                vibrate: [200, 100, 200]
-              })
-            );
-          });
-          self.addEventListener('notificationclick', (event) => {
-            event.notification.close();
-            event.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-                if (clientList.length > 0) {
-                  return clientList[0].focus();
-                }
-                return self.clients.openWindow('./');
-              })
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (e) {
-          console.warn("Service Worker fallback:", e);
-        }
       }
     }
 
-    setupPwaAndServiceWorker();
+    registerRealServiceWorker();
 
     window.triggerPwaInstall = async function() {
       if (deferredInstallPrompt) {
@@ -1056,12 +954,11 @@
       document.getElementById('pwa-install-modal').classList.add('hidden');
     };
 
-    // Helper invio notifica tramite Service Worker (funziona anche in standalone PWA)
     async function dispatchSystemNotification(title, body, tag) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       try {
         if ('serviceWorker' in navigator) {
-          const reg = await navigator.serviceWorker.getRegistration();
+          const reg = await navigator.serviceWorker.ready;
           if (reg && reg.showNotification) {
             await reg.showNotification(title, {
               body,
@@ -1071,9 +968,7 @@
             return;
           }
         }
-      } catch (err) {
-        // Fallback standard
-      }
+      } catch (err) {}
       new Notification(title, { body, tag });
     }
 
@@ -1195,7 +1090,7 @@
     };
 
     // =========================================================================
-    // 3. DATI PREDEFINITI DEI 3 TERRARI (FREQUENZE DIVERSE PER OGNI PIANTA)
+    // 3. DATI PREDEFINITI DEI 3 TERRARI
     // =========================================================================
     const DAY_MS = 86400000;
 
@@ -1453,7 +1348,7 @@
     }
 
     // =========================================================================
-    // 5. NAVIGAZIONE BOTTOM BAR (HOME | JACK | REX | PIANTE)
+    // 5. NAVIGAZIONE BOTTOM BAR
     // =========================================================================
     window.switchPage = function(page) {
       currentPage = page;
@@ -1709,7 +1604,6 @@
       }
     }
 
-    // Controllo continuo orari personalizzati tramite Service Worker PWA
     setInterval(() => {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       const now = new Date();
@@ -1748,7 +1642,7 @@
     }, 15000);
 
     // =========================================================================
-    // 7. LOGICA PIANTE (IRRIGA SOLO QUELLE IN SCADENZA OGGI), PASTI & MODALI
+    // 7. LOGICA PIANTE, PASTI & MODALI
     // =========================================================================
     function getPlantWaterStatus(plant) {
       const last = plant.lastWateredAt || (Date.now() - plant.freqDays * DAY_MS);
@@ -1778,7 +1672,6 @@
       await saveState();
     };
 
-    // Irriga SOLO le piante del Terrario 3 che hanno il timer scaduto oggi
     window.waterDuePlantsTerrarium3 = async function() {
       const terrarium3Plants = state.plants.filter(p => !(p.terrarium || '').includes('Jack') && p.id !== 'plant_palma_bambu');
       const duePlants = terrarium3Plants.filter(p => getPlantWaterStatus(p).isDueToday);
@@ -1820,7 +1713,6 @@
       renderAll();
     };
 
-    // Modale Piante
     window.openNewPlantModal = function() {
       document.getElementById('edit-plant-id').value = '';
       document.getElementById('plant-modal-title').textContent = 'Nuova Pianta';
@@ -1903,7 +1795,6 @@
       await saveState();
     };
 
-    // Modale Rettili
     function buildWeeklyInputsHTML(existingSchedule = {}) {
       const container = document.getElementById('weekly-schedule-inputs');
       container.innerHTML = DAYS.map(d => {
@@ -1976,7 +1867,7 @@
     });
 
     // =========================================================================
-    // 8. COMPONENTI DI RENDERING RIUTILIZZABILI (PIANTE & RETTILI)
+    // 8. COMPONENTI DI RENDERING
     // =========================================================================
     function renderPlantCardHTML(plant) {
       const st = getPlantWaterStatus(plant);
@@ -2155,7 +2046,7 @@
     }
 
     // =========================================================================
-    // 9. RENDERING GLOBALE DI TUTTE LE PAGINE
+    // 9. RENDERING GLOBALE
     // =========================================================================
     function renderHomePage() {
       const realTodayKey = new Date().getDay();
