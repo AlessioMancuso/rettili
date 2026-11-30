@@ -35,7 +35,7 @@
       --card-bg-bot: rgba(8, 20, 16, 0.97);
       --card-border: rgba(52, 211, 153, 0.18);
       --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(167, 243, 208, 0.1);
-      --subpanel-bg: rgba(4, 12, 9, 0.52);
+      --subpanel-bg: rgba(4, 12, 9, 0.56);
       --subpanel-border: rgba(52, 211, 153, 0.12);
       --input-bg: #071511;
       --text-primary: #F8FAFC;
@@ -46,6 +46,7 @@
       --bottombar-bg: rgba(5, 18, 14, 0.94);
       --pill-idle: rgba(255, 255, 255, 0.06);
       --pill-idle-hover: rgba(255, 255, 255, 0.12);
+      --photo-vignette: rgba(5, 15, 11, 0.85);
     }
 
     [data-theme="light"] {
@@ -69,6 +70,7 @@
       --bottombar-bg: rgba(245, 250, 247, 0.95);
       --pill-idle: rgba(16, 185, 129, 0.08);
       --pill-idle-hover: rgba(16, 185, 129, 0.16);
+      --photo-vignette: rgba(15, 35, 28, 0.45);
     }
 
     html[data-theme="dark"] body.env-forest {
@@ -101,6 +103,7 @@
       --accent-main: #FBBF24;
       --watermark-color: rgba(245, 158, 11, 0.11);
       --bottombar-bg: rgba(21, 14, 8, 0.95);
+      --photo-vignette: rgba(20, 13, 7, 0.88);
     }
     html[data-theme="light"] body.env-desert {
       --bg-base: #FDF6EC;
@@ -123,6 +126,7 @@
       --bottombar-bg: rgba(253, 246, 236, 0.95);
       --pill-idle: rgba(217, 119, 6, 0.09);
       --pill-idle-hover: rgba(217, 119, 6, 0.18);
+      --photo-vignette: rgba(45, 26, 11, 0.42);
     }
 
     body {
@@ -138,10 +142,9 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       overflow-x: hidden;
-      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Nasconde automaticamente il tasto Installa App quando aperta in modalità PWA standalone */
     @media all and (display-mode: standalone) {
       #btn-install-pwa {
         display: none !important;
@@ -163,6 +166,11 @@
     @keyframes leafSwayReverse {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
       50% { transform: rotate(-2.2deg) translateY(-3px); }
+    }
+    @keyframes hotspotPulse {
+      0% { transform: scale(0.92); opacity: 0.95; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
     }
     .animate-canopy-left {
       transform-origin: top left;
@@ -224,22 +232,61 @@
       padding-bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
     }
 
-    /* Cornice fotografica realistica dei terrari */
-    .terrarium-photo-frame {
+    /* Fusione morbida bordi foto terrari */
+    .terrarium-photo-stage {
       position: relative;
+      border-radius: 1.25rem;
       overflow: hidden;
-      border-radius: 1.15rem;
-      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.78);
+      background: transparent;
     }
-    .terrarium-photo-frame img {
+    .terrarium-photo-blend {
       display: block;
       width: 100%;
       height: auto;
-      object-fit: cover;
+      border-radius: 1.25rem;
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .terrarium-photo-frame:hover img {
-      transform: scale(1.015);
+    .terrarium-photo-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      box-shadow: inset 0 0 28px 12px var(--photo-vignette);
+    }
+
+    /* Hotspot interattivi sopra la foto */
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 15;
+      transition: transform 0.18s ease;
+    }
+    .hotspot-pin:hover, .hotspot-pin.active {
+      transform: translate(-50%, -50%) scale(1.2);
+      z-index: 20;
+    }
+    .hotspot-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      animation: hotspotPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .hotspot-core {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
     }
   </style>
   <script>
@@ -546,35 +593,50 @@
         </div>
       </div>
 
-      <!-- ACCESSO RAPIDO AI 3 TERRARI -->
+      <!-- ACCESSO RAPIDO AI 3 TERRARI CON MINI-ANTEPRIME REALI -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted px-1">I Tuoi 3 Terrari</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <button type="button" onclick="switchPage('jack')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-emerald-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Terrario 1 · Foresta</span>
-              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🦎 Jack & Palma</span>
-              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×40×150 cm</span>
+          <button type="button" onclick="switchPage('jack')" class="botanical-card btn-tactile rounded-2xl p-3.5 text-left border-l-4 border-l-emerald-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl overflow-hidden border border-emerald-400/40 shrink-0 bg-[#141718]">
+                <img src="./terrario_jack.jpeg" alt="Jack" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Terrario 1 · Foresta</span>
+                <span class="text-sm font-extrabold text-theme-main mt-0.5 block truncate">🦎 Jack & Palma</span>
+                <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×40×150 cm</span>
+              </div>
             </div>
-            <span class="text-xs font-bold text-emerald-500">Apri →</span>
+            <span class="text-xs font-bold text-emerald-500 shrink-0">Apri →</span>
           </button>
 
-          <button type="button" onclick="switchPage('rex')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-amber-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Terrario 2 · Deserto</span>
-              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🐉 Rex (Pogona)</span>
-              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×60×60 cm</span>
+          <button type="button" onclick="switchPage('rex')" class="botanical-card btn-tactile rounded-2xl p-3.5 text-left border-l-4 border-l-amber-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl overflow-hidden border border-amber-400/40 shrink-0 bg-[#161009]">
+                <img src="./terrario_rex.jpeg" alt="Rex" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Terrario 2 · Deserto</span>
+                <span class="text-sm font-extrabold text-theme-main mt-0.5 block truncate">🐉 Rex (Pogona)</span>
+                <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×60×60 cm</span>
+              </div>
             </div>
-            <span class="text-xs font-bold text-amber-500">Apri →</span>
+            <span class="text-xs font-bold text-amber-500 shrink-0">Apri →</span>
           </button>
 
-          <button type="button" onclick="switchPage('plants')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-sky-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-500 block">Terrario 3 · Piante</span>
-              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🌿 7 Piante Tropicali</span>
-              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">40×40×60 cm</span>
+          <button type="button" onclick="switchPage('plants')" class="botanical-card btn-tactile rounded-2xl p-3.5 text-left border-l-4 border-l-sky-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl overflow-hidden border border-sky-400/40 shrink-0 bg-[#081511]">
+                <img src="./terrario_piante.jpeg" alt="Piante" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-500 block">Terrario 3 · Piante</span>
+                <span class="text-sm font-extrabold text-theme-main mt-0.5 block truncate">🌿 7 Piante Tropicali</span>
+                <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">40×40×60 cm</span>
+              </div>
             </div>
-            <span class="text-xs font-bold text-sky-500">Apri →</span>
+            <span class="text-xs font-bold text-sky-500 shrink-0">Apri →</span>
           </button>
         </div>
       </div>
@@ -642,25 +704,49 @@
         </button>
       </div>
 
-      <!-- SCHEDA FOTOGRAFICA REALE TERRARIO 1 -->
+      <!-- SCHEDA FOTOGRAFICA REALE + HOTSPOT INTERATTIVI TERRARIO 1 -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-emerald-500/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-emerald-500 flex items-center gap-1.5">🌿 Sviluppo Verticale</span>
           <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">90 × 40 × 150 cm (H)</span>
         </div>
 
-        <div class="botanical-subpanel rounded-2xl p-2.5 sm:p-3 flex flex-col items-center gap-2.5">
+        <div class="botanical-subpanel rounded-2xl p-3 flex flex-col items-center gap-2.5">
           <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-extrabold tracking-wide">
             <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30">💡 LED LUNGA FREDDA 6500K</span>
             <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-400/30">🔥 SPOT CALDA</span>
           </div>
 
-          <div class="terrarium-photo-frame w-full max-w-[330px] border border-emerald-500/30 bg-[#141718]">
+          <div class="terrarium-photo-stage w-full max-w-[330px]">
             <img
               src="./terrario_jack.jpeg"
-              alt="Terrario reale di Jack con Palma di Bambù, Pothos e lampade"
-              onerror="this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs text-theme-muted\'>Carica <strong>terrario_jack.jpeg</strong> su GitHub per vedere la foto del terrario di Jack</div>'"
+              alt="Terrario reale di Jack"
+              class="terrarium-photo-blend"
             />
+            <div class="terrarium-photo-vignette"></div>
+
+            <!-- HOTSPOT INTERATTIVI JACK -->
+            <button type="button" onclick="selectHotspot('jack', 0)" style="top: 16%; left: 50%;" class="hotspot-pin" aria-label="Spot Calda">
+              <span class="hotspot-ring bg-amber-400"></span>
+              <span class="hotspot-core bg-amber-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('jack', 1)" style="top: 23%; left: 32%;" class="hotspot-pin" aria-label="Barra LED 6500K">
+              <span class="hotspot-ring bg-sky-400"></span>
+              <span class="hotspot-core bg-sky-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('jack', 2)" style="top: 43%; left: 57%;" class="hotspot-pin" aria-label="Jack Camaleonte">
+              <span class="hotspot-ring bg-emerald-400"></span>
+              <span class="hotspot-core bg-emerald-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('jack', 3)" style="top: 66%; left: 45%;" class="hotspot-pin" aria-label="Palma di Bambù">
+              <span class="hotspot-ring bg-lime-400"></span>
+              <span class="hotspot-core bg-lime-400"></span>
+            </button>
+          </div>
+
+          <!-- FUMETTO INFORMATIVO HOTSPOT JACK -->
+          <div id="hotspot-info-jack" class="w-full max-w-[330px] rounded-xl px-3 py-2 text-xs bg-emerald-500/10 border border-emerald-500/25 text-theme-sub flex items-center justify-between gap-2">
+            <span>👆 Tocca i punti luminosi sulla foto per i dettagli</span>
           </div>
 
           <div class="w-full max-w-[330px] flex items-center justify-between px-1 font-mono-num text-[10px] font-bold text-emerald-400">
@@ -705,25 +791,49 @@
         </button>
       </div>
 
-      <!-- SCHEDA FOTOGRAFICA REALE TERRARIO 2 -->
+      <!-- SCHEDA FOTOGRAFICA REALE + HOTSPOT INTERATTIVI TERRARIO 2 -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-amber-500/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-amber-500 flex items-center gap-1.5">☀️ Sviluppo Orizzontale</span>
           <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">90 × 60 × 60 cm (H)</span>
         </div>
 
-        <div class="botanical-subpanel rounded-2xl p-2.5 sm:p-3 flex flex-col items-center gap-2.5">
+        <div class="botanical-subpanel rounded-2xl p-3 flex flex-col items-center gap-2.5">
           <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-extrabold tracking-wide">
             <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-400/30">🔥 LAMPADA CALDA (SX)</span>
             <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30">☀️ LAMPADA FREDDA UVB 10.0 (DX)</span>
           </div>
 
-          <div class="terrarium-photo-frame w-full max-w-[420px] border border-amber-500/30 bg-[#161009]">
+          <div class="terrarium-photo-stage w-full max-w-[420px]">
             <img
               src="./terrario_rex.jpeg"
-              alt="Terrario reale di Rex il Drago Barbuto sulla roccia"
-              onerror="this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs text-theme-muted\'>Carica <strong>terrario_rex.jpeg</strong> su GitHub per vedere la foto del terrario di Rex</div>'"
+              alt="Terrario reale di Rex"
+              class="terrarium-photo-blend"
             />
+            <div class="terrarium-photo-vignette"></div>
+
+            <!-- HOTSPOT INTERATTIVI REX -->
+            <button type="button" onclick="selectHotspot('rex', 0)" style="top: 32%; left: 30%;" class="hotspot-pin" aria-label="Lampada Calda">
+              <span class="hotspot-ring bg-amber-400"></span>
+              <span class="hotspot-core bg-amber-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('rex', 1)" style="top: 56%; left: 38%;" class="hotspot-pin" aria-label="Rex sulla Roccia">
+              <span class="hotspot-ring bg-orange-400"></span>
+              <span class="hotspot-core bg-orange-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('rex', 2)" style="top: 33%; left: 73%;" class="hotspot-pin" aria-label="Lampada UVB 10.0">
+              <span class="hotspot-ring bg-sky-400"></span>
+              <span class="hotspot-core bg-sky-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('rex', 3)" style="top: 66%; left: 72%;" class="hotspot-pin" aria-label="Zona Fresca & Tana">
+              <span class="hotspot-ring bg-emerald-400"></span>
+              <span class="hotspot-core bg-emerald-400"></span>
+            </button>
+          </div>
+
+          <!-- FUMETTO INFORMATIVO HOTSPOT REX -->
+          <div id="hotspot-info-rex" class="w-full max-w-[420px] rounded-xl px-3 py-2 text-xs bg-amber-500/10 border border-amber-500/25 text-theme-sub flex items-center justify-between gap-2">
+            <span>👆 Tocca i punti luminosi sulla foto per temperature e zone</span>
           </div>
 
           <div class="w-full max-w-[420px] flex items-center justify-between px-1 font-mono-num text-[10px] font-bold text-amber-400">
@@ -762,24 +872,52 @@
       <!-- PULSANTE INTELLIGENTE: IRRIGA SOLO LE PIANTE IN SCADENZA OGGI -->
       <div id="water-due-today-banner"></div>
 
-      <!-- SCHEDA FOTOGRAFICA REALE TERRARIO 3 -->
+      <!-- SCHEDA FOTOGRAFICA REALE + HOTSPOT INTERATTIVI TERRARIO 3 -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-sky-400/30">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-sky-500 flex items-center gap-1.5">💡 Serra Compatta in Altezza</span>
           <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">40 × 40 × 60 cm (H)</span>
         </div>
 
-        <div class="botanical-subpanel rounded-2xl p-2.5 sm:p-3 flex flex-col items-center gap-2.5">
+        <div class="botanical-subpanel rounded-2xl p-3 flex flex-col items-center gap-2.5">
           <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-extrabold tracking-wide">
             <span class="px-2.5 py-1 rounded-full bg-slate-200/15 text-slate-200 border border-slate-300/30">💡 LAMPADA BIANCA & NEBULIZZATORE</span>
           </div>
 
-          <div class="terrarium-photo-frame w-full max-w-[330px] border border-sky-400/30 bg-[#081511]">
+          <div class="terrarium-photo-stage w-full max-w-[330px]">
             <img
               src="./terrario_piante.jpeg"
-              alt="Terrario reale delle piante con Falangio, Asparagina, Fittonia, Goeppertia e Olmo Cinese"
-              onerror="this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs text-theme-muted\'>Carica <strong>terrario_piante.jpeg</strong> su GitHub per vedere la foto del terrario piante</div>'"
+              alt="Terrario reale delle piante"
+              class="terrarium-photo-blend"
             />
+            <div class="terrarium-photo-vignette"></div>
+
+            <!-- HOTSPOT INTERATTIVI PIANTE -->
+            <button type="button" onclick="selectHotspot('plants', 0)" style="top: 19%; left: 25%;" class="hotspot-pin" aria-label="Falangio">
+              <span class="hotspot-ring bg-lime-400"></span>
+              <span class="hotspot-core bg-lime-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('plants', 1)" style="top: 41%; left: 22%;" class="hotspot-pin" aria-label="Asparagina">
+              <span class="hotspot-ring bg-emerald-400"></span>
+              <span class="hotspot-core bg-emerald-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('plants', 2)" style="top: 23%; left: 43%;" class="hotspot-pin" aria-label="Pianta del Mosaico">
+              <span class="hotspot-ring bg-teal-400"></span>
+              <span class="hotspot-core bg-teal-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('plants', 3)" style="top: 44%; left: 48%;" class="hotspot-pin" aria-label="Goeppertia concinna">
+              <span class="hotspot-ring bg-sky-400"></span>
+              <span class="hotspot-core bg-sky-400"></span>
+            </button>
+            <button type="button" onclick="selectHotspot('plants', 4)" style="top: 34%; left: 68%;" class="hotspot-pin" aria-label="Olmo Cinese">
+              <span class="hotspot-ring bg-amber-400"></span>
+              <span class="hotspot-core bg-amber-400"></span>
+            </button>
+          </div>
+
+          <!-- FUMETTO INFORMATIVO HOTSPOT PIANTE -->
+          <div id="hotspot-info-plants" class="w-full max-w-[330px] rounded-xl px-3 py-2 text-xs bg-sky-500/10 border border-sky-400/25 text-theme-sub flex items-center justify-between gap-2">
+            <span>👆 Tocca le 5 specie sulla foto per frequenza e acqua</span>
           </div>
 
           <div class="w-full max-w-[330px] flex items-center justify-between px-1 font-mono-num text-[10px] font-bold text-sky-400">
@@ -848,7 +986,44 @@
 
   <script type="module">
     // =========================================================================
-    // 0. REGISTRAZIONE SERVICE WORKER REALE (./sw.js) & INSTALLAZIONE PWA
+    // 0. HOTSPOT INTERATTIVI SULLE FOTO REALI
+    // =========================================================================
+    const HOTSPOTS_DATA = {
+      jack: [
+        { title: "🔥 Spot Calda", desc: "Punto basking superiore: target 29–31 °C sui rami alti." },
+        { title: "💡 Barra LED 6500K + UVB", desc: "Luce fredda diurna per tutta l'altezza (150 cm) e sintesi vitamina D3." },
+        { title: "🦎 Jack (Camaleonte)", desc: "Zona di termoregolazione centrale; beve gocce dalle foglie dopo lo spray." },
+        { title: "🌴 Palma di Bambù", desc: "Bagna ogni 4 giorni (acqua decantata) + nebulizzazione quotidiana." }
+      ],
+      rex: [
+        { title: "🔥 Lampada Calda (Basking)", desc: "Riscalda la roccia sottostante fino a 38–40 °C per la digestione." },
+        { title: "🐉 Rex (Pogona vitticeps)", desc: "Sul punto caldo; alterna verdure fresche quotidiane e insetti con calcio." },
+        { title: "☀️ Lampada Fredda UVB 10.0", desc: "Emissione UVB ad alta intensità indispensabile per fissare il calcio." },
+        { title: "🪨 Zona Fresca & Tana (24–26 °C)", desc: "Area di riposo ombreggiata sul lato destro del terrario." }
+      ],
+      plants: [
+        { title: "🌱 Falangio (Chlorophytum)", desc: "In alto a sinistra: bagna ogni 7 giorni lasciando asciugare i primi 2 cm." },
+        { title: "🌿 2× Asparagina", desc: "A sinistra: bagna ogni 3 giorni e nebulizza spesso le fronde piumose." },
+        { title: "🍃 2× Pianta del Mosaico (Fittonia)", desc: "Parete centrale: bagna ogni 2 giorni con acqua demineralizzata/osmosi." },
+        { title: "🪴 Goeppertia concinna", desc: "Al centro: bagna ogni 3 giorni esclusivamente con acqua osmotica/demineralizzata." },
+        { title: "🌳 Olmo Cinese (Vaso sospeso)", desc: "A destra: bagna ogni 4 giorni con acqua decantata 24h mantenendo drenaggio." }
+      ]
+    };
+
+    window.selectHotspot = function(group, idx) {
+      const item = HOTSPOTS_DATA[group]?.[idx];
+      const box = document.getElementById(`hotspot-info-${group}`);
+      if (!item || !box) return;
+      box.innerHTML = `
+        <div class="space-y-0.5">
+          <span class="font-extrabold text-theme-main block">${item.title}</span>
+          <span class="text-[11px] text-theme-sub block leading-snug">${item.desc}</span>
+        </div>
+      `;
+    };
+
+    // =========================================================================
+    // 1. REGISTRAZIONE SERVICE WORKER REALE (./sw.js) & INSTALLAZIONE PWA
     // =========================================================================
     let deferredInstallPrompt = null;
 
@@ -921,7 +1096,7 @@
     }
 
     // =========================================================================
-    // 1. TEMA CHIARO/SCURO E FIREBASE CLOUD
+    // 2. TEMA CHIARO/SCURO E FIREBASE CLOUD
     // =========================================================================
     const SHARED_DOC_ID = "gestione_rettili_3_terrari";
 
@@ -965,7 +1140,7 @@
     }
 
     // =========================================================================
-    // 2. SCHEDE DI ALLEVAMENTO COMPLETE (JACK & REX)
+    // 3. SCHEDE DI ALLEVAMENTO COMPLETE (JACK & REX)
     // =========================================================================
     const CARE_SHEETS = {
       jack: {
@@ -1038,7 +1213,7 @@
     };
 
     // =========================================================================
-    // 3. DATI PREDEFINITI DEI 3 TERRARI
+    // 4. DATI PREDEFINITI DEI 3 TERRARI
     // =========================================================================
     const DAY_MS = 86400000;
 
@@ -1206,7 +1381,7 @@
     let firestoreFns = null;
 
     // =========================================================================
-    // 4. SINCRONIZZAZIONE MEMORIA LOCALE + FIREBASE CLOUD
+    // 5. SINCRONIZZAZIONE MEMORIA LOCALE + FIREBASE CLOUD
     // =========================================================================
     function migrateLegacyData(raw) {
       let reps = Array.isArray(raw.reptiles) && raw.reptiles.length > 0 ? raw.reptiles : DEFAULT_REPTILES;
@@ -1296,7 +1471,7 @@
     }
 
     // =========================================================================
-    // 5. NAVIGAZIONE BOTTOM BAR
+    // 6. NAVIGAZIONE BOTTOM BAR
     // =========================================================================
     window.switchPage = function(page) {
       currentPage = page;
@@ -1339,7 +1514,7 @@
     };
 
     // =========================================================================
-    // 6. ORARI PROMEMORIA PERSONALIZZABILI & NOTIFICHE PWA / .ICS
+    // 7. ORARI PROMEMORIA PERSONALIZZABILI & NOTIFICHE PWA / .ICS
     // =========================================================================
     window.updateReptileReminderTime = async function(repId, newTime) {
       if (!newTime) return;
@@ -1590,7 +1765,7 @@
     }, 15000);
 
     // =========================================================================
-    // 7. LOGICA PIANTE, PASTI & MODALI
+    // 8. LOGICA PIANTE, PASTI & MODALI
     // =========================================================================
     function getPlantWaterStatus(plant) {
       const last = plant.lastWateredAt || (Date.now() - plant.freqDays * DAY_MS);
@@ -1815,7 +1990,7 @@
     });
 
     // =========================================================================
-    // 8. COMPONENTI DI RENDERING
+    // 9. COMPONENTI DI RENDERING
     // =========================================================================
     function renderPlantCardHTML(plant) {
       const st = getPlantWaterStatus(plant);
@@ -1994,7 +2169,7 @@
     }
 
     // =========================================================================
-    // 9. RENDERING GLOBALE
+    // 10. RENDERING GLOBALE
     // =========================================================================
     function renderHomePage() {
       const realTodayKey = new Date().getDay();
