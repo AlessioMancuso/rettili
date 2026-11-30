@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReptileCare Pro — Bio-Lab & Botanical Telemetry</title>
+  <title>ReptileCare Pro — Jack, Rex & Giardino Bio-Attivo</title>
 
   <!-- Anti-Cache per aggiornamento immediato -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -14,9 +14,9 @@
   <meta name="theme-color" id="meta-theme-color" content="#05120E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Rettili & Piante" />
+  <meta name="apple-mobile-web-app-title" content="Jack, Rex & Piante" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="application-name" content="Rettili & Piante" />
+  <meta name="application-name" content="Jack, Rex & Piante" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,26 +24,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     /* =======================================================================
-       VARIABILI TEMA SCURO (NOTTE TROPICALE) & TEMA CHIARO (SERRA BOTANICA)
+       VARIABILI TEMA SCURO & CHIARO + AMBIENTI (FORESTA, DESERTO, SERRA)
        ======================================================================= */
     :root, [data-theme="dark"] {
       --bg-base: #05120E;
-      --bg-grad-1: rgba(16, 185, 129, 0.22);
-      --bg-grad-2: rgba(5, 150, 105, 0.16);
-      --bg-grad-3: rgba(14, 165, 233, 0.12);
-      --header-bg: rgba(5, 18, 14, 0.86);
+      --bg-grad-1: rgba(16, 185, 129, 0.20);
+      --bg-grad-2: rgba(5, 150, 105, 0.14);
+      --bg-grad-3: rgba(14, 165, 233, 0.10);
+      --header-bg: rgba(5, 18, 14, 0.88);
       --card-bg-top: rgba(14, 34, 27, 0.92);
       --card-bg-bot: rgba(8, 20, 16, 0.97);
       --card-border: rgba(52, 211, 153, 0.18);
-      --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.1);
+      --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(167, 243, 208, 0.1);
       --subpanel-bg: rgba(4, 12, 9, 0.52);
       --subpanel-border: rgba(52, 211, 153, 0.12);
       --input-bg: #071511;
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
-      --accent-leaf: #34D399;
-      --leaf-watermark: rgba(16, 185, 129, 0.11);
+      --accent-main: #34D399;
+      --watermark-color: rgba(16, 185, 129, 0.11);
       --nav-bg: rgba(0, 0, 0, 0.45);
       --pill-idle: rgba(255, 255, 255, 0.06);
       --pill-idle-hover: rgba(255, 255, 255, 0.12);
@@ -51,11 +51,11 @@
 
     [data-theme="light"] {
       --bg-base: #F2F7F4;
-      --bg-grad-1: rgba(16, 185, 129, 0.16);
-      --bg-grad-2: rgba(13, 148, 136, 0.11);
-      --bg-grad-3: rgba(2, 132, 199, 0.09);
-      --header-bg: rgba(242, 247, 244, 0.88);
-      --card-bg-top: rgba(255, 255, 255, 0.95);
+      --bg-grad-1: rgba(16, 185, 129, 0.15);
+      --bg-grad-2: rgba(13, 148, 136, 0.10);
+      --bg-grad-3: rgba(2, 132, 199, 0.08);
+      --header-bg: rgba(242, 247, 244, 0.90);
+      --card-bg-top: rgba(255, 255, 255, 0.96);
       --card-bg-bot: rgba(247, 251, 249, 0.98);
       --card-border: rgba(16, 185, 129, 0.24);
       --card-shadow: 0 12px 30px -8px rgba(6, 78, 59, 0.10), 0 2px 6px -1px rgba(6, 78, 59, 0.05);
@@ -65,11 +65,65 @@
       --text-primary: #0F2922;
       --text-secondary: #334E46;
       --text-muted: #5C7870;
-      --accent-leaf: #059669;
-      --leaf-watermark: rgba(5, 150, 105, 0.09);
-      --nav-bg: rgba(226, 238, 232, 0.9);
+      --accent-main: #059669;
+      --watermark-color: rgba(5, 150, 105, 0.09);
+      --nav-bg: rgba(226, 238, 232, 0.92);
       --pill-idle: rgba(16, 185, 129, 0.08);
       --pill-idle-hover: rgba(16, 185, 129, 0.16);
+    }
+
+    /* TEMA AMBIENTE PAGINA 1: FORESTA (JACK) */
+    body.env-forest[data-theme="dark"], html[data-theme="dark"] body.env-forest {
+      --bg-base: #04130D;
+      --bg-grad-1: rgba(16, 185, 129, 0.28);
+      --bg-grad-2: rgba(22, 163, 74, 0.18);
+      --card-border: rgba(52, 211, 153, 0.24);
+      --accent-main: #34D399;
+    }
+    html[data-theme="light"] body.env-forest {
+      --bg-base: #ECF7F0;
+      --bg-grad-1: rgba(16, 185, 129, 0.20);
+      --card-border: rgba(5, 150, 105, 0.28);
+      --accent-main: #059669;
+    }
+
+    /* TEMA AMBIENTE PAGINA 2: DESERTO (REX) */
+    html[data-theme="dark"] body.env-desert {
+      --bg-base: #150E08;
+      --bg-grad-1: rgba(245, 158, 11, 0.26);
+      --bg-grad-2: rgba(217, 119, 6, 0.18);
+      --bg-grad-3: rgba(234, 88, 12, 0.12);
+      --header-bg: rgba(21, 14, 8, 0.88);
+      --card-bg-top: rgba(38, 25, 14, 0.92);
+      --card-bg-bot: rgba(24, 16, 9, 0.97);
+      --card-border: rgba(251, 191, 36, 0.24);
+      --subpanel-bg: rgba(15, 10, 5, 0.55);
+      --subpanel-border: rgba(245, 158, 11, 0.15);
+      --input-bg: #181008;
+      --accent-main: #FBBF24;
+      --watermark-color: rgba(245, 158, 11, 0.11);
+    }
+    html[data-theme="light"] body.env-desert {
+      --bg-base: #FDF6EC;
+      --bg-grad-1: rgba(245, 158, 11, 0.18);
+      --bg-grad-2: rgba(217, 119, 6, 0.12);
+      --bg-grad-3: rgba(234, 88, 12, 0.08);
+      --header-bg: rgba(253, 246, 236, 0.90);
+      --card-bg-top: rgba(255, 253, 249, 0.96);
+      --card-bg-bot: rgba(252, 245, 234, 0.98);
+      --card-border: rgba(217, 119, 6, 0.26);
+      --card-shadow: 0 12px 30px -8px rgba(120, 53, 15, 0.10);
+      --subpanel-bg: rgba(250, 238, 220, 0.85);
+      --subpanel-border: rgba(217, 119, 6, 0.16);
+      --input-bg: #FFFFFF;
+      --text-primary: #2D1A0B;
+      --text-secondary: #57381E;
+      --text-muted: #855E3C;
+      --accent-main: #D97706;
+      --watermark-color: rgba(217, 119, 6, 0.10);
+      --nav-bg: rgba(243, 229, 208, 0.92);
+      --pill-idle: rgba(217, 119, 6, 0.09);
+      --pill-idle-hover: rgba(217, 119, 6, 0.18);
     }
 
     body {
@@ -80,7 +134,7 @@
         radial-gradient(ellipse 70% 45% at 90% 10%, var(--bg-grad-2), transparent 55%),
         radial-gradient(ellipse 65% 45% at 85% 100%, var(--bg-grad-3), transparent 60%);
       color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.35s ease, color 0.3s ease;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -92,19 +146,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Animazioni organiche per foglie e fronde */
     @keyframes leafSwaySlow {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(2.4deg) translateY(3px); }
+      50% { transform: rotate(2.2deg) translateY(3px); }
     }
     @keyframes leafSwayReverse {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
       50% { transform: rotate(-2.2deg) translateY(-3px); }
     }
-    @keyframes sproutPop {
-      0% { transform: scale(0.82) rotate(-8deg); opacity: 0.7; }
-      60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    @keyframes lampGlow {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
     }
     .animate-canopy-left {
       transform-origin: top left;
@@ -114,16 +166,13 @@
       transform-origin: bottom right;
       animation: leafSwayReverse 11s ease-in-out infinite;
     }
-    .sprout-badge {
-      animation: sproutPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .animate-lamp-beam {
+      animation: lampGlow 3.5s ease-in-out infinite;
     }
 
-    /* Card Botaniche adattive Chiaro/Scuro */
     .botanical-card {
       position: relative;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-        linear-gradient(175deg, var(--card-bg-top) 0%, var(--card-bg-bot) 100%);
+      background: linear-gradient(175deg, var(--card-bg-top) 0%, var(--card-bg-bot) 100%);
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
       backdrop-filter: blur(14px);
@@ -154,7 +203,7 @@
     .text-theme-muted { color: var(--text-muted); }
 
     .btn-tactile {
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn-tactile:active {
       transform: scale(0.97);
@@ -163,10 +212,10 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col relative">
+<body class="min-h-screen flex flex-col relative env-home">
 
   <!-- ===================================================================== -->
-  <!-- TOAST DI CONFERMA ELEGANTISSIMO                                       -->
+  <!-- TOAST DI CONFERMA                                                     -->
   <!-- ===================================================================== -->
   <div id="toast-banner" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
     <div class="botanical-card px-4 py-2.5 rounded-full border border-emerald-400/50 shadow-2xl flex items-center gap-2 text-xs font-bold text-theme-main">
@@ -176,44 +225,69 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- CORNICE BOTANICA DI SFONDO (FRONDE DI FELCE & FOGLIE TROPICALI)       -->
+  <!-- DECORAZIONE AMBIENTE DINAMICA (FORESTA vs DESERTO)                    -->
   <!-- ===================================================================== -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <svg class="animate-canopy-left absolute -top-6 -left-8 w-64 h-64 sm:w-80 sm:h-80" style="color: var(--leaf-watermark);" viewBox="0 0 260 260" fill="none">
-      <path d="M12 10 C 65 45, 125 105, 195 195" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M35 28 C 60 15, 85 18, 98 30 C 78 36, 56 35, 35 28 Z" fill="currentColor"/>
-      <path d="M55 48 C 85 32, 118 36, 134 50 C 108 58, 80 56, 55 48 Z" fill="currentColor"/>
-      <path d="M78 72 C 112 54, 148 58, 166 74 C 138 82, 106 80, 78 72 Z" fill="currentColor"/>
-      <path d="M102 98 C 138 80, 174 84, 192 100 C 164 108, 132 106, 102 98 Z" fill="currentColor"/>
-      <path d="M126 125 C 160 108, 192 112, 208 126 C 182 134, 152 132, 126 125 Z" fill="currentColor"/>
-      <path d="M150 152 C 178 138, 204 142, 218 154 C 196 160, 172 158, 150 152 Z" fill="currentColor"/>
+    <!-- Fronde Foresta / Botanica (visibili in Home, Jack e Piante) -->
+    <div id="bg-decor-forest">
+      <svg class="animate-canopy-left absolute -top-6 -left-8 w-64 h-64 sm:w-80 sm:h-80" style="color: var(--watermark-color);" viewBox="0 0 260 260" fill="none">
+        <path d="M12 10 C 65 45, 125 105, 195 195" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M35 28 C 60 15, 85 18, 98 30 C 78 36, 56 35, 35 28 Z" fill="currentColor"/>
+        <path d="M55 48 C 85 32, 118 36, 134 50 C 108 58, 80 56, 55 48 Z" fill="currentColor"/>
+        <path d="M78 72 C 112 54, 148 58, 166 74 C 138 82, 106 80, 78 72 Z" fill="currentColor"/>
+        <path d="M102 98 C 138 80, 174 84, 192 100 C 164 108, 132 106, 102 98 Z" fill="currentColor"/>
+        <path d="M126 125 C 160 108, 192 112, 208 126 C 182 134, 152 132, 126 125 Z" fill="currentColor"/>
+        <path d="M26 42 C 12 72, 16 102, 28 118 C 36 94, 34 68, 26 42 Z" fill="currentColor"/>
+        <path d="M46 64 C 30 98, 34 132, 48 150 C 56 122, 54 92, 46 64 Z" fill="currentColor"/>
+        <path d="M68 88 C 50 124, 54 162, 70 182 C 78 150, 76 118, 68 88 Z" fill="currentColor"/>
+        <path d="M92 114 C 74 150, 78 186, 94 206 C 102 174, 100 144, 92 114 Z" fill="currentColor"/>
+      </svg>
+      <svg class="animate-canopy-right absolute -bottom-10 -right-10 w-72 h-72 sm:w-96 sm:h-96" style="color: var(--watermark-color);" viewBox="0 0 300 300" fill="none">
+        <path d="M285 285 C 215 235, 155 170, 95 85" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M240 245 C 180 250, 125 220, 105 175 C 145 175, 195 198, 240 245 Z" fill="currentColor"/>
+        <path d="M205 205 C 145 205, 95 170, 80 125 C 122 128, 168 156, 205 205 Z" fill="currentColor"/>
+        <path d="M250 225 C 260 165, 232 112, 188 92 C 186 132, 206 180, 250 225 Z" fill="currentColor"/>
+      </svg>
+    </div>
 
-      <path d="M26 42 C 12 72, 16 102, 28 118 C 36 94, 34 68, 26 42 Z" fill="currentColor"/>
-      <path d="M46 64 C 30 98, 34 132, 48 150 C 56 122, 54 92, 46 64 Z" fill="currentColor"/>
-      <path d="M68 88 C 50 124, 54 162, 70 182 C 78 150, 76 118, 68 88 Z" fill="currentColor"/>
-      <path d="M92 114 C 74 150, 78 186, 94 206 C 102 174, 100 144, 92 114 Z" fill="currentColor"/>
-      <path d="M116 140 C 100 172, 104 204, 118 220 C 124 192, 122 166, 116 140 Z" fill="currentColor"/>
-    </svg>
-
-    <svg class="animate-canopy-right absolute -bottom-10 -right-10 w-72 h-72 sm:w-96 sm:h-96" style="color: var(--leaf-watermark);" viewBox="0 0 300 300" fill="none">
-      <path d="M285 285 C 215 235, 155 170, 95 85" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <path d="M240 245 C 180 250, 125 220, 105 175 C 145 175, 195 198, 240 245 Z" fill="currentColor"/>
-      <path d="M205 205 C 145 205, 95 170, 80 125 C 122 128, 168 156, 205 205 Z" fill="currentColor"/>
-      <path d="M170 165 C 118 160, 76 126, 66 84 C 104 90, 142 118, 170 165 Z" fill="currentColor"/>
-      <path d="M250 225 C 260 165, 232 112, 188 92 C 186 132, 206 180, 250 225 Z" fill="currentColor"/>
-      <path d="M210 185 C 216 130, 188 82, 146 66 C 146 104, 166 148, 210 185 Z" fill="currentColor"/>
-    </svg>
+    <!-- Dune & Sole Deserto (visibili nella pagina di Rex) -->
+    <div id="bg-decor-desert" class="hidden">
+      <svg class="absolute -top-8 -left-8 w-72 h-72" style="color: var(--watermark-color);" viewBox="0 0 240 240" fill="none">
+        <circle cx="55" cy="55" r="46" fill="currentColor"/>
+        <circle cx="55" cy="55" r="72" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/>
+      </svg>
+      <svg class="absolute bottom-0 left-0 right-0 w-full h-44" style="color: var(--watermark-color);" viewBox="0 0 800 180" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0 130 Q 180 65, 390 120 T 800 95 L 800 180 L 0 180 Z"/>
+        <path d="M0 155 Q 240 105, 520 145 T 800 135 L 800 180 L 0 180 Z" opacity="0.7"/>
+      </svg>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODALE AGGIUNGI / MODIFICA RETTILE E PIANO SETTIMANALE                -->
+  <!-- MODALE SCHEDA DI ALLEVAMENTO (JACK O REX)                             -->
+  <!-- ===================================================================== -->
+  <div id="caresheet-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/35">
+      <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
+        <div>
+          <span id="caresheet-tag" class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Scheda di Allevamento</span>
+          <h3 id="caresheet-title" class="text-lg font-extrabold text-theme-main">Parametri & Gestione</h3>
+        </div>
+        <button type="button" onclick="closeCareSheetModal()" class="w-8 h-8 rounded-xl pill-neutral font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="caresheet-body" class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto text-xs leading-relaxed text-theme-sub"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE MODIFICA RETTILE (DIETA & ORARIO PROMEMORIA)                   -->
   <!-- ===================================================================== -->
   <div id="reptile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/40">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Scheda Esemplare</span>
-          <h3 id="modal-title" class="text-lg font-bold text-theme-main">Nuovo Rettile</h3>
+          <h3 id="modal-title" class="text-lg font-bold text-theme-main">Modifica Rettile</h3>
         </div>
         <button type="button" onclick="closeReptileModal()" class="w-8 h-8 rounded-xl pill-neutral font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
@@ -224,37 +298,40 @@
         <div class="grid grid-cols-12 gap-3">
           <div class="col-span-3">
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Icona</label>
-            <select id="rep-icon" class="w-full px-2.5 py-2.5 text-lg rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
-              <option value="🦎">🦎 Camaleonte/Geco</option>
+            <select id="rep-icon" class="w-full px-2.5 py-2.5 text-lg rounded-xl botanical-input focus:outline-none">
+              <option value="🦎">🦎 Camaleonte</option>
               <option value="🐉">🐉 Pogona</option>
               <option value="🐍">🐍 Serpente</option>
               <option value="🐢">🐢 Tartaruga</option>
             </select>
           </div>
-          <div class="col-span-9">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario di appartenenza</label>
-            <select id="rep-terrarium" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
-              <option value="Terrario 1 · Camaleonte">Terrario 1 · Camaleonte</option>
-              <option value="Terrario 2 · Pogona">Terrario 2 · Pogona</option>
-              <option value="Terrario 3 · Piante">Terrario 3 · Piante</option>
-            </select>
+          <div class="col-span-5">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nome *</label>
+            <input type="text" id="rep-name" required class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:outline-none" />
+          </div>
+          <div class="col-span-4">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Orario Sveglia</label>
+            <input type="time" id="rep-reminder-time" required class="w-full px-2.5 py-2.5 text-sm font-mono-num font-bold rounded-xl botanical-input focus:outline-none" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nome Esemplare *</label>
-            <input type="text" id="rep-name" required placeholder="Es. Camaleonte, Pogona..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Tipologia Rettile</label>
+            <input type="text" id="rep-species" placeholder="Es. Camaleonte Velato" class="w-full px-3 py-2 text-xs font-semibold rounded-xl botanical-input focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Specie</label>
-            <input type="text" id="rep-species" placeholder="Es. Chamaeleo calyptratus" class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario</label>
+            <select id="rep-terrarium" class="w-full px-3 py-2 text-xs font-semibold rounded-xl botanical-input focus:outline-none">
+              <option value="Terrario 1 · Jack (Foresta)">Terrario 1 · Jack (Foresta)</option>
+              <option value="Terrario 2 · Rex (Deserto)">Terrario 2 · Rex (Deserto)</option>
+            </select>
           </div>
         </div>
 
         <div class="space-y-2 pt-2 border-t border-emerald-500/15">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-emerald-500">Piano Pasti & Integratori (7 Giorni)</label>
+            <label class="text-xs font-bold uppercase tracking-wider text-emerald-500">Dieta & Integratori (7 Giorni)</label>
             <span class="text-[11px] text-theme-muted">Vuoto = digiuno</span>
           </div>
           <div id="weekly-schedule-inputs" class="space-y-1.5"></div>
@@ -265,7 +342,7 @@
             Annulla
           </button>
           <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
-            Salva Scheda
+            Salva Modifiche
           </button>
         </div>
       </form>
@@ -273,7 +350,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODALE AGGIUNGI / MODIFICA SCHEDA BOTANICA PIANTA                     -->
+  <!-- MODALE MODIFICA / AGGIUNGI PIANTA (FREQUENZA, ACQUA & ORARIO)         -->
   <!-- ===================================================================== -->
   <div id="plant-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-400/40">
@@ -291,33 +368,36 @@
         <div class="grid grid-cols-12 gap-3">
           <div class="col-span-3">
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Quantità</label>
-            <input type="number" min="1" max="20" id="plant-qty" value="1" required class="w-full px-3 py-2.5 text-sm font-bold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
+            <input type="number" min="1" max="20" id="plant-qty" value="1" required class="w-full px-3 py-2.5 text-sm font-bold rounded-xl botanical-input focus:outline-none" />
           </div>
           <div class="col-span-9">
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nome Pianta *</label>
-            <input type="text" id="plant-name" required placeholder="Es. Palma di Bambù, Falangio..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
+            <input type="text" id="plant-name" required class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:outline-none" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario</label>
-            <select id="plant-terrarium" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
-              <option value="Terrario 1 · Camaleonte">Terrario 1 · Camaleonte</option>
-              <option value="Terrario 2 · Pogona">Terrario 2 · Pogona</option>
-              <option value="Terrario 3 · Piante">Terrario 3 · Piante</option>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario</label>
+            <select id="plant-terrarium" class="w-full px-2.5 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:outline-none">
+              <option value="Terrario 1 · Jack">Terrario 1 (Jack)</option>
+              <option value="Terrario 3 · Piante">Terrario 3 (Piante)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Irrigazione ogni (giorni)</label>
-            <input type="number" min="1" max="30" id="plant-freq" value="3" required class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Ogni (giorni)</label>
+            <input type="number" min="1" max="30" id="plant-freq" value="3" required class="w-full px-3 py-2.5 text-sm font-mono-num font-bold rounded-xl botanical-input focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Orario Sveglia</label>
+            <input type="time" id="plant-reminder-time" value="14:00" required class="w-full px-2 py-2.5 text-sm font-mono-num font-bold rounded-xl botanical-input focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Tipo di Acqua</label>
-            <select id="plant-water-type" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
+            <select id="plant-water-type" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:outline-none">
               <option value="Demineralizzata / Osmosi">Demineralizzata / Osmosi</option>
               <option value="Decantata 24h">Decantata 24h (no cloro)</option>
               <option value="Acqua normale">Acqua normale</option>
@@ -325,7 +405,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nebulizzazione</label>
-            <select id="plant-mist" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
+            <select id="plant-mist" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:outline-none">
               <option value="Quotidiana (alta umidità)">Quotidiana</option>
               <option value="Ogni 2 giorni">Ogni 2 giorni</option>
               <option value="Leggera / Rara">Leggera / Rara</option>
@@ -334,8 +414,8 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Note Botaniche & Substrato</label>
-          <textarea id="plant-notes" rows="2" placeholder="Indicazioni su umidità e drenaggio..." class="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl botanical-input focus:border-emerald-400 focus:outline-none"></textarea>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Cose da fare & Note Botaniche</label>
+          <textarea id="plant-notes" rows="2" class="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl botanical-input focus:outline-none"></textarea>
         </div>
 
         <div class="flex gap-3 pt-3 border-t border-emerald-500/15">
@@ -351,38 +431,26 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- HEADER BOTANICAL STUDIO CON SELETTORE TEMA CHIARO / SCURO             -->
+  <!-- HEADER CON TEMA CHIARO/SCURO & NAVIGAZIONE 4 PAGINE                   -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-emerald-500/15 transition-colors duration-300" style="background-color: var(--header-bg);">
-    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Logo con germoglio che spunta -->
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-700/25 border border-emerald-400/35 flex items-center justify-center text-2xl shrink-0 shadow-md">
-          <span>🌿</span>
-          <svg class="sprout-badge absolute -top-2.5 -right-2 w-6 h-6 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21V11M12 11C12 6.5 16 4 20 4C20 8.5 16.5 11 12 11ZM12 14C12 10 8.5 7.5 4.5 7.5C4.5 11.5 8 14 12 14Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl shrink-0">
+          <span id="header-env-icon">🌿</span>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-theme-main truncate">ReptileCare</h1>
-            <span class="font-mono-num text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
-              PRO
-            </span>
-          </div>
-          <p id="today-date-subtitle" class="text-xs text-theme-muted font-medium truncate">Caricamento...</p>
+          <h1 class="text-base font-extrabold tracking-tight text-theme-main truncate">ReptileCare Studio</h1>
+          <p id="today-date-subtitle" class="text-[11px] text-theme-muted font-medium truncate">Caricamento...</p>
         </div>
       </div>
 
-      <!-- AZIONI RAPIDE + BOTTONE TEMA CHIARO/SCURO -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Bottone Chiaro / Scuro -->
+      <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
-          id="theme-toggle-btn"
           onclick="toggleTheme()"
           title="Cambia tema Chiaro / Scuro"
-          class="btn-tactile w-9 h-9 rounded-xl pill-neutral flex items-center justify-center text-base cursor-pointer shadow-sm"
+          class="btn-tactile w-9 h-9 rounded-xl pill-neutral flex items-center justify-center text-base cursor-pointer"
           aria-label="Cambia tema chiaro o scuro"
         >
           <span id="theme-toggle-icon">☀️</span>
@@ -391,53 +459,51 @@
         <button
           type="button"
           onclick="openNewPlantModal()"
-          class="btn-tactile bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-bold px-2.5 sm:px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1"
-          style="color: var(--accent-leaf);"
+          class="btn-tactile px-3 py-2 rounded-xl pill-neutral text-xs font-bold cursor-pointer"
         >
-          <span>🌱</span>
-          <span class="hidden sm:inline">+ Pianta</span>
-          <span class="sm:hidden">+🌿</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="openNewReptileModal()"
-          class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl cursor-pointer shadow-md shadow-emerald-500/20"
-        >
-          + Rettile
+          + Pianta
         </button>
       </div>
     </div>
 
-    <!-- BARRA DI NAVIGAZIONE BOTANICA -->
+    <!-- BARRA DI NAVIGAZIONE 4 PAGINE: HOME | 1. JACK | 2. REX | 3. PIANTE -->
     <div class="max-w-2xl mx-auto px-4 pb-3">
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-emerald-500/15" style="background: var(--nav-bg);">
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl border border-emerald-500/15" style="background: var(--nav-bg);">
         <button
           type="button"
-          id="tab-today"
-          onclick="switchTab('today')"
-          class="py-2 px-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer flex items-center justify-center gap-1.5"
+          id="nav-home"
+          onclick="switchPage('home')"
+          class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer flex items-center justify-center gap-1"
         >
-          <span>Oggi · 14:00</span>
+          <span>Home</span>
         </button>
 
         <button
           type="button"
-          id="tab-plants"
-          onclick="switchTab('plants')"
-          class="py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5"
+          id="nav-jack"
+          onclick="switchPage('jack')"
+          class="py-2 px-1.5 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1"
         >
-          <span>🌿 Piante (<span id="plants-count-tab">8</span>)</span>
+          <span>🦎 Jack</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-rex"
+          onclick="switchPage('rex')"
+          class="py-2 px-1.5 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1"
+        >
+          <span>🐉 Rex</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-plants"
+          onclick="switchPage('plants')"
+          class="py-2 px-1.5 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1"
+        >
+          <span>🌿 Piante</span>
           <span id="plants-due-badge" class="hidden bg-sky-400 text-slate-950 font-mono-num text-[10px] font-extrabold px-1.5 rounded-full">0</span>
-        </button>
-
-        <button
-          type="button"
-          id="tab-reptiles"
-          onclick="switchTab('reptiles')"
-          class="py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5"
-        >
-          <span>🦎 Terrari (<span id="reptiles-count-tab">0</span>)</span>
         </button>
       </div>
     </div>
@@ -446,22 +512,18 @@
   <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-4 py-5 space-y-6">
 
     <!-- =================================================================== -->
-    <!-- SCHEDA 1: PANORAMICA GIORNALIERA, TELEMETRIA & NOTIFICHE ORE 14:00   -->
+    <!-- PAGINA 0: HOME SEMPLICE, ORDINATA & ORARI PROMEMORIA                -->
     <!-- =================================================================== -->
-    <section id="section-today" class="space-y-6">
+    <section id="page-home" class="space-y-5">
 
-      <!-- BARRA DI STATO & TELEMETRIA GIORNALIERA (ANELLO COMPLETAMENTO) -->
+      <!-- 1. ANELLO TELEMETRIA GIORNALIERA -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4">
         <div class="space-y-1 min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Bio-Telemetry · Oggi</span>
-          </div>
-          <h2 id="daily-progress-title" class="text-base sm:text-lg font-extrabold text-theme-main">Routine Giornaliera</h2>
-          <p id="daily-progress-subtitle" class="text-xs text-theme-muted">Controllo acqua, pasti e irrigazione piante</p>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Riepilogo Giornaliero</span>
+          <h2 id="daily-progress-title" class="text-base sm:text-lg font-extrabold text-theme-main">Stato Terrari Oggi</h2>
+          <p id="daily-progress-subtitle" class="text-xs text-theme-muted">Controllo acqua, cibo e irrigazione</p>
         </div>
 
-        <!-- Anello Circolare SVG -->
         <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
           <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
             <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="6" fill="none" class="text-emerald-500/15" />
@@ -481,235 +543,426 @@
         </div>
       </div>
 
-      <!-- I TUOI 3 TERRARI INTERATTIVI (CLICCA PER VEDERE MICROCLIMA) -->
+      <!-- 2. ACCESSO RAPIDO AI 3 TERRARI -->
       <div class="space-y-2.5">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">I Tuoi 3 Terrari (tocca per parametri)</span>
-          <span class="text-[11px] font-semibold text-emerald-500">Microclima & Habitat</span>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted px-1">I Tuoi 3 Terrari</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <!-- Card Rapida Terrario 1: Jack -->
+          <button type="button" onclick="switchPage('jack')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-emerald-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Terrario 1 · Foresta</span>
+              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🦎 Jack & Palma</span>
+              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×40×150 cm</span>
+            </div>
+            <span class="text-xs font-bold text-emerald-500">Apri →</span>
+          </button>
+
+          <!-- Card Rapida Terrario 2: Rex -->
+          <button type="button" onclick="switchPage('rex')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-amber-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Terrario 2 · Deserto</span>
+              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🐉 Rex (Pogona)</span>
+              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">90×60×60 cm</span>
+            </div>
+            <span class="text-xs font-bold text-amber-500">Apri →</span>
+          </button>
+
+          <!-- Card Rapida Terrario 3: Piante -->
+          <button type="button" onclick="switchPage('plants')" class="botanical-card btn-tactile rounded-2xl p-4 text-left border-l-4 border-l-sky-400 cursor-pointer flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-500 block">Terrario 3 · Piante</span>
+              <span class="text-sm font-extrabold text-theme-main mt-0.5 block">🌿 7 Piante Tropicali</span>
+              <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">40×40×60 cm</span>
+            </div>
+            <span class="text-xs font-bold text-sky-500">Apri →</span>
+          </button>
         </div>
-
-        <div class="grid grid-cols-3 gap-2.5 pt-1">
-          <!-- Terrario 1 -->
-          <button type="button" onclick="toggleTerrariumSpecs(1)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-emerald-400 cursor-pointer">
-            <svg class="absolute -top-3 right-2 w-5 h-5 text-emerald-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 20C12 13 16.5 8 21 7C20 12 16 16 12 20ZM12 20C12 15 8 11 4 10.5C5 14.5 8.5 17.5 12 20Z"/>
-            </svg>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Terrario 1</span>
-            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🦎 Camaleonte</span>
-            <span class="text-[11px] text-theme-muted block truncate">🌴 Palma Bambù</span>
-          </button>
-
-          <!-- Terrario 2 -->
-          <button type="button" onclick="toggleTerrariumSpecs(2)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-amber-400 cursor-pointer">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Terrario 2</span>
-            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🐉 Pogona</span>
-            <span class="text-[11px] text-theme-muted block truncate">Calcio & D3</span>
-          </button>
-
-          <!-- Terrario 3 -->
-          <button type="button" onclick="toggleTerrariumSpecs(3)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-teal-400 cursor-pointer">
-            <svg class="absolute -top-3.5 right-1.5 w-6 h-6 text-teal-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11 21V12M11 12C11 7 15.5 4 20 4C19.5 9 16 12 11 12ZM11 15C11 11 7 8 3 8.5C3.5 12.5 7 15 11 15Z" stroke="currentColor" stroke-width="1.3"/>
-            </svg>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-500 block">Terrario 3</span>
-            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🌿 Bio-Attivo</span>
-            <span class="text-[11px] text-theme-muted block truncate">7 Piante</span>
-          </button>
-        </div>
-
-        <!-- Pannello Parametri Microclima Espandibile -->
-        <div id="terrarium-specs-drawer" class="hidden botanical-card rounded-2xl p-4 border-emerald-400/40 space-y-2.5"></div>
       </div>
 
-      <!-- CENTRO NOTIFICHE INDIVIDUALI ORE 14:00 -->
-      <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5 overflow-hidden">
-        <svg class="absolute top-0 right-0 w-24 h-24 text-emerald-400/[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none">
-          <path d="M100 0 C 70 15, 45 40, 30 75" stroke="currentColor" stroke-width="2"/>
-          <path d="M72 22 C 55 15, 42 22, 38 34 C 50 36, 63 32, 72 22 Z" fill="currentColor"/>
-          <path d="M52 44 C 36 38, 24 46, 20 58 C 32 60, 44 54, 52 44 Z" fill="currentColor"/>
-        </svg>
+      <!-- 3. COSA FARE OGGI IN BREVE (ACQUA + PASTI DEL GIORNO) -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted px-1">Attività di Oggi</h3>
+        <div id="home-today-checklist" class="space-y-2.5"></div>
+      </div>
 
+      <!-- 4. ORARI PROMEMORIA PERSONALIZZABILI (RETTILI E PIANTE) -->
+      <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-500 flex items-center justify-center text-lg shrink-0">
-              🔔
-            </div>
-            <div>
-              <h2 class="text-sm font-bold text-theme-main">Notifiche Individuali · Ore 14:00</h2>
-              <p id="notif-status-text" class="text-xs text-theme-muted mt-0.5">
-                Una notifica dedicata per ogni rettile e ogni singola pianta.
-              </p>
-            </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-500">Notifiche & Sveglie</span>
+            <h3 class="text-base font-extrabold text-theme-main">Orari Promemoria Personalizzati</h3>
+            <p id="notif-status-text" class="text-xs text-theme-muted mt-0.5">Scegli l'orario esatto per il cibo di ogni rettile e per le piante.</p>
           </div>
-          <span id="countdown-14" class="font-mono-num text-xs font-bold pill-neutral px-2.5 py-1 rounded-lg shrink-0">
-            14:00
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
             type="button"
             id="btn-enable-notif"
             onclick="enableBrowserNotifications()"
-            class="btn-tactile py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+            class="btn-tactile px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer shrink-0"
           >
-            <span>Attiva Notifiche App (14:00)</span>
+            🔔 Attiva
           </button>
+        </div>
 
+        <div id="home-reminder-settings" class="space-y-2.5"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-emerald-500/15">
           <button
             type="button"
-            onclick="downloadAllIndividualAlarms14()"
-            class="btn-tactile py-2.5 px-4 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+            onclick="downloadAllCustomAlarms()"
+            class="btn-tactile py-2.5 px-3 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span>Scarica Tutte le Sveglie (.ICS)</span>
+            <span>📅 Scarica Tutte le Sveglie (.ICS)</span>
           </button>
-        </div>
-
-        <div class="flex items-center justify-between pt-2 border-t border-emerald-500/15 text-[11px] text-theme-muted">
-          <span>Verifica funzionamento notifiche separate:</span>
-          <button type="button" onclick="sendIndividualNotifications(true)" class="text-emerald-500 hover:underline font-bold cursor-pointer">
-            Invia test adesso
+          <button
+            type="button"
+            onclick="sendIndividualNotifications(true)"
+            class="btn-tactile py-2.5 px-3 rounded-xl pill-neutral text-xs font-bold text-emerald-500 flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🔔 Invia Notifica di Test</span>
           </button>
-        </div>
-      </div>
-
-      <!-- CONTROLLO ACQUA RETTILI + IRRIGAZIONE PIANTE OGGI -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button
-          type="button"
-          id="task-water-btn"
-          onclick="toggleDailyTask('water')"
-          class="botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3"
-        >
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-lg shrink-0">
-              💧
-            </div>
-            <div>
-              <span class="block text-sm font-bold text-theme-main">Acqua Rettili</span>
-              <span class="block text-xs text-theme-muted">Ciotole & gocciolatoio</span>
-            </div>
-          </div>
-          <span id="task-water-check" class="w-6 h-6 rounded-lg border border-slate-400/50 flex items-center justify-center font-bold text-xs shrink-0"></span>
-        </button>
-
-        <button
-          type="button"
-          onclick="switchTab('plants')"
-          class="relative botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 hover:border-emerald-400/50"
-        >
-          <svg class="absolute -bottom-2 right-6 w-5 h-5 text-emerald-500/70 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/>
-          </svg>
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg shrink-0">
-              🌿
-            </div>
-            <div>
-              <span class="block text-sm font-bold text-theme-main">Irrigazione Piante</span>
-              <span id="today-plants-summary" class="block text-xs font-semibold text-emerald-500">Verifica scadenze →</span>
-            </div>
-          </div>
-          <span class="text-emerald-500 font-bold text-sm">→</span>
-        </button>
-      </div>
-
-      <!-- SEPARATORE BOTANICO SIMMETRICO -->
-      <div class="flex items-center gap-3 px-2" aria-hidden="true">
-        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-500/30 to-emerald-500/10"></div>
-        <span class="text-xs text-emerald-500/80">🌱 🍃 🌱</span>
-        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-emerald-500/30 to-emerald-500/10"></div>
-      </div>
-
-      <!-- PIANO ALIMENTARE GIORNALIERO RETTILI -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-theme-sub">Alimentazione & Calcio</h2>
-          <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
-        </div>
-
-        <div id="today-feeding-list" class="space-y-3"></div>
-      </div>
-
-      <!-- LEGENDA INTEGRATORI -->
-      <div class="botanical-subpanel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-theme-muted">
-        <span>Legenda integratori:</span>
-        <div class="flex items-center gap-4">
-          <span class="inline-flex items-center gap-1.5 text-theme-main">
-            <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 inline-block"></span> Calcio Puro
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-amber-500">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Calcio + D3
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-purple-500">
-            <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> Multivitaminico
-          </span>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SCHEDA 2: BOTANICA SPECIALIZZATA PER I 3 TERRARI                    -->
+    <!-- PAGINA 1: TERRARIO 1 — JACK (CAMALEONTE + PALMA DI BAMBÙ)           -->
     <!-- =================================================================== -->
-    <section id="section-plants" class="hidden space-y-5">
+    <section id="page-jack" class="hidden space-y-5">
 
-      <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-4 overflow-hidden">
-        <svg class="absolute -top-2 -right-2 w-28 h-28 text-emerald-400/15 pointer-events-none" viewBox="0 0 120 120" fill="none">
-          <path d="M115 5 C 85 20, 60 48, 42 85" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M88 22 C 70 12, 54 18, 48 32 C 62 36, 78 32, 88 22 Z" fill="currentColor"/>
-          <path d="M68 44 C 50 36, 36 44, 32 58 C 46 60, 60 54, 68 44 Z" fill="currentColor"/>
-          <path d="M96 34 C 104 52, 98 68, 84 74 C 80 60, 86 44, 96 34 Z" fill="currentColor"/>
-        </svg>
-
-        <div class="flex items-center justify-between gap-3 relative z-10">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Giardino Bio-Attivo & Terrari</span>
-            <h2 class="text-lg font-bold text-theme-main mt-0.5">Piante dei Terrari</h2>
-            <p class="text-xs text-theme-muted mt-0.5">Frequenza d'acqua, tipologia idrica e sveglia dedicata alle 14:00 per ogni specie.</p>
-          </div>
-          <button
-            type="button"
-            onclick="openNewPlantModal()"
-            class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer shrink-0 shadow-md shadow-emerald-500/20"
-          >
-            + Pianta
-          </button>
-        </div>
-
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1 relative z-10" id="terrarium-filter-bar"></div>
-      </div>
-
-      <div id="plants-container" class="space-y-6"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SCHEDA 3: GESTIONE COMPLETA TERRARI & RETTILI                       -->
-    <!-- =================================================================== -->
-    <section id="section-reptiles" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
+      <!-- Intestazione Foresta + Tasto Piccolino a Destra Scheda Allevamento -->
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-theme-main">Esemplari & Piano Settimanale</h2>
-          <p class="text-xs text-theme-muted">Personalizza dieta, integratori D3/Calcio Puro e sveglie singole.</p>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Terrario 1 · Habitat Foresta Pluviale</span>
+          <h2 class="text-xl font-extrabold text-theme-main">Jack & Palma di Bambù</h2>
         </div>
         <button
           type="button"
-          onclick="openNewReptileModal()"
-          class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer"
+          onclick="openCareSheet('jack')"
+          class="btn-tactile px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-500 text-[11px] font-bold cursor-pointer shrink-0 flex items-center gap-1"
         >
-          + Rettile
+          <span>📖</span>
+          <span>Scheda Allevamento</span>
         </button>
       </div>
 
-      <div id="all-reptiles-list" class="space-y-3"></div>
+      <!-- ICONA GRANDE STILIZZATA TERRARIO IN ALTEZZA (90 x 40 x 150 cm) -->
+      <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-emerald-500/30">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-emerald-500 flex items-center gap-1.5">🌿 Sviluppo Verticale</span>
+          <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">90 × 40 × 150 cm (H)</span>
+        </div>
+
+        <!-- Illustrazione Vettoriale Terrario Alto con Lampada Calda + Barra LED Lunga Fredda + Palma + Camaleonte -->
+        <div class="botanical-subpanel rounded-2xl p-3 flex justify-center">
+          <svg class="w-full max-w-[320px] h-auto" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Quota Altezza 150 cm a sinistra -->
+            <line x1="26" y1="54" x2="26" y2="344" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="20" y1="54" x2="32" y2="54" stroke="#34D399" stroke-width="1.5"/>
+            <line x1="20" y1="344" x2="32" y2="344" stroke="#34D399" stroke-width="1.5"/>
+            <text x="16" y="205" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" transform="rotate(-90 16 205)" text-anchor="middle">150 cm H</text>
+
+            <!-- Quota Larghezza 90 cm in basso -->
+            <line x1="58" y1="362" x2="278" y2="362" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="168" y="375" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">90 cm L × 40 cm P</text>
+
+            <!-- Plafoniera Barra LED Lunga Fredda 6500K/UVB (a sinistra/centro) -->
+            <rect x="64" y="26" width="136" height="14" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+            <rect x="70" y="36" width="124" height="4" rx="2" fill="#E0F2FE"/>
+            <!-- Fascio luce fredda LED -->
+            <polygon class="animate-lamp-beam" points="70,40 194,40 215,175 58,175" fill="url(#coldLedGrad)"/>
+            <text x="132" y="18" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">LED LUNGA FREDDA 6500K</text>
+
+            <!-- Cupola Lampada Spot Calda (a destra) -->
+            <path d="M214 42 C 214 22, 266 22, 266 42 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+            <ellipse cx="240" cy="43" rx="20" ry="4" fill="#FDE68A"/>
+            <!-- Fascio luce calda -->
+            <polygon class="animate-lamp-beam" points="222,45 258,45 276,170 196,170" fill="url(#warmSpotGrad)"/>
+            <text x="244" y="18" fill="#FBBF24" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">SPOT CALDA</text>
+
+            <!-- Struttura Rete/Vetro Terrario Alto -->
+            <rect x="58" y="54" width="220" height="290" rx="12" fill="rgba(16, 185, 129, 0.05)" stroke="#34D399" stroke-width="2.5"/>
+            <!-- Rete superiore di aerazione -->
+            <line x1="58" y1="66" x2="278" y2="66" stroke="#34D399" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+
+            <!-- Substrato Bio-Attivo sul fondo -->
+            <path d="M60 316 Q 168 308, 276 316 L 276 342 Q 276 343, 274 343 L 62 343 Q 60 343, 60 342 Z" fill="#291D16"/>
+            <path d="M60 316 Q 168 308, 276 316" stroke="#10B981" stroke-width="2" opacity="0.5"/>
+
+            <!-- Ramo diagonale di basking per Jack -->
+            <path d="M62 245 C 125 220, 185 165, 274 125" stroke="#78350F" stroke-width="9" stroke-linecap="round"/>
+            <path d="M145 202 C 165 170, 195 145, 225 105" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Palma di Bambù (Chamaedorea elegans) a sinistra -->
+            <g transform="translate(82, 165)">
+              <!-- Fusti di bambù -->
+              <path d="M35 152 Q 30 95, 24 45" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+              <path d="M44 152 Q 48 90, 56 38" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+              <path d="M39 152 Q 38 105, 39 58" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Fronde pennate Palma di Bambù -->
+              <path d="M24 48 C -2 32, -16 44, -22 62 C -8 54, 8 50, 24 48 Z" fill="#10B981"/>
+              <path d="M26 42 C 12 16, 30 4, 48 12 C 38 22, 30 32, 26 42 Z" fill="#34D399"/>
+              <path d="M55 40 C 78 22, 94 34, 100 52 C 84 44, 68 42, 55 40 Z" fill="#10B981"/>
+              <path d="M52 38 C 60 12, 42 0, 26 10 C 36 20, 44 28, 52 38 Z" fill="#059669"/>
+              <path d="M39 62 C 14 56, 2 70, -4 86 C 10 76, 24 68, 39 62 Z" fill="#34D399"/>
+              <path d="M42 64 C 66 56, 80 68, 86 84 C 72 74, 56 68, 42 64 Z" fill="#10B981"/>
+            </g>
+
+            <!-- Camaleonte Jack sul ramo sotto la zona calda -->
+            <g transform="translate(188, 128)">
+              <!-- Coda arricciata -->
+              <path d="M46 28 C 62 28, 66 42, 54 45 C 46 47, 44 39, 50 37" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <!-- Corpo camaleonte -->
+              <path d="M14 26 C 16 12, 38 10, 48 26 C 38 32, 22 32, 14 26 Z" fill="#10B981"/>
+              <!-- Striature -->
+              <line x1="25" y1="15" x2="24" y2="28" stroke="#047857" stroke-width="2"/>
+              <line x1="33" y1="15" x2="32" y2="28" stroke="#047857" stroke-width="2"/>
+              <line x1="40" y1="17" x2="39" y2="28" stroke="#047857" stroke-width="2"/>
+              <!-- Casco e testa -->
+              <path d="M2 22 C 2 11, 13 6, 17 15 L 16 26 L 3 25 Z" fill="#34D399"/>
+              <!-- Occhio a torretta -->
+              <circle cx="9" cy="18" r="3.5" fill="#FDE047"/>
+              <circle cx="9" cy="18" r="1.4" fill="#0F172A"/>
+              <!-- Zampe aggrappate al ramo -->
+              <path d="M18 28 L 15 36 M 38 28 L 36 36" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <defs>
+              <linearGradient id="coldLedGrad" x1="132" y1="40" x2="132" y2="175" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="warmSpotGrad" x1="240" y1="45" x2="240" y2="170" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SEZIONE DEDICATA ALLA PALMA DI BAMBÙ DENTRO IL TERRARIO DI JACK -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">🌴 Pianta nel Terrario · Palma di Bambù</h3>
+          <span class="text-[11px] text-theme-muted">Irrigazione & Promemoria</span>
+        </div>
+        <div id="jack-plant-container"></div>
+      </div>
+
+      <!-- SEZIONE DATI & DIETA DI JACK (CAMALEONTE) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">🦎 Dati & Dieta di Jack</h3>
+          <div class="flex gap-1 overflow-x-auto no-scrollbar" id="jack-day-pills"></div>
+        </div>
+        <div id="jack-reptile-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGINA 2: TERRARIO 2 — REX (POGONA · TEMA DESERTO)                  -->
+    <!-- =================================================================== -->
+    <section id="page-rex" class="hidden space-y-5">
+
+      <!-- Intestazione Deserto + Tasto Piccolino a Destra Scheda Allevamento -->
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-500">Terrario 2 · Habitat Deserticolo</span>
+          <h2 class="text-xl font-extrabold text-theme-main">Rex · Drago Barbuto</h2>
+        </div>
+        <button
+          type="button"
+          onclick="openCareSheet('rex')"
+          class="btn-tactile px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-500 text-[11px] font-bold cursor-pointer shrink-0 flex items-center gap-1"
+        >
+          <span>📖</span>
+          <span>Scheda Allevamento</span>
+        </button>
+      </div>
+
+      <!-- ICONA GRANDE STILIZZATA TERRARIO IN LARGHEZZA (90 x 60 x 60 cm) -->
+      <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-amber-500/30">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-amber-500 flex items-center gap-1.5">☀️ Sviluppo Orizzontale</span>
+          <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">90 × 60 × 60 cm (H)</span>
+        </div>
+
+        <!-- Illustrazione Vettoriale Terrario Largo con Lampada Calda + Lampada Fredda + Rocce + Rex -->
+        <div class="botanical-subpanel rounded-2xl p-3 flex justify-center">
+          <svg class="w-full max-w-[380px] h-auto" viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Quota Altezza 60 cm -->
+            <line x1="24" y1="54" x2="24" y2="194" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="18" y1="54" x2="30" y2="54" stroke="#FBBF24" stroke-width="1.5"/>
+            <line x1="18" y1="194" x2="30" y2="194" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="14" y="124" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" transform="rotate(-90 14 124)" text-anchor="middle">60 cm H</text>
+
+            <!-- Quota Larghezza 90 x 60 cm -->
+            <line x1="46" y1="212" x2="356" y2="212" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="201" y="225" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">90 cm L × 60 cm Profondità</text>
+
+            <!-- Cupola Lampada Calda Basking (a sinistra) -->
+            <path d="M74 42 C 74 20, 132 20, 132 42 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="1.8"/>
+            <ellipse cx="103" cy="43" rx="22" ry="4" fill="#FDE68A"/>
+            <polygon class="animate-lamp-beam" points="82,45 124,45 152,145 56,145" fill="url(#rexWarmGrad)"/>
+            <text x="103" y="16" fill="#FBBF24" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">LAMPADA CALDA</text>
+
+            <!-- Barra Lampada Fredda UVB 10.0 / LED (a destra) -->
+            <rect x="176" y="26" width="166" height="14" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+            <rect x="182" y="36" width="154" height="4" rx="2" fill="#E0F2FE"/>
+            <polygon class="animate-lamp-beam" points="182,40 336,40 350,145 168,145" fill="url(#rexColdGrad)"/>
+            <text x="259" y="16" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">LAMPADA FREDDA UVB 10.0</text>
+
+            <!-- Struttura Terrario Largo 90x60x60 -->
+            <rect x="46" y="54" width="310" height="140" rx="12" fill="rgba(245, 158, 11, 0.05)" stroke="#FBBF24" stroke-width="2.5"/>
+
+            <!-- Substrato Desertico Sabbia / Roccia -->
+            <path d="M48 168 Q 130 160, 215 168 T 354 164 L 354 192 L 48 192 Z" fill="#92400E" opacity="0.55"/>
+            <path d="M48 175 Q 160 168, 354 176 L 354 192 L 48 192 Z" fill="#B45309" opacity="0.65"/>
+
+            <!-- Roccia Piatta di Basking sotto la lampada calda -->
+            <path d="M62 172 L 76 138 L 136 138 L 154 172 Z" fill="#78716C" stroke="#A8A29E" stroke-width="1.5"/>
+            <path d="M76 138 L 136 138 L 128 146 L 82 146 Z" fill="#D6D3D1" opacity="0.4"/>
+
+            <!-- Ciotola acqua zona fresca a destra -->
+            <ellipse cx="305" cy="172" rx="22" ry="6" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
+
+            <!-- Pogona Rex sulla roccia di basking -->
+            <g transform="translate(80, 113)">
+              <!-- Coda lunga -->
+              <path d="M52 18 Q 84 16, 108 8" stroke="#D97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <!-- Corpo largo e appiattito -->
+              <ellipse cx="35" cy="17" rx="20" ry="8" fill="#F59E0B"/>
+              <!-- Spine laterali -->
+              <path d="M18 17 L 15 13 M 25 16 L 23 11 M 33 16 L 32 11 M 41 16 L 41 11" stroke="#FEF08A" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Testa triangolare e barba -->
+              <path d="M2 15 L 18 9 L 18 22 L 4 20 Z" fill="#FBBF24"/>
+              <path d="M7 20 Q 13 26, 19 21" stroke="#B45309" stroke-width="2.5" fill="none"/>
+              <!-- Occhio -->
+              <circle cx="11" cy="14" r="2" fill="#0F172A"/>
+              <!-- Zampe -->
+              <path d="M21 22 L 17 26 M 45 22 L 49 26" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <defs>
+              <linearGradient id="rexWarmGrad" x1="103" y1="45" x2="103" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="rexColdGrad" x1="259" y1="40" x2="259" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SEZIONE DATI & DIETA DI REX (POGONA) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-500">🐉 Dati & Dieta di Rex</h3>
+          <div class="flex gap-1 overflow-x-auto no-scrollbar" id="rex-day-pills"></div>
+        </div>
+        <div id="rex-reptile-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGINA 3: TERRARIO 3 — PIANTE (40 x 40 x 60 cm)                     -->
+    <!-- =================================================================== -->
+    <section id="page-plants" class="hidden space-y-5">
+
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-sky-500">Terrario 3 · Giardino Bio-Attivo</span>
+          <h2 class="text-xl font-extrabold text-theme-main">Terrario Piante</h2>
+        </div>
+        <button
+          type="button"
+          onclick="openNewPlantModal()"
+          class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer shrink-0"
+        >
+          + Aggiungi Pianta
+        </button>
+      </div>
+
+      <!-- ICONA GRANDE STILIZZATA TERRARIO PIANTE IN ALTEZZA (40 x 40 x 60 cm) -->
+      <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3 border-sky-400/30">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-sky-500 flex items-center gap-1.5">💡 Serra Compatta in Altezza</span>
+          <span class="font-mono-num font-bold pill-neutral px-2.5 py-0.5 rounded-full text-[11px]">40 × 40 × 60 cm (H)</span>
+        </div>
+
+        <!-- Illustrazione Vettoriale Terrario Piante 40x40x60 con Piccola Lampada Bianca -->
+        <div class="botanical-subpanel rounded-2xl p-3 flex justify-center">
+          <svg class="w-full max-w-[270px] h-auto" viewBox="0 0 270 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Quota Altezza 60 cm -->
+            <line x1="28" y1="54" x2="28" y2="254" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="22" y1="54" x2="34" y2="54" stroke="#38BDF8" stroke-width="1.5"/>
+            <line x1="22" y1="254" x2="34" y2="254" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="16" y="154" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" transform="rotate(-90 16 154)" text-anchor="middle">60 cm H</text>
+
+            <!-- Quota Base 40 x 40 cm -->
+            <line x1="65" y1="270" x2="215" y2="270" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="140" y="284" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">40 × 40 cm</text>
+
+            <!-- Piccola Lampada Bianca LED Superiore -->
+            <rect x="104" y="24" width="72" height="15" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>
+            <rect x="114" y="36" width="52" height="4" rx="2" fill="#FFFFFF"/>
+            <polygon class="animate-lamp-beam" points="114,40 166,40 198,175 82,175" fill="url(#plantWhiteLampGrad)"/>
+            <text x="140" y="16" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="9" font-weight="700" text-anchor="middle">PICCOLA LAMPADA BIANCA</text>
+
+            <!-- Struttura Vetro Terrario 40x40x60 -->
+            <rect x="65" y="54" width="150" height="200" rx="12" fill="rgba(56, 189, 248, 0.05)" stroke="#38BDF8" stroke-width="2.5"/>
+
+            <!-- Drenaggio Argilla + Terriccio Bio-Attivo -->
+            <rect x="67" y="236" width="146" height="16" rx="4" fill="#44403C"/>
+            <path d="M67 218 Q 140 212, 213 218 L 213 238 L 67 238 Z" fill="#291D16"/>
+
+            <!-- Piante Stilizzate Dentro il Terrario -->
+            <!-- Olmo Cinese (alberello centrale-destra) -->
+            <path d="M168 218 Q 164 175, 172 140" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="172" cy="134" rx="26" ry="15" fill="#15803D"/>
+            <ellipse cx="162" cy="126" rx="18" ry="11" fill="#22C55E"/>
+
+            <!-- Falangio & Asparagina a sinistra -->
+            <path d="M102 218 C 82 185, 76 160, 84 142 C 94 162, 100 188, 102 218 Z" fill="#34D399"/>
+            <path d="M104 218 C 102 180, 114 152, 128 140 C 122 166, 112 192, 104 218 Z" fill="#10B981"/>
+            <path d="M100 218 C 86 196, 72 186, 68 176 C 82 184, 92 200, 100 218 Z" fill="#6EE7B7"/>
+
+            <!-- Goeppertia & Pianta del Mosaico in primo piano -->
+            <ellipse cx="132" cy="198" rx="14" ry="9" transform="rotate(-20 132 198)" fill="#059669"/>
+            <ellipse cx="148" cy="202" rx="13" ry="8" transform="rotate(20 148 202)" fill="#34D399"/>
+            <circle cx="116" cy="208" r="7" fill="#10B981"/>
+            <circle cx="158" cy="210" r="7" fill="#6EE7B7"/>
+
+            <defs>
+              <linearGradient id="plantWhiteLampGrad" x1="140" y1="40" x2="140" y2="175" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.40"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SEZIONI DEDICATE PER OGNI TIPOLOGIA DI PIANTA -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-500">🌿 Tutte le Tipologie di Piante (7 Esemplari)</h3>
+          <span class="text-[11px] text-theme-muted">Orario & Frequenza</span>
+        </div>
+        <div id="terrarium3-plants-list" class="space-y-4"></div>
+      </div>
     </section>
 
   </main>
 
   <script type="module">
     // =========================================================================
-    // 0. VERSIONE APP, GESTIONE TEMA CHIARO/SCURO E FIREBASE CLOUD
+    // 0. VERSIONE APP, TEMA CHIARO/SCURO E FIREBASE CLOUD
     // =========================================================================
-    const APP_VERSION = "4.0.0";
+    const APP_VERSION = "5.0.0";
     const SHARED_DOC_ID = "gestione_rettili_3_terrari";
 
     const firebaseConfig = {
@@ -721,7 +974,6 @@
       appId: "1:1084068153978:web:84d839f0ad0ddfce7dc9c3"
     };
 
-    // Inizializza Tema Chiaro / Scuro
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('reptilecare_theme', theme);
@@ -731,17 +983,15 @@
       if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#05120E' : '#F2F7F4');
     }
 
-    const savedTheme = localStorage.getItem('reptilecare_theme') || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem('reptilecare_theme') || 'dark');
 
     window.toggleTheme = function() {
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'light' ? '☀️ Tema Serra di Giorno attivato' : '🌙 Tema Notte Tropicale attivato');
+      showToast(next === 'light' ? '☀️ Modalità Giorno attivata' : '🌙 Modalità Notte attivata');
     };
 
-    // Toast elegante di feedback
     let toastTimer = null;
     function showToast(msg, icon = '🌿') {
       const banner = document.getElementById('toast-banner');
@@ -755,124 +1005,91 @@
     }
 
     // =========================================================================
-    // 1. ICONA PNG BOTANICA PER LA SCHERMATA HOME
+    // 1. SCHEDE DI ALLEVAMENTO COMPLETE (JACK & REX)
     // =========================================================================
-    (function setupHomeIcon() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
+    const CARE_SHEETS = {
+      jack: {
+        tag: "Scheda Allevamento · Habitat Foresta",
+        title: "🦎 Jack — Camaleonte (90×40×150 cm)",
+        html: `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="botanical-subpanel rounded-2xl p-3">
+              <span class="block text-[10px] font-bold uppercase text-emerald-500">Temperatura</span>
+              <span class="font-bold text-theme-main block mt-0.5">24–26 °C ambiente<br>29–31 °C punto basking</span>
+            </div>
+            <div class="botanical-subpanel rounded-2xl p-3">
+              <span class="block text-[10px] font-bold uppercase text-sky-500">Umidità & Acqua</span>
+              <span class="font-bold text-theme-main block mt-0.5">60–80% (picchi serali)<br>Gocciolatoio + spray</span>
+            </div>
+          </div>
+          <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1.5">
+            <h4 class="font-extrabold text-theme-main">💡 Illuminazione Terrario Alto (90×40×150)</h4>
+            <p>• <strong>Lampada Calda (Spot):</strong> crea il punto di termoregolazione in alto sui rami superiori.</p>
+            <p>• <strong>Barra LED Lunga Fredda (6500K) + UVB 5.0/6%:</strong> illumina tutta l'altezza del terrario e favorisce la crescita della Palma di Bambù.</p>
+          </div>
+          <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1.5">
+            <h4 class="font-extrabold text-theme-main">🍽️ Alimentazione & Integrazione</h4>
+            <p>• <strong>Insetti base:</strong> Grilli, Blatte Dubia, locuste spolverati prima del pasto.</p>
+            <p>• <strong>Calcio Puro:</strong> quasi tutti i pasti. <strong>Calcio + D3:</strong> 1–2 volte a settimana. <strong>Multivitaminico:</strong> 1 volta a settimana.</p>
+            <p>• <strong>Idratazione:</strong> i camaleonti bevono gocce dalle foglie (Palma di Bambù) o dal gocciolatoio, raramente da ciotole ferme.</p>
+          </div>
+        `
+      },
+      rex: {
+        tag: "Scheda Allevamento · Habitat Deserticolo",
+        title: "🐉 Rex — Pogona vitticeps (90×60×60 cm)",
+        html: `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="botanical-subpanel rounded-2xl p-3">
+              <span class="block text-[10px] font-bold uppercase text-amber-500">Temperatura</span>
+              <span class="font-bold text-theme-main block mt-0.5">28–32 °C zona calda<br>38–40 °C roccia basking</span>
+            </div>
+            <div class="botanical-subpanel rounded-2xl p-3">
+              <span class="block text-[10px] font-bold uppercase text-sky-500">Umidità & Zona Fresca</span>
+              <span class="font-bold text-theme-main block mt-0.5">30–40% clima secco<br>24–26 °C lato fresco</span>
+            </div>
+          </div>
+          <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1.5">
+            <h4 class="font-extrabold text-theme-main">☀️ Illuminazione Terrario Largo (90×60×60)</h4>
+            <p>• <strong>Lampada Calda:</strong> posizionata sopra la roccia piatta per raggiungere 38–40 °C necessari alla digestione.</p>
+            <p>• <strong>Lampada Fredda UVB 10.0 / 12%:</strong> indispensabile per fissare il calcio ed evitare MOM (malattia ossea metabolica).</p>
+          </div>
+          <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1.5">
+            <h4 class="font-extrabold text-theme-main">🥗 Alimentazione & Integrazione</h4>
+            <p>• <strong>Vegetali (80% negli adulti):</strong> cicoria, indivia, rucola, tarassaco, radicchio, fiori di ibisco (evitare lattuga iceberg e spinaci).</p>
+            <p>• <strong>Insetti (20% negli adulti):</strong> Blatte Dubia, grilli, locuste 2–3 volte a settimana.</p>
+            <p>• <strong>Calcio & D3:</strong> spolverare regolarmente con Calcio Puro e alternare Calcio + D3 e Multivitaminico.</p>
+          </div>
+        `
+      }
+    };
 
-      const grad = ctx.createLinearGradient(0, 0, 512, 512);
-      grad.addColorStop(0, '#05120E');
-      grad.addColorStop(1, '#0E3328');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 512);
+    window.openCareSheet = function(who) {
+      const data = CARE_SHEETS[who];
+      if (!data) return;
+      document.getElementById('caresheet-tag').textContent = data.tag;
+      document.getElementById('caresheet-title').textContent = data.title;
+      document.getElementById('caresheet-body').innerHTML = data.html;
+      document.getElementById('caresheet-modal').classList.remove('hidden');
+    };
 
-      ctx.strokeStyle = '#10B981';
-      ctx.lineWidth = 20;
-      ctx.strokeRect(24, 24, 464, 464);
-
-      ctx.font = '185px Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🌿', 256, 215);
-
-      ctx.fillStyle = '#A7F3D0';
-      ctx.font = '900 46px Arial, sans-serif';
-      ctx.fillText('3 TERRARI · 14:00', 256, 424);
-
-      const pngUrl = canvas.toDataURL('image/png');
-      const linkFav = document.createElement('link');
-      linkFav.rel = 'icon';
-      linkFav.type = 'image/png';
-      linkFav.href = pngUrl;
-      document.head.appendChild(linkFav);
-
-      const linkApple = document.createElement('link');
-      linkApple.rel = 'apple-touch-icon';
-      linkApple.sizes = '512x512';
-      linkApple.href = pngUrl;
-      document.head.appendChild(linkApple);
-    })();
+    window.closeCareSheetModal = function() {
+      document.getElementById('caresheet-modal').classList.add('hidden');
+    };
 
     // =========================================================================
-    // 2. CONFIGURAZIONE ESATTA DEI TUOI 3 TERRARI & MICROCLIMI
+    // 2. DATI PREDEFINITI DEI 3 TERRARI (JACK, REX, PIANTE + ORARI PERSONALIZZATI)
     // =========================================================================
     const DAY_MS = 86400000;
 
-    const TERRARIUM_SPECS = {
-      1: {
-        title: "Terrario 1 · Camaleonte & Palma di Bambù",
-        tempDay: "24–26 °C (Basking 30 °C)",
-        tempNight: "18–20 °C",
-        humidity: "60–80% (picchi serali)",
-        uvb: "UVB 5.0 / 6% · Fotoperiodo 12h",
-        note: "Ventilazione alta (rete), gocciolatoio attivo e nebulizzazioni quotidiane su foglie di Palma di Bambù."
-      },
-      2: {
-        title: "Terrario 2 · Pogona (Drago Barbuto)",
-        tempDay: "28–32 °C (Basking 38–40 °C)",
-        tempNight: "20–22 °C",
-        humidity: "30–40% (clima arido)",
-        uvb: "UVB 10.0 / 12% · Fotoperiodo 12h",
-        note: "Zona calda ben asciutta per termoregolazione e sintesi D3; ciotola acqua fresca sempre disponibile."
-      },
-      3: {
-        title: "Terrario 3 · Giardino Bio-Attivo (7 Piante)",
-        tempDay: "22–25 °C",
-        tempNight: "18–20 °C",
-        humidity: "65–80% (tropicale)",
-        uvb: "Luce LED Fitostimolante 6500K",
-        note: "Ospita 1× Falangio, 1× Goeppertia, 2× Asparagina, 2× Pianta del Mosaico e 1× Olmo Cinese."
-      }
-    };
-
-    let openSpecId = null;
-    window.toggleTerrariumSpecs = function(id) {
-      const drawer = document.getElementById('terrarium-specs-drawer');
-      if (openSpecId === id) {
-        openSpecId = null;
-        drawer.classList.add('hidden');
-        return;
-      }
-      openSpecId = id;
-      const spec = TERRARIUM_SPECS[id];
-      drawer.innerHTML = `
-        <div class="flex items-center justify-between border-b border-emerald-500/15 pb-2">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">${spec.title}</h4>
-          <button type="button" onclick="toggleTerrariumSpecs(${id})" class="text-xs font-bold text-theme-muted hover:text-theme-main cursor-pointer">✕</button>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-1">
-          <div class="botanical-subpanel rounded-xl p-2">
-            <span class="block text-[9px] font-bold uppercase text-theme-muted">Temp. Giorno</span>
-            <span class="font-mono-num text-[11px] font-bold text-theme-main mt-0.5 block">${spec.tempDay}</span>
-          </div>
-          <div class="botanical-subpanel rounded-xl p-2">
-            <span class="block text-[9px] font-bold uppercase text-theme-muted">Temp. Notte</span>
-            <span class="font-mono-num text-[11px] font-bold text-theme-main mt-0.5 block">${spec.tempNight}</span>
-          </div>
-          <div class="botanical-subpanel rounded-xl p-2">
-            <span class="block text-[9px] font-bold uppercase text-theme-muted">Umidità</span>
-            <span class="font-mono-num text-[11px] font-bold text-sky-500 mt-0.5 block">${spec.humidity}</span>
-          </div>
-          <div class="botanical-subpanel rounded-xl p-2">
-            <span class="block text-[9px] font-bold uppercase text-theme-muted">Illuminazione</span>
-            <span class="text-[11px] font-bold text-amber-500 mt-0.5 block">${spec.uvb}</span>
-          </div>
-        </div>
-        <p class="text-xs text-theme-sub pt-1">🌱 ${spec.note}</p>
-      `;
-      drawer.classList.remove('hidden');
-    };
-
     const DEFAULT_REPTILES = [
       {
-        id: "rep_camaleonte",
-        terrarium: "Terrario 1 · Camaleonte",
+        id: "rep_jack",
+        terrarium: "Terrario 1 · Jack (Foresta)",
         icon: "🦎",
-        name: "Camaleonte",
-        species: "Terrario 1 (con Palma di Bambù)",
+        name: "Jack",
+        species: "Camaleonte · Terrario 90×40×150",
+        reminderTime: "14:00",
         schedule: {
           1: { food: "5-6 Grilli / Blatte Dubia", supplement: "CALCIO_PURO" },
           2: { food: "4-5 Grilli", supplement: "CALCIO_PURO" },
@@ -884,11 +1101,12 @@
         }
       },
       {
-        id: "rep_pogona",
-        terrarium: "Terrario 2 · Pogona",
+        id: "rep_rex",
+        terrarium: "Terrario 2 · Rex (Deserto)",
         icon: "🐉",
-        name: "Pogona",
-        species: "Terrario 2 (Drago Barbuto)",
+        name: "Rex",
+        species: "Pogona · Terrario 90×60×60",
+        reminderTime: "14:00",
         schedule: {
           1: { food: "Verdure fresche + 6 Blatte Dubia", supplement: "CALCIO_PURO" },
           2: { food: "Verdure fresche (cicoria/rucola)", supplement: "CALCIO_PURO" },
@@ -904,15 +1122,16 @@
     const DEFAULT_PLANTS = [
       {
         id: "plant_palma_bambu",
-        terrarium: "Terrario 1 · Camaleonte",
+        terrarium: "Terrario 1 · Jack",
         qty: 1,
         name: "Palma di Bambù",
         botanical: "Chamaedorea elegans",
         icon: "🌴",
         freqDays: 4,
+        reminderTime: "14:00",
         waterType: "Decantata 24h",
         mistFreq: "Quotidiana (alta umidità)",
-        notes: "Nel terrario del Camaleonte: terriccio umido ma ben drenato senza ristagni; sfrutta le nebulizzazioni giornaliere del camaleonte.",
+        notes: "Dentro il terrario di Jack: mantenere il terriccio umido ma ben drenato; nebulizzare le fronde così Jack può bere le gocce.",
         lastWateredAt: Date.now() - 4 * DAY_MS
       },
       {
@@ -923,9 +1142,10 @@
         botanical: "Chlorophytum comosum",
         icon: "🌱",
         freqDays: 5,
+        reminderTime: "14:00",
         waterType: "Decantata 24h",
         mistFreq: "Leggera / Rara",
-        notes: "Lascia asciugare i primi 2 cm di substrato prima di ribagnare. Le sue radici carnose trattengono acqua: teme i ristagni.",
+        notes: "Lascia asciugare i primi 2 cm di substrato prima di ribagnare. Le radici carnose trattengono acqua: evitare ristagni.",
         lastWateredAt: Date.now() - 5 * DAY_MS
       },
       {
@@ -936,9 +1156,10 @@
         botanical: "Calathea / Goeppertia",
         icon: "🪴",
         freqDays: 3,
+        reminderTime: "14:00",
         waterType: "Demineralizzata / Osmosi",
         mistFreq: "Quotidiana (alta umidità)",
-        notes: "Sensibile al calcare e al cloro (usa acqua osmotica/piovana). Substrato sempre leggermente umido, mai zuppo.",
+        notes: "Sensibile al calcare (usare acqua osmotica o demineralizzata). Substrato sempre leggermente umido, mai zuppo.",
         lastWateredAt: Date.now() - 3 * DAY_MS
       },
       {
@@ -949,9 +1170,10 @@
         botanical: "Asparagus setaceus",
         icon: "🌿",
         freqDays: 3,
+        reminderTime: "14:00",
         waterType: "Decantata 24h",
         mistFreq: "Quotidiana (alta umidità)",
-        notes: "2 piante: nebulizza spesso le fronde piumose; se l'aria è troppo secca ingiallisce e perde gli aghi.",
+        notes: "2 esemplari: nebulizzare spesso le fronde piumose per evitare che gli aghi ingialliscano.",
         lastWateredAt: Date.now() - 3 * DAY_MS
       },
       {
@@ -962,9 +1184,10 @@
         botanical: "Fittonia albivenis",
         icon: "🍃",
         freqDays: 2,
+        reminderTime: "14:00",
         waterType: "Demineralizzata / Osmosi",
         mistFreq: "Quotidiana (alta umidità)",
-        notes: "2 piante: molto assetata! Se il terreno si asciuga affloscia subito le foglie. Mantieni sempre buona umidità.",
+        notes: "2 esemplari: molto assetata! Se il terreno si asciuga affloscia subito le foglie. Mantenere alta umidità.",
         lastWateredAt: Date.now() - 2 * DAY_MS
       },
       {
@@ -975,9 +1198,10 @@
         botanical: "Ulmus parvifolia",
         icon: "🌳",
         freqDays: 3,
+        reminderTime: "14:00",
         waterType: "Decantata 24h",
         mistFreq: "Ogni 2 giorni",
-        notes: "Bagna bene il pane radicale quando la superficie inizia ad asciugarsi, assicurando ottimo drenaggio sul fondo.",
+        notes: "Bagnare bene il pane radicale quando la superficie inizia ad asciugarsi, assicurando ottimo drenaggio sul fondo.",
         lastWateredAt: Date.now() - 3 * DAY_MS
       }
     ];
@@ -1007,6 +1231,7 @@
     let state = {
       reptiles: [],
       plants: [],
+      plantsGlobalReminderTime: "14:00",
       dailyLog: {
         dateKey: getTodayDateKey(),
         waterDone: false,
@@ -1015,7 +1240,7 @@
     };
 
     let selectedDayKey = new Date().getDay();
-    let activeTerrariumFilter = "ALL";
+    let currentPage = "home";
     let useFirebase = false;
     let db = null;
     let firestoreFns = null;
@@ -1023,13 +1248,37 @@
     // =========================================================================
     // 3. SINCRONIZZAZIONE MEMORIA LOCALE + FIREBASE CLOUD
     // =========================================================================
+    function migrateLegacyData(raw) {
+      let reps = Array.isArray(raw.reptiles) && raw.reptiles.length > 0 ? raw.reptiles : DEFAULT_REPTILES;
+      reps = reps.map(r => {
+        if (r.id === "rep_camaleonte" || r.name === "Camaleonte") {
+          return { ...r, id: "rep_jack", name: "Jack", terrarium: "Terrario 1 · Jack (Foresta)", reminderTime: r.reminderTime || "14:00" };
+        }
+        if (r.id === "rep_pogona" || r.name === "Pogona") {
+          return { ...r, id: "rep_rex", name: "Rex", terrarium: "Terrario 2 · Rex (Deserto)", reminderTime: r.reminderTime || "14:00" };
+        }
+        return { ...r, reminderTime: r.reminderTime || "14:00" };
+      });
+
+      let pls = Array.isArray(raw.plants) && raw.plants.length > 0 ? raw.plants : DEFAULT_PLANTS;
+      pls = pls.map(p => ({
+        ...p,
+        terrarium: (p.terrarium && p.terrarium.includes("1")) ? "Terrario 1 · Jack" : "Terrario 3 · Piante",
+        reminderTime: p.reminderTime || raw.plantsGlobalReminderTime || "14:00"
+      }));
+
+      return {
+        reptiles: reps,
+        plants: pls,
+        plantsGlobalReminderTime: raw.plantsGlobalReminderTime || "14:00",
+        dailyLog: raw.dailyLog || state.dailyLog
+      };
+    }
+
     async function initStorage() {
-      const cached = localStorage.getItem('reptile_care_3terrari_v3');
+      const cached = localStorage.getItem('reptile_care_jack_rex_v5');
       if (cached) {
-        const parsed = JSON.parse(cached);
-        state.reptiles = parsed.reptiles && parsed.reptiles.length > 0 ? parsed.reptiles : DEFAULT_REPTILES;
-        state.plants = parsed.plants && parsed.plants.length > 0 ? parsed.plants : DEFAULT_PLANTS;
-        state.dailyLog = parsed.dailyLog || state.dailyLog;
+        state = migrateLegacyData(JSON.parse(cached));
       } else {
         state.reptiles = DEFAULT_REPTILES;
         state.plants = DEFAULT_PLANTS;
@@ -1048,12 +1297,9 @@
 
         onSnapshot(doc(db, "rettili", SHARED_DOC_ID), { includeMetadataChanges: true }, (snap) => {
           if (snap.exists()) {
-            const d = snap.data();
-            state.reptiles = d.reptiles && d.reptiles.length > 0 ? d.reptiles : DEFAULT_REPTILES;
-            state.plants = d.plants && d.plants.length > 0 ? d.plants : DEFAULT_PLANTS;
-            state.dailyLog = d.dailyLog || state.dailyLog;
+            state = migrateLegacyData(snap.data());
             ensureTodayLog();
-            localStorage.setItem('reptile_care_3terrari_v3', JSON.stringify(state));
+            localStorage.setItem('reptile_care_jack_rex_v5', JSON.stringify(state));
             renderAll();
           }
         });
@@ -1075,13 +1321,14 @@
 
     async function saveState() {
       ensureTodayLog();
-      localStorage.setItem('reptile_care_3terrari_v3', JSON.stringify(state));
+      localStorage.setItem('reptile_care_jack_rex_v5', JSON.stringify(state));
       renderAll();
 
       if (useFirebase && db && firestoreFns) {
         await firestoreFns.setDoc(firestoreFns.doc(db, "rettili", firestoreFns.docId), {
           reptiles: state.reptiles,
           plants: state.plants,
+          plantsGlobalReminderTime: state.plantsGlobalReminderTime,
           dailyLog: state.dailyLog,
           updatedAt: Date.now()
         });
@@ -1089,7 +1336,299 @@
     }
 
     // =========================================================================
-    // 4. LOGICA BOTANICA: CALCOLO SCADENZA IRRIGAZIONE PER SINGOLA PIANTA
+    // 4. NAVIGAZIONE TRA LE 4 PAGINE (HOME, JACK, REX, PIANTE)
+    // =========================================================================
+    window.switchPage = function(page) {
+      currentPage = page;
+      const pages = ['home', 'jack', 'rex', 'plants'];
+      pages.forEach(p => {
+        const sec = document.getElementById(`page-${p}`);
+        const btn = document.getElementById(`nav-${p}`);
+        if (p === page) {
+          sec.classList.remove('hidden');
+          const activeColor = p === 'rex' ? 'bg-amber-400 text-slate-950' : p === 'plants' ? 'bg-sky-400 text-slate-950' : 'bg-emerald-500 text-slate-950';
+          btn.className = `py-2 px-1.5 rounded-xl text-xs font-extrabold ${activeColor} transition cursor-pointer flex items-center justify-center gap-1 shadow-sm`;
+        } else {
+          sec.classList.add('hidden');
+          btn.className = "py-2 px-1.5 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1";
+        }
+      });
+
+      // Cambia atmosfera visiva (Foresta per Jack, Deserto per Rex, Botanica per Home/Piante)
+      document.body.classList.remove('env-home', 'env-forest', 'env-desert');
+      const forestBg = document.getElementById('bg-decor-forest');
+      const desertBg = document.getElementById('bg-decor-desert');
+      const headerIcon = document.getElementById('header-env-icon');
+
+      if (page === 'jack') {
+        document.body.classList.add('env-forest');
+        forestBg.classList.remove('hidden');
+        desertBg.classList.add('hidden');
+        headerIcon.textContent = '🦎';
+      } else if (page === 'rex') {
+        document.body.classList.add('env-desert');
+        forestBg.classList.add('hidden');
+        desertBg.classList.remove('hidden');
+        headerIcon.textContent = '🐉';
+      } else {
+        document.body.classList.add('env-home');
+        forestBg.classList.remove('hidden');
+        desertBg.classList.add('hidden');
+        headerIcon.textContent = '🌿';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // =========================================================================
+    // 5. ORARI PROMEMORIA PERSONALIZZABILI & SVEGLIE .ICS / NOTIFICHE
+    // =========================================================================
+    window.updateReptileReminderTime = async function(repId, newTime) {
+      if (!newTime) return;
+      const rep = state.reptiles.find(r => r.id === repId);
+      if (!rep) return;
+      rep.reminderTime = newTime;
+      showToast(`Orario cibo ${rep.name} impostato alle ${newTime}`, '⏰');
+      await saveState();
+    };
+
+    window.updatePlantReminderTime = async function(plantId, newTime) {
+      if (!newTime) return;
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      plant.reminderTime = newTime;
+      showToast(`Orario irrigazione ${plant.name} impostato alle ${newTime}`, '⏰');
+      await saveState();
+    };
+
+    window.updateAllPlantsReminderTime = async function(newTime) {
+      if (!newTime) return;
+      state.plantsGlobalReminderTime = newTime;
+      state.plants.forEach(p => { p.reminderTime = newTime; });
+      showToast(`Orario tutte le piante impostato alle ${newTime}`, '⏰');
+      await saveState();
+    };
+
+    window.enableBrowserNotifications = async function() {
+      if (!("Notification" in window)) {
+        alert("Usa i pulsanti 'Sveglia' per salvare i promemoria nel calendario del telefono!");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotificationUI();
+      if (perm === "granted") {
+        await window.sendIndividualNotifications(true);
+      }
+    };
+
+    window.sendIndividualNotifications = async function(isManualTest = false) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission !== "granted") {
+        if (isManualTest) await window.enableBrowserNotifications();
+        return;
+      }
+
+      const todayKey = new Date().getDay();
+      let sentCount = 0;
+
+      state.reptiles.forEach((rep) => {
+        const dayPlan = rep.schedule?.[todayKey];
+        const hasFood = Boolean(dayPlan && dayPlan.food && dayPlan.food.trim());
+        const calcLabel = CALCIUM_TYPES[dayPlan?.supplement]?.label || 'Nessun calcio';
+
+        if (isManualTest || hasFood) {
+          setTimeout(() => {
+            new Notification(`${rep.icon || '🦎'} ${rep.name} (${rep.reminderTime || '14:00'})`, {
+              tag: `reptile_${rep.id}`,
+              body: hasFood
+                ? `🍽️ ${dayPlan.food} · 🦴 ${calcLabel}`
+                : `💤 Giorno di digiuno · 💧 Controlla acqua`
+            });
+          }, sentCount * 350);
+          sentCount++;
+        }
+      });
+
+      state.plants.forEach((plant) => {
+        const st = getPlantWaterStatus(plant);
+        if (isManualTest || st.isDueToday) {
+          setTimeout(() => {
+            const qtyPrefix = plant.qty > 1 ? `${plant.qty}× ` : '';
+            new Notification(`${plant.icon || '🌿'} ${qtyPrefix}${plant.name} (${plant.reminderTime || '14:00'})`, {
+              tag: `plant_${plant.id}`,
+              body: `💧 Irrigazione (ogni ${plant.freqDays} gg) · Acqua: ${plant.waterType}`
+            });
+          }, sentCount * 350);
+          sentCount++;
+        }
+      });
+    };
+
+    function getCustomTimeTimestamps(timeStr = "14:00") {
+      const [hh, mm] = (timeStr || "14:00").split(":");
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mon = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hPad = String(hh || "14").padStart(2, '0');
+      const mPad = String(mm || "00").padStart(2, '0');
+      const endMin = String(Math.min(59, parseInt(mPad, 10) + 10)).padStart(2, '0');
+      return {
+        dtStart: `${yyyy}${mon}${dd}T${hPad}${mPad}00`,
+        dtEnd: `${yyyy}${mon}${dd}T${hPad}${endMin}00`
+      };
+    }
+
+    function buildReptileIcsEvents(rep) {
+      const { dtStart, dtEnd } = getCustomTimeTimestamps(rep.reminderTime || "14:00");
+      const eatingDays = DAYS.filter(d => rep.schedule?.[d.key]?.food && rep.schedule[d.key].food.trim());
+      if (eatingDays.length === 0) {
+        return [
+          "BEGIN:VEVENT",
+          `UID:reptile-${rep.id}-${Date.now()}@reptilecare`,
+          `DTSTAMP:${dtStart}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          "RRULE:FREQ=DAILY",
+          `SUMMARY:${rep.icon || '🦎'} ${rep.name}: Controllo Acqua`,
+          `DESCRIPTION:Ore ${rep.reminderTime || '14:00'} - Controlla acqua fresca per ${rep.name}.`,
+          "BEGIN:VALARM",
+          "TRIGGER:-PT0M",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:Controllo acqua ${rep.name}`,
+          "END:VALARM",
+          "END:VEVENT"
+        ].join("\r\n");
+      }
+
+      return eatingDays.map(d => {
+        const plan = rep.schedule[d.key];
+        const calcLabel = CALCIUM_TYPES[plan.supplement]?.label || 'Nessun calcio';
+        return [
+          "BEGIN:VEVENT",
+          `UID:reptile-${rep.id}-day${d.key}-${Date.now()}@reptilecare`,
+          `DTSTAMP:${dtStart}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          `RRULE:FREQ=WEEKLY;BYDAY=${d.ics}`,
+          `SUMMARY:${rep.icon || '🦎'} ${rep.name}: ${plan.food} (${calcLabel})`,
+          `DESCRIPTION:Ore ${rep.reminderTime || '14:00'} - Cibo: ${plan.food}. Integratore: ${calcLabel}.`,
+          "BEGIN:VALARM",
+          "TRIGGER:-PT0M",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:${rep.name}: ${plan.food} (${calcLabel})`,
+          "END:VALARM",
+          "END:VEVENT"
+        ].join("\r\n");
+      }).join("\r\n");
+    }
+
+    function buildPlantIcsEvent(plant) {
+      const { dtStart, dtEnd } = getCustomTimeTimestamps(plant.reminderTime || "14:00");
+      const qtyPrefix = plant.qty > 1 ? `${plant.qty}x ` : '';
+      return [
+        "BEGIN:VEVENT",
+        `UID:plant-${plant.id}-${Date.now()}@reptilecare`,
+        `DTSTAMP:${dtStart}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `RRULE:FREQ=DAILY;INTERVAL=${plant.freqDays}`,
+        `SUMMARY:🌿 Bagna ${qtyPrefix}${plant.name} (${plant.terrarium})`,
+        `DESCRIPTION:Ore ${plant.reminderTime || '14:00'} - Irriga ${qtyPrefix}${plant.name} ogni ${plant.freqDays} giorni. Acqua: ${plant.waterType}.`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Bagna ${qtyPrefix}${plant.name}`,
+        "END:VALARM",
+        "END:VEVENT"
+      ].join("\r\n");
+    }
+
+    function triggerIcsDownload(filename, eventsBody) {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ReptileCare//Notifiche Personalizzate//IT",
+        eventsBody,
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Sveglia calendario scaricata ✓', '📅');
+    }
+
+    window.downloadSingleReptileAlarm = function(reptileId) {
+      const rep = state.reptiles.find(r => r.id === reptileId);
+      if (!rep) return;
+      const safeName = rep.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      triggerIcsDownload(`sveglia_${safeName}.ics`, buildReptileIcsEvents(rep));
+    };
+
+    window.downloadSinglePlantAlarm = function(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      const safeName = plant.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      triggerIcsDownload(`sveglia_pianta_${safeName}.ics`, buildPlantIcsEvent(plant));
+    };
+
+    window.downloadAllCustomAlarms = function() {
+      const repEvents = state.reptiles.map(r => buildReptileIcsEvents(r)).join("\r\n");
+      const plantEvents = state.plants.map(p => buildPlantIcsEvent(p)).join("\r\n");
+      triggerIcsDownload("tutte_le_sveglie_terrari.ics", `${repEvents}\r\n${plantEvents}`);
+    };
+
+    function updateNotificationUI() {
+      const btn = document.getElementById('btn-enable-notif');
+      if (!("Notification" in window) || !btn) return;
+      if (Notification.permission === "granted") {
+        btn.textContent = "✓ Attive";
+        btn.className = "btn-tactile px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold cursor-pointer shrink-0";
+      }
+    }
+
+    // Controllo continuo orari personalizzati per notifiche browser
+    setInterval(() => {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const now = new Date();
+      const currentHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const todayKey = getTodayDateKey();
+      const dayOfWeek = now.getDay();
+
+      state.reptiles.forEach(rep => {
+        const targetTime = rep.reminderTime || "14:00";
+        const storageKey = `notified_rep_${rep.id}_${todayKey}_${targetTime}`;
+        if (currentHHMM === targetTime && !localStorage.getItem(storageKey)) {
+          localStorage.setItem(storageKey, "1");
+          const plan = rep.schedule?.[dayOfWeek];
+          const hasFood = Boolean(plan && plan.food && plan.food.trim());
+          new Notification(`${rep.icon} ${rep.name} (${targetTime})`, {
+            body: hasFood ? `🍽️ ${plan.food} · ${CALCIUM_TYPES[plan.supplement]?.label || ''}` : `💧 Controlla acqua fresca`
+          });
+        }
+      });
+
+      state.plants.forEach(plant => {
+        const targetTime = plant.reminderTime || "14:00";
+        const storageKey = `notified_plant_${plant.id}_${todayKey}_${targetTime}`;
+        const st = getPlantWaterStatus(plant);
+        if (currentHHMM === targetTime && st.isDueToday && !localStorage.getItem(storageKey)) {
+          localStorage.setItem(storageKey, "1");
+          new Notification(`🌿 Bagna ${plant.name} (${targetTime})`, {
+            body: `💧 Irrigazione ogni ${plant.freqDays} gg · Acqua: ${plant.waterType}`
+          });
+        }
+      });
+    }, 15000);
+
+    // =========================================================================
+    // 6. LOGICA PIANTE, PASTI & MODALI
     // =========================================================================
     function getPlantWaterStatus(plant) {
       const last = plant.lastWateredAt || (Date.now() - plant.freqDays * DAY_MS);
@@ -1115,248 +1654,8 @@
       const plant = state.plants.find(p => p.id === plantId);
       if (!plant) return;
       plant.lastWateredAt = Date.now();
-      showToast(`Irrigata: ${plant.name}`, '💧');
+      showToast(`Irrigata: ${plant.name} ✓`, '💧');
       await saveState();
-    };
-
-    window.setTerrariumFilter = function(terrarium) {
-      activeTerrariumFilter = terrarium;
-      renderPlantsSection();
-    };
-
-    // =========================================================================
-    // 5. NOTIFICHE INDIVIDUALI ORE 14:00 (1 PER RETTILE + 1 PER PIANTA)
-    // =========================================================================
-    window.enableBrowserNotifications = async function() {
-      if (!("Notification" in window)) {
-        alert("Questo browser non supporta le notifiche web. Usa i pulsanti 'Sveglia 14:00' su ogni rettile e su ogni pianta!");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      updateNotificationUI();
-      if (perm === "granted") {
-        await window.sendIndividualNotifications(true);
-      } else {
-        alert("Permesso notifiche bloccato dal telefono. Usa i pulsanti 'Sveglia 14:00' su ogni rettile e pianta!");
-      }
-    };
-
-    window.sendIndividualNotifications = async function(isManualTest = false) {
-      if (!("Notification" in window)) return;
-      if (Notification.permission !== "granted") {
-        if (isManualTest) await window.enableBrowserNotifications();
-        return;
-      }
-
-      const todayKey = new Date().getDay();
-      let sentCount = 0;
-
-      state.reptiles.forEach((rep) => {
-        const dayPlan = rep.schedule?.[todayKey];
-        const hasFood = Boolean(dayPlan && dayPlan.food && dayPlan.food.trim());
-        const calcLabel = CALCIUM_TYPES[dayPlan?.supplement]?.label || 'Nessun calcio';
-
-        if (isManualTest || hasFood) {
-          setTimeout(() => {
-            new Notification(`${rep.icon || '🦎'} ${rep.name} (${rep.terrarium || ''})`, {
-              tag: `reptile_${rep.id}`,
-              body: hasFood
-                ? `🍽️ ${dayPlan.food} · 🦴 ${calcLabel} · 💧 Controlla acqua`
-                : `💤 Giorno di digiuno · 💧 Controlla solo acqua fresca`
-            });
-          }, sentCount * 350);
-          sentCount++;
-        }
-      });
-
-      state.plants.forEach((plant) => {
-        const st = getPlantWaterStatus(plant);
-        if (isManualTest || st.isDueToday) {
-          setTimeout(() => {
-            const qtyPrefix = plant.qty > 1 ? `${plant.qty}× ` : '';
-            new Notification(`${plant.icon || '🌿'} ${qtyPrefix}${plant.name} (${plant.terrarium})`, {
-              tag: `plant_${plant.id}`,
-              body: `💧 Irrigazione (ogni ${plant.freqDays} gg) · Acqua: ${plant.waterType} · Nebulizza: ${plant.mistFreq}`
-            });
-          }, sentCount * 350);
-          sentCount++;
-        }
-      });
-    };
-
-    function buildReptileIcsEvents(rep, dtStart, dtEnd) {
-      const eatingDays = DAYS.filter(d => rep.schedule?.[d.key]?.food && rep.schedule[d.key].food.trim());
-      if (eatingDays.length === 0) {
-        return [
-          "BEGIN:VEVENT",
-          `UID:reptile-${rep.id}-${Date.now()}@reptilecare`,
-          `DTSTAMP:${dtStart}`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          "RRULE:FREQ=DAILY",
-          `SUMMARY:${rep.icon || '🦎'} ${rep.name} (${rep.terrarium || 'Terrario'}): Controllo Acqua`,
-          `DESCRIPTION:Ore 14:00 - Controlla e rinnova l'acqua fresca per ${rep.name}.`,
-          "BEGIN:VALARM",
-          "TRIGGER:-PT0M",
-          "ACTION:DISPLAY",
-          `DESCRIPTION:Ore 14:00 - Controllo acqua ${rep.name}`,
-          "END:VALARM",
-          "END:VEVENT"
-        ].join("\r\n");
-      }
-
-      return eatingDays.map(d => {
-        const plan = rep.schedule[d.key];
-        const calcLabel = CALCIUM_TYPES[plan.supplement]?.label || 'Nessun calcio';
-        return [
-          "BEGIN:VEVENT",
-          `UID:reptile-${rep.id}-day${d.key}-${Date.now()}@reptilecare`,
-          `DTSTAMP:${dtStart}`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          `RRULE:FREQ=WEEKLY;BYDAY=${d.ics}`,
-          `SUMMARY:${rep.icon || '🦎'} ${rep.name}: ${plan.food} (${calcLabel})`,
-          `DESCRIPTION:Ore 14:00 (${rep.terrarium || ''}) - Cibo: ${plan.food}. Integratore: ${calcLabel}. Controlla acqua.`,
-          "BEGIN:VALARM",
-          "TRIGGER:-PT0M",
-          "ACTION:DISPLAY",
-          `DESCRIPTION:${rep.name}: ${plan.food} (${calcLabel})`,
-          "END:VALARM",
-          "END:VEVENT"
-        ].join("\r\n");
-      }).join("\r\n");
-    }
-
-    function buildPlantIcsEvent(plant, dtStart, dtEnd) {
-      const qtyPrefix = plant.qty > 1 ? `${plant.qty}x ` : '';
-      return [
-        "BEGIN:VEVENT",
-        `UID:plant-${plant.id}-${Date.now()}@reptilecare`,
-        `DTSTAMP:${dtStart}`,
-        `DTSTART:${dtStart}`,
-        `DTEND:${dtEnd}`,
-        `RRULE:FREQ=DAILY;INTERVAL=${plant.freqDays}`,
-        `SUMMARY:🌿 Bagna ${qtyPrefix}${plant.name} (${plant.terrarium})`,
-        `DESCRIPTION:Ore 14:00 - Irriga ${qtyPrefix}${plant.name} (${plant.terrarium}) ogni ${plant.freqDays} giorni. Acqua: ${plant.waterType}. Nebulizza: ${plant.mistFreq}.`,
-        "BEGIN:VALARM",
-        "TRIGGER:-PT0M",
-        "ACTION:DISPLAY",
-        `DESCRIPTION:Bagna ${qtyPrefix}${plant.name} (${plant.terrarium})`,
-        "END:VALARM",
-        "END:VEVENT"
-      ].join("\r\n");
-    }
-
-    function triggerIcsDownload(filename, eventsBody) {
-      const icsContent = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//ReptileCare//Notifiche Individuali 14:00//IT",
-        eventsBody,
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Sveglia calendario 14:00 scaricata', '🔔');
-    }
-
-    function getToday14Timestamps() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      return {
-        dtStart: `${yyyy}${mm}${dd}T140000`,
-        dtEnd: `${yyyy}${mm}${dd}T141000`
-      };
-    }
-
-    window.downloadSingleReptileAlarm = function(reptileId) {
-      const rep = state.reptiles.find(r => r.id === reptileId);
-      if (!rep) return;
-      const { dtStart, dtEnd } = getToday14Timestamps();
-      const events = buildReptileIcsEvents(rep, dtStart, dtEnd);
-      const safeName = rep.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      triggerIcsDownload(`sveglia_${safeName}_14_00.ics`, events);
-    };
-
-    window.downloadSinglePlantAlarm = function(plantId) {
-      const plant = state.plants.find(p => p.id === plantId);
-      if (!plant) return;
-      const { dtStart, dtEnd } = getToday14Timestamps();
-      const event = buildPlantIcsEvent(plant, dtStart, dtEnd);
-      const safeName = plant.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      triggerIcsDownload(`sveglia_pianta_${safeName}_14_00.ics`, event);
-    };
-
-    window.downloadAllIndividualAlarms14 = function() {
-      const { dtStart, dtEnd } = getToday14Timestamps();
-      const repEvents = state.reptiles.map(r => buildReptileIcsEvents(r, dtStart, dtEnd)).join("\r\n");
-      const plantEvents = state.plants.map(p => buildPlantIcsEvent(p, dtStart, dtEnd)).join("\r\n");
-      triggerIcsDownload("tutte_le_sveglie_3_terrari_14.ics", `${repEvents}\r\n${plantEvents}`);
-    };
-
-    function updateNotificationUI() {
-      const statusEl = document.getElementById('notif-status-text');
-      const btn = document.getElementById('btn-enable-notif');
-      if (!("Notification" in window)) return;
-
-      if (Notification.permission === "granted") {
-        statusEl.textContent = "Notifiche singole attive: una notifica per rettile e una per pianta alle 14:00.";
-        btn.innerHTML = '<span>Notifiche Singole Attive ✓</span>';
-        btn.className = "btn-tactile py-2.5 px-4 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer";
-      }
-    }
-
-    setInterval(() => {
-      const now = new Date();
-      const target = new Date();
-      target.setHours(14, 0, 0, 0);
-      if (now >= target) target.setDate(target.getDate() + 1);
-
-      const diffMs = target - now;
-      const hrs = Math.floor(diffMs / 3600000);
-      const mins = Math.floor((diffMs % 3600000) / 60000);
-      const cd = document.getElementById('countdown-14');
-      if (cd) cd.textContent = `Tra ${hrs}h ${mins}m`;
-
-      const todayKey = getTodayDateKey();
-      if (now.getHours() === 14 && now.getMinutes() === 0) {
-        const lastNotified = localStorage.getItem('reptile_last_notified_day');
-        if (lastNotified !== todayKey && "Notification" in window && Notification.permission === "granted") {
-          localStorage.setItem('reptile_last_notified_day', todayKey);
-          window.sendIndividualNotifications(false);
-        }
-      }
-    }, 15000);
-
-    // =========================================================================
-    // 6. NAVIGAZIONE SCHEDE & TASK GIORNALIERI
-    // =========================================================================
-    window.switchTab = function(tab) {
-      const tabs = {
-        today: { btn: document.getElementById('tab-today'), sec: document.getElementById('section-today'), activeBg: 'bg-emerald-500 text-slate-950' },
-        plants: { btn: document.getElementById('tab-plants'), sec: document.getElementById('section-plants'), activeBg: 'bg-emerald-400 text-slate-950' },
-        reptiles: { btn: document.getElementById('tab-reptiles'), sec: document.getElementById('section-reptiles'), activeBg: 'bg-emerald-500 text-slate-950' }
-      };
-
-      Object.entries(tabs).forEach(([key, obj]) => {
-        if (key === tab) {
-          obj.btn.className = `py-2 px-2 rounded-xl text-xs font-extrabold ${obj.activeBg} transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm`;
-          obj.sec.classList.remove('hidden');
-        } else {
-          obj.btn.className = "py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5";
-          obj.sec.classList.add('hidden');
-        }
-      });
     };
 
     window.toggleDailyTask = async function(type) {
@@ -1383,16 +1682,15 @@
 
     window.selectScheduleDay = function(dayKey) {
       selectedDayKey = dayKey;
-      renderTodayFeedings();
+      renderAll();
     };
 
-    // =========================================================================
-    // 7. MODALI AGGIUNTA / MODIFICA PIANTE & RETTILI
-    // =========================================================================
+    // Modale Piante
     window.openNewPlantModal = function() {
       document.getElementById('edit-plant-id').value = '';
-      document.getElementById('plant-modal-title').textContent = 'Nuova Pianta Terrario';
+      document.getElementById('plant-modal-title').textContent = 'Nuova Pianta';
       document.getElementById('plant-form').reset();
+      document.getElementById('plant-reminder-time').value = state.plantsGlobalReminderTime || '14:00';
       document.getElementById('plant-modal').classList.remove('hidden');
     };
 
@@ -1405,6 +1703,7 @@
       document.getElementById('plant-name').value = p.name;
       document.getElementById('plant-terrarium').value = p.terrarium || 'Terrario 3 · Piante';
       document.getElementById('plant-freq').value = p.freqDays || 3;
+      document.getElementById('plant-reminder-time').value = p.reminderTime || '14:00';
       document.getElementById('plant-water-type').value = p.waterType || 'Decantata 24h';
       document.getElementById('plant-mist').value = p.mistFreq || 'Quotidiana (alta umidità)';
       document.getElementById('plant-notes').value = p.notes || '';
@@ -1422,6 +1721,7 @@
       const name = document.getElementById('plant-name').value.trim();
       const terrarium = document.getElementById('plant-terrarium').value;
       const freqDays = parseInt(document.getElementById('plant-freq').value, 10) || 3;
+      const reminderTime = document.getElementById('plant-reminder-time').value || '14:00';
       const waterType = document.getElementById('plant-water-type').value;
       const mistFreq = document.getElementById('plant-mist').value;
       const notes = document.getElementById('plant-notes').value.trim();
@@ -1435,6 +1735,7 @@
           existing.name = name;
           existing.terrarium = terrarium;
           existing.freqDays = freqDays;
+          existing.reminderTime = reminderTime;
           existing.waterType = waterType;
           existing.mistFreq = mistFreq;
           existing.notes = notes;
@@ -1448,6 +1749,7 @@
           botanical: '',
           icon: '🌿',
           freqDays,
+          reminderTime,
           waterType,
           mistFreq,
           notes,
@@ -1461,11 +1763,12 @@
     });
 
     window.deletePlant = async function(id) {
-      if (!confirm('Vuoi rimuovere questa pianta dal terrario?')) return;
+      if (!confirm('Vuoi rimuovere questa pianta?')) return;
       state.plants = state.plants.filter(p => p.id !== id);
       await saveState();
     };
 
+    // Modale Rettili
     function buildWeeklyInputsHTML(existingSchedule = {}) {
       const container = document.getElementById('weekly-schedule-inputs');
       container.innerHTML = DAYS.map(d => {
@@ -1478,11 +1781,11 @@
               data-day-food="${d.key}"
               value="${escapeAttr(entry.food || '')}"
               placeholder="Cibo..."
-              class="col-span-5 px-2.5 py-1.5 text-xs font-semibold rounded-lg botanical-input focus:border-emerald-400 focus:outline-none"
+              class="col-span-5 px-2.5 py-1.5 text-xs font-semibold rounded-lg botanical-input focus:outline-none"
             />
             <select
               data-day-supp="${d.key}"
-              class="col-span-5 px-2 py-1.5 text-xs font-bold rounded-lg botanical-input focus:border-emerald-400 focus:outline-none"
+              class="col-span-5 px-2 py-1.5 text-xs font-bold rounded-lg botanical-input focus:outline-none"
             >
               <option value="NONE" ${entry.supplement === 'NONE' ? 'selected' : ''}>Nessun calcio</option>
               <option value="CALCIO_PURO" ${entry.supplement === 'CALCIO_PURO' ? 'selected' : ''}>⚪ Calcio Puro</option>
@@ -1494,23 +1797,16 @@
       }).join('');
     }
 
-    window.openNewReptileModal = function() {
-      document.getElementById('edit-reptile-id').value = '';
-      document.getElementById('modal-title').textContent = 'Nuovo Rettile';
-      document.getElementById('reptile-form').reset();
-      buildWeeklyInputsHTML({});
-      document.getElementById('reptile-modal').classList.remove('hidden');
-    };
-
     window.openEditReptileModal = function(id) {
       const rep = state.reptiles.find(r => r.id === id);
       if (!rep) return;
       document.getElementById('edit-reptile-id').value = rep.id;
       document.getElementById('modal-title').textContent = `Modifica ${rep.name}`;
       document.getElementById('rep-icon').value = rep.icon || '🦎';
-      document.getElementById('rep-terrarium').value = rep.terrarium || 'Terrario 1 · Camaleonte';
       document.getElementById('rep-name').value = rep.name;
+      document.getElementById('rep-reminder-time').value = rep.reminderTime || '14:00';
       document.getElementById('rep-species').value = rep.species || '';
+      document.getElementById('rep-terrarium').value = rep.terrarium || 'Terrario 1 · Jack (Foresta)';
       buildWeeklyInputsHTML(rep.schedule || {});
       document.getElementById('reptile-modal').classList.remove('hidden');
     };
@@ -1522,11 +1818,14 @@
     document.getElementById('reptile-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('edit-reptile-id').value;
-      const icon = document.getElementById('rep-icon').value;
-      const terrarium = document.getElementById('rep-terrarium').value;
-      const name = document.getElementById('rep-name').value.trim();
-      const species = document.getElementById('rep-species').value.trim();
-      if (!name) return;
+      const rep = state.reptiles.find(r => r.id === editId);
+      if (!rep) return;
+
+      rep.icon = document.getElementById('rep-icon').value;
+      rep.name = document.getElementById('rep-name').value.trim();
+      rep.reminderTime = document.getElementById('rep-reminder-time').value || '14:00';
+      rep.species = document.getElementById('rep-species').value.trim();
+      rep.terrarium = document.getElementById('rep-terrarium').value;
 
       const schedule = {};
       DAYS.forEach(d => {
@@ -1534,42 +1833,200 @@
         const supplement = document.querySelector(`[data-day-supp="${d.key}"]`).value;
         schedule[d.key] = { food, supplement };
       });
-
-      if (editId) {
-        const existing = state.reptiles.find(r => r.id === editId);
-        if (existing) {
-          existing.icon = icon;
-          existing.terrarium = terrarium;
-          existing.name = name;
-          existing.species = species;
-          existing.schedule = schedule;
-        }
-      } else {
-        state.reptiles.push({
-          id: 'rep_' + Date.now(),
-          icon,
-          terrarium,
-          name,
-          species,
-          schedule
-        });
-      }
+      rep.schedule = schedule;
 
       closeReptileModal();
-      showToast('Scheda rettile aggiornata ✓', '🦎');
+      showToast(`Scheda ${rep.name} aggiornata ✓`, rep.icon);
       await saveState();
     });
 
-    window.deleteReptile = async function(id) {
-      if (!confirm('Vuoi eliminare questo rettile dal piano alimentare?')) return;
-      state.reptiles = state.reptiles.filter(r => r.id !== id);
-      await saveState();
-    };
+    // =========================================================================
+    // 7. COMPONENTI DI RENDERING RIUTILIZZABILI (PIANTE & RETTILI)
+    // =========================================================================
+    function renderPlantCardHTML(plant) {
+      const st = getPlantWaterStatus(plant);
+      const timesPerWeek = (7 / (plant.freqDays || 3)).toFixed(1).replace('.0', '');
+      let statusBadge = '';
+      if (st.wateredToday) {
+        statusBadge = `<span class="bg-emerald-500/20 text-emerald-500 border border-emerald-500/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Bagnata oggi ✓</span>`;
+      } else if (st.isDueToday) {
+        statusBadge = `<span class="bg-sky-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">💧 Da bagnare oggi</span>`;
+      } else if (st.isDueTomorrow) {
+        statusBadge = `<span class="bg-amber-400/20 text-amber-500 border border-amber-400/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Domani</span>`;
+      } else {
+        statusBadge = `<span class="pill-neutral text-[10px] font-semibold px-2.5 py-0.5 rounded-full">Tra ${st.daysRemaining} gg</span>`;
+      }
+
+      return `
+        <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5 ${st.isDueToday ? 'border-sky-400/60' : ''}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0 relative">
+                <span>${escapeHtml(plant.icon || '🌿')}</span>
+                ${plant.qty > 1 ? `<span class="absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 font-mono-num text-[10px] font-extrabold px-1.5 rounded-full">×${plant.qty}</span>` : ''}
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-base font-bold text-theme-main">${plant.qty > 1 ? `${plant.qty}× ` : ''}${escapeHtml(plant.name)}</h4>
+                  ${statusBadge}
+                </div>
+                ${plant.botanical ? `<p class="text-xs italic text-theme-muted mt-0.5">${escapeHtml(plant.botanical)}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openEditPlantModal('${plant.id}')" class="w-8 h-8 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center cursor-pointer">✎</button>
+              <button type="button" onclick="deletePlant('${plant.id}')" class="w-8 h-8 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-bold text-red-500 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+          </div>
+
+          <!-- Dettagli Irrigazione, Frequenza Settimanale e Orario Promemoria -->
+          <div class="botanical-subpanel grid grid-cols-3 divide-x divide-emerald-500/15 rounded-2xl py-2.5 text-center">
+            <div class="px-2">
+              <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Frequenza</span>
+              <span class="font-mono-num text-xs font-bold text-sky-500 mt-0.5 block">Ogni ${plant.freqDays} gg</span>
+              <span class="text-[10px] text-theme-muted block">(~${timesPerWeek}×/sett)</span>
+            </div>
+            <div class="px-2">
+              <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Acqua & Nebul.</span>
+              <span class="text-[11px] font-semibold text-theme-main mt-0.5 block truncate">${escapeHtml(plant.waterType.split(' ')[0])}</span>
+              <span class="text-[10px] text-emerald-500 block truncate">${escapeHtml(plant.mistFreq.split(' ')[0])}</span>
+            </div>
+            <div class="px-2 flex flex-col items-center justify-center">
+              <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted mb-0.5">Orario Sveglia</span>
+              <input
+                type="time"
+                value="${escapeAttr(plant.reminderTime || '14:00')}"
+                onchange="updatePlantReminderTime('${plant.id}', this.value)"
+                class="font-mono-num text-xs font-extrabold text-amber-500 bg-transparent border border-amber-500/30 rounded-lg px-1.5 py-0.5 text-center cursor-pointer focus:outline-none"
+              />
+            </div>
+          </div>
+
+          ${plant.notes ? `
+            <p class="text-xs text-theme-sub leading-relaxed px-1">
+              🌱 <strong>Cose da fare:</strong> ${escapeHtml(plant.notes)}
+            </p>
+          ` : ''}
+
+          <div class="grid grid-cols-12 gap-2 pt-0.5">
+            <button
+              type="button"
+              onclick="waterSinglePlant('${plant.id}')"
+              class="col-span-8 btn-tactile py-2.5 px-3 rounded-xl font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5 ${
+                st.wateredToday
+                  ? 'bg-emerald-500/20 border border-emerald-500/35 text-emerald-500'
+                  : 'bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold shadow-sm'
+              }"
+            >
+              <span>💧</span>
+              <span>${st.wateredToday ? 'Irrigata oggi ✓' : 'Segna bagnata ora'}</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="downloadSinglePlantAlarm('${plant.id}')"
+              class="col-span-4 btn-tactile py-2.5 px-2 rounded-xl pill-neutral text-amber-500 font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
+            >
+              <span>🔔</span>
+              <span class="font-mono-num">${escapeHtml(plant.reminderTime || '14:00')}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReptileDetailCardHTML(rep) {
+      const realTodayKey = new Date().getDay();
+      const dayPlan = rep.schedule?.[selectedDayKey] || { food: '', supplement: 'NONE' };
+      const hasFood = Boolean(dayPlan.food && dayPlan.food.trim());
+      const suppMeta = CALCIUM_TYPES[dayPlan.supplement] || CALCIUM_TYPES.NONE;
+      const isViewingToday = selectedDayKey === realTodayKey;
+      const isFed = isViewingToday && state.dailyLog.fedIds.includes(rep.id);
+      const accentColor = rep.id === 'rep_rex' ? 'text-amber-500' : 'text-emerald-500';
+
+      return `
+        <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl shrink-0">
+                ${escapeHtml(rep.icon || '🦎')}
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider ${accentColor} block">${escapeHtml(rep.species || rep.terrarium)}</span>
+                <h4 class="text-lg font-extrabold text-theme-main">${escapeHtml(rep.name)}</h4>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openEditReptileModal('${rep.id}')"
+              class="btn-tactile px-3 py-1.5 rounded-xl pill-neutral text-xs font-bold cursor-pointer shrink-0"
+            >
+              ✎ Modifica Dieta
+            </button>
+          </div>
+
+          <!-- Pasto del giorno selezionato -->
+          <div class="botanical-subpanel rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-theme-muted block">
+                Piano di ${DAYS.find(d => d.key === selectedDayKey)?.full || 'Oggi'}
+              </span>
+              ${hasFood ? `
+                <p class="text-sm font-bold text-theme-main mt-1">🍽️ ${escapeHtml(dayPlan.food)}</p>
+                <div class="mt-2">
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${suppMeta.badge}">
+                    ${suppMeta.label}
+                  </span>
+                </div>
+              ` : `
+                <p class="text-xs font-semibold text-theme-muted mt-1">💤 Giorno di digiuno · Solo acqua fresca</p>
+              `}
+            </div>
+
+            ${isViewingToday && hasFood ? `
+              <button
+                type="button"
+                onclick="toggleReptileFed('${rep.id}')"
+                class="btn-tactile px-3.5 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer shrink-0 ${
+                  isFed ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'
+                }"
+              >
+                ${isFed ? 'Dato ✓' : 'Segna dato'}
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Barra Orario Promemoria Personalizzato + Download Sveglia -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-500/15">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-theme-muted">⏰ Orario promemoria cibo:</span>
+              <input
+                type="time"
+                value="${escapeAttr(rep.reminderTime || '14:00')}"
+                onchange="updateReptileReminderTime('${rep.id}', this.value)"
+                class="font-mono-num text-xs font-extrabold text-amber-500 botanical-input rounded-xl px-2.5 py-1.5 cursor-pointer focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="button"
+              onclick="downloadSingleReptileAlarm('${rep.id}')"
+              class="btn-tactile px-3 py-1.5 rounded-xl pill-neutral text-amber-500 text-xs font-bold cursor-pointer flex items-center gap-1"
+            >
+              <span>🔔 Sveglia Telefono</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
 
     // =========================================================================
-    // 8. RENDERING INTERFACCIA BOTANICA + ANELLO TELEMETRIA
+    // 8. RENDERING GLOBALE DI TUTTE LE PAGINE
     // =========================================================================
-    function updateTelemetryRing() {
+    function renderHomePage() {
+      // 1. Anello Telemetria
       const realTodayKey = new Date().getDay();
       const repsEatingToday = state.reptiles.filter(r => r.schedule?.[realTodayKey]?.food?.trim());
       const plantsDueOrWateredToday = state.plants.filter(p => {
@@ -1587,167 +2044,136 @@
       const circumference = 163.36;
       const offset = circumference - (pct / 100) * circumference;
 
-      const circle = document.getElementById('progress-ring-circle');
-      const text = document.getElementById('progress-ring-text');
-      const title = document.getElementById('daily-progress-title');
-      const sub = document.getElementById('daily-progress-subtitle');
+      document.getElementById('progress-ring-circle').style.strokeDashoffset = offset;
+      document.getElementById('progress-ring-text').textContent = `${pct}%`;
+      document.getElementById('daily-progress-title').textContent =
+        pct === 100 ? "Tutto completato oggi!" : `${completedTasks} di ${totalTasks} attività completate`;
 
-      if (circle) circle.style.strokeDashoffset = offset;
-      if (text) text.textContent = `${pct}%`;
+      // 2. Checklist rapida nella Home
+      const checklist = document.getElementById('home-today-checklist');
+      const duePlants = state.plants.filter(p => getPlantWaterStatus(p).isDueToday);
 
-      if (pct === 100) {
-        title.textContent = "Terrari al 100% · Tutto perfetto!";
-        sub.textContent = "Tutti i parametri, pasti e piante di oggi completati";
-      } else {
-        title.textContent = `${completedTasks} di ${totalTasks} attività completate`;
-        sub.textContent = "Controllo acqua, pasti e irrigazione piante";
-      }
-    }
-
-    function renderPlantsSection() {
-      const totalAllPlants = state.plants.reduce((s, p) => s + (p.qty || 1), 0);
-      document.getElementById('plants-count-tab').textContent = totalAllPlants;
-
-      const terrariums = [...new Set(state.plants.map(p => p.terrarium || 'Terrario 3 · Piante'))].sort();
-      const filterBar = document.getElementById('terrarium-filter-bar');
-
-      filterBar.innerHTML = [
-        `<button type="button" onclick="setTerrariumFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === 'ALL' ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'}">Tutti i terrari</button>`,
-        ...terrariums.map(t => {
-          const totalQty = state.plants.filter(p => p.terrarium === t).reduce((s, p) => s + (p.qty || 1), 0);
-          return `<button type="button" onclick="setTerrariumFilter('${escapeAttr(t)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === t ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'}">${escapeHtml(t)} (${totalQty})</button>`;
-        })
-      ].join('');
-
-      const container = document.getElementById('plants-container');
-      const visibleTerrariums = activeTerrariumFilter === 'ALL' ? terrariums : [activeTerrariumFilter];
-
-      container.innerHTML = visibleTerrariums.map(terrName => {
-        const group = state.plants.filter(p => (p.terrarium || 'Terrario 3 · Piante') === terrName);
-        if (group.length === 0) return '';
-
-        const totalQty = group.reduce((s, p) => s + (p.qty || 1), 0);
-
-        return `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2 px-1">
-              <div class="flex items-center gap-2">
-                <span class="text-sm">🌿</span>
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-theme-main">${escapeHtml(terrName)}</h3>
-              </div>
-              <span class="font-mono-num text-[11px] font-semibold text-emerald-500">${totalQty} ${totalQty === 1 ? 'esemplare' : 'esemplari'}</span>
-            </div>
-
-            <div class="space-y-3.5">
-              ${group.map(plant => {
-                const st = getPlantWaterStatus(plant);
-                let statusBadge = '';
-                if (st.wateredToday) {
-                  statusBadge = `<span class="bg-emerald-500/20 text-emerald-500 border border-emerald-500/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Bagnata oggi ✓</span>`;
-                } else if (st.isDueToday) {
-                  statusBadge = `<span class="bg-sky-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">💧 Da bagnare oggi</span>`;
-                } else if (st.isDueTomorrow) {
-                  statusBadge = `<span class="bg-amber-400/20 text-amber-500 border border-amber-400/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Domani</span>`;
-                } else {
-                  statusBadge = `<span class="pill-neutral text-[10px] font-semibold px-2.5 py-0.5 rounded-full">Tra ${st.daysRemaining} gg</span>`;
-                }
-
-                return `
-                  <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5 ${st.isDueToday ? 'border-sky-400/60' : ''}">
-                    <!-- Germoglio botanico che spunta dal bordo superiore -->
-                    <svg class="absolute -top-3 left-6 w-5 h-5 text-emerald-500/80 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 21C12 14 16 9 20.5 8C19.5 13 15.5 17 12 21ZM12 21C12 16 8 12 4 11.5C5 15.5 8.5 18.5 12 21Z"/>
-                    </svg>
-
-                    <div class="flex items-start justify-between gap-3">
-                      <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-sky-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0 relative">
-                          <span>${escapeHtml(plant.icon || '🌿')}</span>
-                          ${plant.qty > 1 ? `<span class="absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 font-mono-num text-[10px] font-extrabold px-1.5 rounded-full shadow">×${plant.qty}</span>` : ''}
-                        </div>
-                        <div class="min-w-0">
-                          <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="text-base font-bold text-theme-main">${plant.qty > 1 ? `${plant.qty}× ` : ''}${escapeHtml(plant.name)}</h4>
-                            ${statusBadge}
-                          </div>
-                          ${plant.botanical ? `<p class="text-xs italic text-theme-muted mt-0.5">${escapeHtml(plant.botanical)}</p>` : ''}
-                        </div>
-                      </div>
-
-                      <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openEditPlantModal('${plant.id}')" class="w-8 h-8 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center cursor-pointer">✎</button>
-                        <button type="button" onclick="deletePlant('${plant.id}')" class="w-8 h-8 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-bold text-red-500 flex items-center justify-center cursor-pointer">✕</button>
-                      </div>
-                    </div>
-
-                    <div class="botanical-subpanel grid grid-cols-3 divide-x divide-emerald-500/15 rounded-2xl py-2.5 text-center">
-                      <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Frequenza</span>
-                        <span class="font-mono-num text-xs font-bold text-sky-500 mt-0.5 block">Ogni ${plant.freqDays} gg</span>
-                      </div>
-                      <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Acqua</span>
-                        <span class="text-[11px] font-semibold text-theme-main mt-0.5 block truncate">${escapeHtml(plant.waterType.split(' ')[0])}</span>
-                      </div>
-                      <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Nebulizza</span>
-                        <span class="text-[11px] font-semibold text-emerald-500 mt-0.5 block truncate">${escapeHtml(plant.mistFreq.split(' ')[0])}</span>
-                      </div>
-                    </div>
-
-                    ${plant.notes ? `
-                      <p class="text-xs text-theme-sub leading-relaxed px-1">
-                        🌱 ${escapeHtml(plant.notes)}
-                      </p>
-                    ` : ''}
-
-                    <div class="grid grid-cols-12 gap-2 pt-0.5">
-                      <button
-                        type="button"
-                        onclick="waterSinglePlant('${plant.id}')"
-                        class="col-span-8 btn-tactile py-2.5 px-3 rounded-xl font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5 ${
-                          st.wateredToday
-                            ? 'bg-emerald-500/20 border border-emerald-500/35 text-emerald-500'
-                            : 'bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold shadow-sm'
-                        }"
-                      >
-                        <span>💧</span>
-                        <span>${st.wateredToday ? 'Irrigata oggi ✓' : 'Segna bagnata ora'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onclick="downloadSinglePlantAlarm('${plant.id}')"
-                        title="Scarica sveglia telefono dedicata per questa pianta alle 14:00"
-                        class="col-span-4 btn-tactile py-2.5 px-2 rounded-xl pill-neutral text-amber-500 font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
-                      >
-                        <span>🔔</span>
-                        <span class="font-mono-num">14:00</span>
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+      checklist.innerHTML = `
+        <!-- Controllo Acqua -->
+        <button
+          type="button"
+          onclick="toggleDailyTask('water')"
+          class="w-full botanical-card btn-tactile p-3.5 rounded-2xl text-left flex items-center justify-between gap-3 cursor-pointer ${state.dailyLog.waterDone ? 'border-sky-400/60' : ''}"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-lg">💧</span>
+            <div>
+              <span class="text-sm font-bold text-theme-main block">Acqua & Gocciolatoio Rettili</span>
+              <span class="text-[11px] text-theme-muted">Controllo acqua fresca per Jack e Rex</span>
             </div>
           </div>
-        `;
-      }).join('');
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center font-extrabold text-xs ${state.dailyLog.waterDone ? 'bg-sky-400 text-slate-950' : 'border border-slate-400/50'}">
+            ${state.dailyLog.waterDone ? '✓' : ''}
+          </span>
+        </button>
+
+        <!-- Pasti Rettili Oggi -->
+        ${state.reptiles.map(rep => {
+          const plan = rep.schedule?.[realTodayKey];
+          const hasFood = Boolean(plan && plan.food && plan.food.trim());
+          const isFed = state.dailyLog.fedIds.includes(rep.id);
+          return `
+            <div class="botanical-card p-3.5 rounded-2xl flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl">${escapeHtml(rep.icon)}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-theme-main">${escapeHtml(rep.name)}</span>
+                    <span class="font-mono-num text-[10px] font-bold text-amber-500">⏰ ${escapeHtml(rep.reminderTime || '14:00')}</span>
+                  </div>
+                  <span class="text-xs text-theme-muted block truncate">
+                    ${hasFood ? `${escapeHtml(plan.food)} · ${CALCIUM_TYPES[plan.supplement]?.label || ''}` : 'Giorno di digiuno'}
+                  </span>
+                </div>
+              </div>
+              ${hasFood ? `
+                <button
+                  type="button"
+                  onclick="toggleReptileFed('${rep.id}')"
+                  class="btn-tactile px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0 ${isFed ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'}"
+                >
+                  ${isFed ? 'Dato ✓' : 'Segna'}
+                </button>
+              ` : `<span class="text-[11px] text-theme-muted font-semibold px-2">Riposo</span>`}
+            </div>
+          `;
+        }).join('')}
+
+        <!-- Piante da bagnare oggi -->
+        <button
+          type="button"
+          onclick="switchPage('plants')"
+          class="w-full botanical-card btn-tactile p-3.5 rounded-2xl text-left flex items-center justify-between gap-3 cursor-pointer"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🌿</span>
+            <div>
+              <span class="text-sm font-bold text-theme-main block">Irrigazione Piante</span>
+              <span class="text-xs font-semibold ${duePlants.length > 0 ? 'text-sky-500' : 'text-emerald-500'}">
+                ${duePlants.length > 0 ? `${duePlants.length} piante da bagnare oggi (${duePlants.map(p => p.name).join(', ')})` : 'Tutte le piante sono già irrigate ✓'}
+              </span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-theme-muted">→</span>
+        </button>
+      `;
+
+      // 3. Pannello Impostazione Orari Promemoria nella Home
+      const reminderBox = document.getElementById('home-reminder-settings');
+      reminderBox.innerHTML = `
+        ${state.reptiles.map(rep => `
+          <div class="botanical-subpanel rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-lg">${escapeHtml(rep.icon)}</span>
+              <div class="min-w-0">
+                <span class="text-xs font-bold text-theme-main block truncate">Cibo ${escapeHtml(rep.name)}</span>
+                <span class="text-[10px] text-theme-muted block truncate">${escapeHtml(rep.terrarium)}</span>
+              </div>
+            </div>
+            <input
+              type="time"
+              value="${escapeAttr(rep.reminderTime || '14:00')}"
+              onchange="updateReptileReminderTime('${rep.id}', this.value)"
+              class="font-mono-num text-xs font-extrabold text-amber-500 botanical-input rounded-xl px-2.5 py-1.5 cursor-pointer focus:outline-none"
+            />
+          </div>
+        `).join('')}
+
+        <div class="botanical-subpanel rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg">🌿</span>
+            <div class="min-w-0">
+              <span class="text-xs font-bold text-theme-main block truncate">Acqua Piante (Tutte)</span>
+              <span class="text-[10px] text-theme-muted block truncate">Palma di Bambù + Terrario Piante</span>
+            </div>
+          </div>
+          <input
+            type="time"
+            value="${escapeAttr(state.plantsGlobalReminderTime || '14:00')}"
+            onchange="updateAllPlantsReminderTime(this.value)"
+            class="font-mono-num text-xs font-extrabold text-sky-500 botanical-input rounded-xl px-2.5 py-1.5 cursor-pointer focus:outline-none"
+          />
+        </div>
+      `;
     }
 
-    function renderTodayFeedings() {
-      const pillsContainer = document.getElementById('day-selector-pills');
+    function renderDayPillsHTML(activeBgClass) {
       const realTodayKey = new Date().getDay();
-
-      pillsContainer.innerHTML = DAYS.map(d => {
+      return DAYS.map(d => {
         const isSelected = d.key === selectedDayKey;
         const isToday = d.key === realTodayKey;
         return `
           <button
             type="button"
             onclick="selectScheduleDay(${d.key})"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0 ${
+            class="px-2 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer shrink-0 ${
               isSelected
-                ? 'bg-emerald-500 text-slate-950'
+                ? activeBgClass
                 : isToday
                   ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
                   : 'pill-neutral'
@@ -1757,113 +2183,34 @@
           </button>
         `;
       }).join('');
-
-      const list = document.getElementById('today-feeding-list');
-      const isViewingToday = selectedDayKey === realTodayKey;
-
-      list.innerHTML = state.reptiles.map(rep => {
-        const dayPlan = rep.schedule?.[selectedDayKey] || { food: '', supplement: 'NONE' };
-        const hasFood = Boolean(dayPlan.food && dayPlan.food.trim());
-        const suppMeta = CALCIUM_TYPES[dayPlan.supplement] || CALCIUM_TYPES.NONE;
-        const isFed = isViewingToday && state.dailyLog.fedIds.includes(rep.id);
-
-        return `
-          <div class="relative botanical-card rounded-3xl p-4 sm:p-5 transition ${isFed ? 'border-emerald-400/50 opacity-85' : ''}">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-start gap-3.5 min-w-0">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl shrink-0 mt-0.5">
-                  ${escapeHtml(rep.icon || '🦎')}
-                </div>
-                <div class="min-w-0">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">
-                    ${escapeHtml(rep.terrarium || 'Terrario')}
-                  </span>
-                  <h3 class="text-base font-bold text-theme-main truncate">${escapeHtml(rep.name)}</h3>
-
-                  ${hasFood ? `
-                    <p class="text-sm font-semibold text-theme-sub mt-1.5">🍽️ ${escapeHtml(dayPlan.food)}</p>
-                    <div class="mt-2">
-                      <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${suppMeta.badge}">
-                        ${suppMeta.label}
-                      </span>
-                    </div>
-                  ` : `
-                    <p class="text-xs font-medium text-theme-muted mt-1">Giorno di digiuno · Solo acqua fresca</p>
-                  `}
-                </div>
-              </div>
-
-              <div class="flex flex-col items-end gap-2 shrink-0">
-                ${isViewingToday && hasFood ? `
-                  <button
-                    type="button"
-                    onclick="toggleReptileFed('${rep.id}')"
-                    class="btn-tactile px-3 py-2 rounded-xl font-bold text-xs cursor-pointer transition ${
-                      isFed
-                        ? 'bg-emerald-500 text-slate-950 font-extrabold'
-                        : 'pill-neutral font-bold'
-                    }"
-                  >
-                    ${isFed ? 'Dato ✓' : 'Segna dato'}
-                  </button>
-                ` : ''}
-
-                <button
-                  type="button"
-                  onclick="downloadSingleReptileAlarm('${rep.id}')"
-                  title="Scarica sveglia telefono dedicata per ${escapeAttr(rep.name)} alle 14:00"
-                  class="btn-tactile px-2.5 py-1.5 rounded-lg pill-neutral text-amber-500 font-bold text-[11px] cursor-pointer flex items-center gap-1"
-                >
-                  <span>🔔</span>
-                  <span class="font-mono-num">14:00</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
-    function renderAllReptilesTab() {
-      document.getElementById('reptiles-count-tab').textContent = state.reptiles.length;
-      const list = document.getElementById('all-reptiles-list');
+    function renderJackPage() {
+      document.getElementById('jack-day-pills').innerHTML = renderDayPillsHTML('bg-emerald-500 text-slate-950');
 
-      list.innerHTML = state.reptiles.map(rep => {
-        const activeDays = DAYS.filter(d => rep.schedule?.[d.key]?.food).map(d => d.short).join(', ');
-        return `
-          <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl shrink-0">
-                ${escapeHtml(rep.icon || '🦎')}
-              </div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">${escapeHtml(rep.terrarium || 'Terrario')}</span>
-                <h3 class="text-base font-bold text-theme-main truncate">${escapeHtml(rep.name)}</h3>
-                <p class="text-[11px] font-medium text-theme-muted mt-0.5 truncate">
-                  Pasti: ${activeDays || 'Nessun giorno impostato'}
-                </p>
-              </div>
-            </div>
+      // Palma di Bambù nel terrario di Jack
+      const jackPlants = state.plants.filter(p => (p.terrarium || '').includes('Jack') || p.id === 'plant_palma_bambu');
+      document.getElementById('jack-plant-container').innerHTML = jackPlants.map(p => renderPlantCardHTML(p)).join('');
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onclick="downloadSingleReptileAlarm('${rep.id}')"
-                title="Scarica sveglia 14:00 per ${escapeAttr(rep.name)}"
-                class="px-2.5 py-2 rounded-xl pill-neutral text-amber-500 text-xs font-bold cursor-pointer"
-              >
-                🔔 14:00
-              </button>
-              <button type="button" onclick="openEditReptileModal('${rep.id}')" class="px-3 py-2 rounded-xl pill-neutral text-xs font-bold cursor-pointer">
-                Modifica
-              </button>
-              <button type="button" onclick="deleteReptile('${rep.id}')" class="px-2.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-500 text-xs font-bold cursor-pointer">
-                ✕
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      // Dati Camaleonte Jack
+      const jackRep = state.reptiles.find(r => r.id === 'rep_jack') || state.reptiles[0];
+      if (jackRep) {
+        document.getElementById('jack-reptile-container').innerHTML = renderReptileDetailCardHTML(jackRep);
+      }
+    }
+
+    function renderRexPage() {
+      document.getElementById('rex-day-pills').innerHTML = renderDayPillsHTML('bg-amber-400 text-slate-950');
+
+      const rexRep = state.reptiles.find(r => r.id === 'rep_rex') || state.reptiles[1];
+      if (rexRep) {
+        document.getElementById('rex-reptile-container').innerHTML = renderReptileDetailCardHTML(rexRep);
+      }
+    }
+
+    function renderPlantsPage() {
+      const terrarium3Plants = state.plants.filter(p => !(p.terrarium || '').includes('Jack') && p.id !== 'plant_palma_bambu');
+      document.getElementById('terrarium3-plants-list').innerHTML = terrarium3Plants.map(p => renderPlantCardHTML(p)).join('');
     }
 
     function renderAll() {
@@ -1872,36 +2219,20 @@
       document.getElementById('today-date-subtitle').textContent =
         dateFormatted.charAt(0).toUpperCase() + dateFormatted.slice(1);
 
-      const waterBtn = document.getElementById('task-water-btn');
-      const waterCheck = document.getElementById('task-water-check');
-      if (state.dailyLog.waterDone) {
-        waterBtn.className = "botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 border-sky-400/60";
-        waterCheck.className = "w-6 h-6 rounded-lg bg-sky-400 text-slate-950 flex items-center justify-center font-extrabold text-xs shrink-0";
-        waterCheck.textContent = "✓";
-      } else {
-        waterBtn.className = "botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3";
-        waterCheck.className = "w-6 h-6 rounded-lg border border-slate-400/50 flex items-center justify-center font-bold text-xs shrink-0";
-        waterCheck.textContent = "";
-      }
-
       const duePlantsCount = state.plants.filter(p => getPlantWaterStatus(p).isDueToday).length;
       const badge = document.getElementById('plants-due-badge');
-      const todayPlantsSummary = document.getElementById('today-plants-summary');
-
       if (duePlantsCount > 0) {
         badge.classList.remove('hidden');
         badge.textContent = duePlantsCount;
-        todayPlantsSummary.textContent = `${duePlantsCount} ${duePlantsCount === 1 ? 'pianta da bagnare' : 'piante da bagnare'} oggi`;
       } else {
         badge.classList.add('hidden');
-        todayPlantsSummary.textContent = "Tutte irrigate · Vedi schede";
       }
 
       updateNotificationUI();
-      updateTelemetryRing();
-      renderTodayFeedings();
-      renderPlantsSection();
-      renderAllReptilesTab();
+      renderHomePage();
+      renderJackPage();
+      renderRexPage();
+      renderPlantsPage();
     }
 
     function escapeHtml(str) {
