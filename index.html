@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReptileCare Botanical Studio — 3 Terrari, Rettili & Piante</title>
+  <title>ReptileCare Pro — Bio-Lab & Botanical Telemetry</title>
 
   <!-- Anti-Cache per aggiornamento immediato -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -11,7 +11,7 @@
   <meta http-equiv="Expires" content="0" />
 
   <!-- Configurazione App Mobile (iPhone & Android) -->
-  <meta name="theme-color" content="#05120E" />
+  <meta name="theme-color" id="meta-theme-color" content="#05120E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rettili & Piante" />
@@ -23,24 +23,70 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-canopy: #05120E;
-      --surface-leaf: #0B1F19;
-      --border-botanical: rgba(52, 211, 153, 0.16);
+    /* =======================================================================
+       VARIABILI TEMA SCURO (NOTTE TROPICALE) & TEMA CHIARO (SERRA BOTANICA)
+       ======================================================================= */
+    :root, [data-theme="dark"] {
+      --bg-base: #05120E;
+      --bg-grad-1: rgba(16, 185, 129, 0.22);
+      --bg-grad-2: rgba(5, 150, 105, 0.16);
+      --bg-grad-3: rgba(14, 165, 233, 0.12);
+      --header-bg: rgba(5, 18, 14, 0.86);
+      --card-bg-top: rgba(14, 34, 27, 0.92);
+      --card-bg-bot: rgba(8, 20, 16, 0.97);
+      --card-border: rgba(52, 211, 153, 0.18);
+      --card-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.1);
+      --subpanel-bg: rgba(4, 12, 9, 0.52);
+      --subpanel-border: rgba(52, 211, 153, 0.12);
+      --input-bg: #071511;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-leaf: #34D399;
+      --leaf-watermark: rgba(16, 185, 129, 0.11);
+      --nav-bg: rgba(0, 0, 0, 0.45);
+      --pill-idle: rgba(255, 255, 255, 0.06);
+      --pill-idle-hover: rgba(255, 255, 255, 0.12);
     }
+
+    [data-theme="light"] {
+      --bg-base: #F2F7F4;
+      --bg-grad-1: rgba(16, 185, 129, 0.16);
+      --bg-grad-2: rgba(13, 148, 136, 0.11);
+      --bg-grad-3: rgba(2, 132, 199, 0.09);
+      --header-bg: rgba(242, 247, 244, 0.88);
+      --card-bg-top: rgba(255, 255, 255, 0.95);
+      --card-bg-bot: rgba(247, 251, 249, 0.98);
+      --card-border: rgba(16, 185, 129, 0.24);
+      --card-shadow: 0 12px 30px -8px rgba(6, 78, 59, 0.10), 0 2px 6px -1px rgba(6, 78, 59, 0.05);
+      --subpanel-bg: rgba(236, 245, 240, 0.85);
+      --subpanel-border: rgba(16, 185, 129, 0.16);
+      --input-bg: #FFFFFF;
+      --text-primary: #0F2922;
+      --text-secondary: #334E46;
+      --text-muted: #5C7870;
+      --accent-leaf: #059669;
+      --leaf-watermark: rgba(5, 150, 105, 0.09);
+      --nav-bg: rgba(226, 238, 232, 0.9);
+      --pill-idle: rgba(16, 185, 129, 0.08);
+      --pill-idle-hover: rgba(16, 185, 129, 0.16);
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canopy);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 85% 50% at 15% -5%, rgba(16, 185, 129, 0.22), transparent 60%),
-        radial-gradient(ellipse 70% 45% at 90% 10%, rgba(5, 150, 105, 0.16), transparent 55%),
-        radial-gradient(ellipse 65% 45% at 85% 100%, rgba(14, 165, 233, 0.12), transparent 60%);
-      color: #F1F5F9;
+        radial-gradient(ellipse 85% 50% at 15% -5%, var(--bg-grad-1), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 90% 10%, var(--bg-grad-2), transparent 55%),
+        radial-gradient(ellipse 65% 45% at 85% 100%, var(--bg-grad-3), transparent 60%);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       overflow-x: hidden;
     }
+
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
@@ -56,9 +102,9 @@
       50% { transform: rotate(-2.2deg) translateY(-3px); }
     }
     @keyframes sproutPop {
-      0% { transform: scale(0.85) rotate(-6deg); opacity: 0.75; }
-      50% { transform: scale(1.04) rotate(2deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+      0% { transform: scale(0.82) rotate(-8deg); opacity: 0.7; }
+      60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
     .animate-canopy-left {
       transform-origin: top left;
@@ -69,29 +115,49 @@
       animation: leafSwayReverse 11s ease-in-out infinite;
     }
     .sprout-badge {
-      animation: sproutPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: sproutPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Card Botaniche con nervature fogliari sottili */
+    /* Card Botaniche adattive Chiaro/Scuro */
     .botanical-card {
       position: relative;
       background:
         radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-        linear-gradient(175deg, rgba(14, 34, 27, 0.92) 0%, rgba(8, 20, 16, 0.97) 100%);
-      border: 1px solid var(--border-botanical);
-      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.09);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+        linear-gradient(175deg, var(--card-bg-top) 0%, var(--card-bg-bot) 100%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.3s ease, border-color 0.25s ease, box-shadow 0.3s ease;
     }
     .botanical-subpanel {
-      background: rgba(4, 12, 9, 0.52);
-      border: 1px solid rgba(52, 211, 153, 0.1);
+      background: var(--subpanel-bg);
+      border: 1px solid var(--subpanel-border);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
+    .botanical-input {
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+    }
+    .pill-neutral {
+      background: var(--pill-idle);
+      color: var(--text-secondary);
+      border: 1px solid var(--subpanel-border);
+    }
+    .pill-neutral:hover {
+      background: var(--pill-idle-hover);
+      color: var(--text-primary);
+    }
+    .text-theme-main { color: var(--text-primary); }
+    .text-theme-sub { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+
     .btn-tactile {
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .btn-tactile:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -100,11 +166,20 @@
 <body class="min-h-screen flex flex-col relative">
 
   <!-- ===================================================================== -->
+  <!-- TOAST DI CONFERMA ELEGANTISSIMO                                       -->
+  <!-- ===================================================================== -->
+  <div id="toast-banner" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
+    <div class="botanical-card px-4 py-2.5 rounded-full border border-emerald-400/50 shadow-2xl flex items-center gap-2 text-xs font-bold text-theme-main">
+      <span id="toast-icon">🌿</span>
+      <span id="toast-msg">Azione registrata</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- CORNICE BOTANICA DI SFONDO (FRONDE DI FELCE & FOGLIE TROPICALI)       -->
   <!-- ===================================================================== -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <!-- Fronde di felce in alto a sinistra -->
-    <svg class="animate-canopy-left absolute -top-6 -left-8 w-64 h-64 sm:w-80 sm:h-80 text-emerald-500/[0.11]" viewBox="0 0 260 260" fill="none">
+    <svg class="animate-canopy-left absolute -top-6 -left-8 w-64 h-64 sm:w-80 sm:h-80" style="color: var(--leaf-watermark);" viewBox="0 0 260 260" fill="none">
       <path d="M12 10 C 65 45, 125 105, 195 195" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M35 28 C 60 15, 85 18, 98 30 C 78 36, 56 35, 35 28 Z" fill="currentColor"/>
       <path d="M55 48 C 85 32, 118 36, 134 50 C 108 58, 80 56, 55 48 Z" fill="currentColor"/>
@@ -120,8 +195,7 @@
       <path d="M116 140 C 100 172, 104 204, 118 220 C 124 192, 122 166, 116 140 Z" fill="currentColor"/>
     </svg>
 
-    <!-- Foglie tropicali / Monstera in basso a destra -->
-    <svg class="animate-canopy-right absolute -bottom-10 -right-10 w-72 h-72 sm:w-96 sm:h-96 text-teal-400/[0.09]" viewBox="0 0 300 300" fill="none">
+    <svg class="animate-canopy-right absolute -bottom-10 -right-10 w-72 h-72 sm:w-96 sm:h-96" style="color: var(--leaf-watermark);" viewBox="0 0 300 300" fill="none">
       <path d="M285 285 C 215 235, 155 170, 95 85" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
       <path d="M240 245 C 180 250, 125 220, 105 175 C 145 175, 195 198, 240 245 Z" fill="currentColor"/>
       <path d="M205 205 C 145 205, 95 170, 80 125 C 122 128, 168 156, 205 205 Z" fill="currentColor"/>
@@ -134,14 +208,14 @@
   <!-- ===================================================================== -->
   <!-- MODALE AGGIUNGI / MODIFICA RETTILE E PIANO SETTIMANALE                -->
   <!-- ===================================================================== -->
-  <div id="reptile-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/35">
-      <div class="bg-[#0D261E] px-6 py-4 flex items-center justify-between border-b border-emerald-400/15">
+  <div id="reptile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-500/40">
+      <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">Scheda Esemplare</span>
-          <h3 id="modal-title" class="text-lg font-bold text-white">Nuovo Rettile</h3>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Scheda Esemplare</span>
+          <h3 id="modal-title" class="text-lg font-bold text-theme-main">Nuovo Rettile</h3>
         </div>
-        <button type="button" onclick="closeReptileModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <button type="button" onclick="closeReptileModal()" class="w-8 h-8 rounded-xl pill-neutral font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
 
       <form id="reptile-form" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
@@ -149,8 +223,8 @@
 
         <div class="grid grid-cols-12 gap-3">
           <div class="col-span-3">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Icona</label>
-            <select id="rep-icon" class="w-full px-2.5 py-2.5 text-lg rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Icona</label>
+            <select id="rep-icon" class="w-full px-2.5 py-2.5 text-lg rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
               <option value="🦎">🦎 Camaleonte/Geco</option>
               <option value="🐉">🐉 Pogona</option>
               <option value="🐍">🐍 Serpente</option>
@@ -158,8 +232,8 @@
             </select>
           </div>
           <div class="col-span-9">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Terrario di appartenenza</label>
-            <select id="rep-terrarium" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario di appartenenza</label>
+            <select id="rep-terrarium" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
               <option value="Terrario 1 · Camaleonte">Terrario 1 · Camaleonte</option>
               <option value="Terrario 2 · Pogona">Terrario 2 · Pogona</option>
               <option value="Terrario 3 · Piante">Terrario 3 · Piante</option>
@@ -169,25 +243,25 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nome Esemplare *</label>
-            <input type="text" id="rep-name" required placeholder="Es. Camaleonte, Pogona..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nome Esemplare *</label>
+            <input type="text" id="rep-name" required placeholder="Es. Camaleonte, Pogona..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Specie</label>
-            <input type="text" id="rep-species" placeholder="Es. Chamaeleo calyptratus" class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Specie</label>
+            <input type="text" id="rep-species" placeholder="Es. Chamaeleo calyptratus" class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
           </div>
         </div>
 
-        <div class="space-y-2 pt-2 border-t border-white/10">
+        <div class="space-y-2 pt-2 border-t border-emerald-500/15">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-emerald-400">Piano Pasti & Integratori (7 Giorni)</label>
-            <span class="text-[11px] text-slate-400">Vuoto = digiuno</span>
+            <label class="text-xs font-bold uppercase tracking-wider text-emerald-500">Piano Pasti & Integratori (7 Giorni)</label>
+            <span class="text-[11px] text-theme-muted">Vuoto = digiuno</span>
           </div>
           <div id="weekly-schedule-inputs" class="space-y-1.5"></div>
         </div>
 
-        <div class="flex gap-3 pt-4 border-t border-white/10">
-          <button type="button" onclick="closeReptileModal()" class="flex-1 py-3 rounded-xl border border-white/15 text-xs font-bold text-slate-300 hover:bg-white/5 cursor-pointer">
+        <div class="flex gap-3 pt-4 border-t border-emerald-500/15">
+          <button type="button" onclick="closeReptileModal()" class="flex-1 py-3 rounded-xl pill-neutral text-xs font-bold cursor-pointer">
             Annulla
           </button>
           <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
@@ -201,14 +275,14 @@
   <!-- ===================================================================== -->
   <!-- MODALE AGGIUNGI / MODIFICA SCHEDA BOTANICA PIANTA                     -->
   <!-- ===================================================================== -->
-  <div id="plant-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-400/35">
-      <div class="bg-[#0B2622] px-6 py-4 flex items-center justify-between border-b border-emerald-400/15">
+  <div id="plant-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="botanical-card max-w-lg w-full rounded-3xl overflow-hidden my-auto border border-emerald-400/40">
+      <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Scheda Botanica</span>
-          <h3 id="plant-modal-title" class="text-lg font-bold text-white">Configura Pianta</h3>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Scheda Botanica</span>
+          <h3 id="plant-modal-title" class="text-lg font-bold text-theme-main">Configura Pianta</h3>
         </div>
-        <button type="button" onclick="closePlantModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <button type="button" onclick="closePlantModal()" class="w-8 h-8 rounded-xl pill-neutral font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
 
       <form id="plant-form" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
@@ -216,42 +290,42 @@
 
         <div class="grid grid-cols-12 gap-3">
           <div class="col-span-3">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Quantità</label>
-            <input type="number" min="1" max="20" id="plant-qty" value="1" required class="w-full px-3 py-2.5 text-sm font-bold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Quantità</label>
+            <input type="number" min="1" max="20" id="plant-qty" value="1" required class="w-full px-3 py-2.5 text-sm font-bold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
           </div>
           <div class="col-span-9">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nome Pianta *</label>
-            <input type="text" id="plant-name" required placeholder="Es. Palma di Bambù, Falangio..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nome Pianta *</label>
+            <input type="text" id="plant-name" required placeholder="Es. Palma di Bambù, Falangio..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Terrario</label>
-            <select id="plant-terrarium" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Terrario</label>
+            <select id="plant-terrarium" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
               <option value="Terrario 1 · Camaleonte">Terrario 1 · Camaleonte</option>
               <option value="Terrario 2 · Pogona">Terrario 2 · Pogona</option>
               <option value="Terrario 3 · Piante">Terrario 3 · Piante</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Irrigazione ogni (giorni)</label>
-            <input type="number" min="1" max="30" id="plant-freq" value="3" required class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Irrigazione ogni (giorni)</label>
+            <input type="number" min="1" max="30" id="plant-freq" value="3" required class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tipo di Acqua</label>
-            <select id="plant-water-type" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Tipo di Acqua</label>
+            <select id="plant-water-type" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
               <option value="Demineralizzata / Osmosi">Demineralizzata / Osmosi</option>
               <option value="Decantata 24h">Decantata 24h (no cloro)</option>
               <option value="Acqua normale">Acqua normale</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nebulizzazione</label>
-            <select id="plant-mist" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Nebulizzazione</label>
+            <select id="plant-mist" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl botanical-input focus:border-emerald-400 focus:outline-none">
               <option value="Quotidiana (alta umidità)">Quotidiana</option>
               <option value="Ogni 2 giorni">Ogni 2 giorni</option>
               <option value="Leggera / Rara">Leggera / Rara</option>
@@ -260,15 +334,15 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Note Botaniche & Substrato</label>
-          <textarea id="plant-notes" rows="2" placeholder="Indicazioni su umidità e drenaggio..." class="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none"></textarea>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1.5">Note Botaniche & Substrato</label>
+          <textarea id="plant-notes" rows="2" placeholder="Indicazioni su umidità e drenaggio..." class="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl botanical-input focus:border-emerald-400 focus:outline-none"></textarea>
         </div>
 
-        <div class="flex gap-3 pt-3 border-t border-white/10">
-          <button type="button" onclick="closePlantModal()" class="flex-1 py-3 rounded-xl border border-white/15 text-xs font-bold text-slate-300 hover:bg-white/5 cursor-pointer">
+        <div class="flex gap-3 pt-3 border-t border-emerald-500/15">
+          <button type="button" onclick="closePlantModal()" class="flex-1 py-3 rounded-xl pill-neutral text-xs font-bold cursor-pointer">
             Annulla
           </button>
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
             Salva Pianta
           </button>
         </div>
@@ -277,42 +351,58 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- HEADER BOTANICAL STUDIO CON GERMOGLIO DECORATIVO                      -->
+  <!-- HEADER BOTANICAL STUDIO CON SELETTORE TEMA CHIARO / SCURO             -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-[#05120E]/88 backdrop-blur-xl border-b border-emerald-500/15">
-    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-emerald-500/15 transition-colors duration-300" style="background-color: var(--header-bg);">
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
         <!-- Logo con germoglio che spunta -->
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-700/25 border border-emerald-400/35 flex items-center justify-center text-2xl shrink-0 shadow-lg shadow-emerald-950/50">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-700/25 border border-emerald-400/35 flex items-center justify-center text-2xl shrink-0 shadow-md">
           <span>🌿</span>
-          <svg class="sprout-badge absolute -top-2.5 -right-2 w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="sprout-badge absolute -top-2.5 -right-2 w-6 h-6 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 21V11M12 11C12 6.5 16 4 20 4C20 8.5 16.5 11 12 11ZM12 14C12 10 8.5 7.5 4.5 7.5C4.5 11.5 8 14 12 14Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">ReptileCare</h1>
-            <span class="font-mono-num text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 px-2 py-0.5 rounded-full">
-              🌱 3 TERRARI
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-theme-main truncate">ReptileCare</h1>
+            <span class="font-mono-num text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
+              PRO
             </span>
           </div>
-          <p id="today-date-subtitle" class="text-xs text-emerald-200/75 font-medium">Caricamento...</p>
+          <p id="today-date-subtitle" class="text-xs text-theme-muted font-medium truncate">Caricamento...</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <!-- AZIONI RAPIDE + BOTTONE TEMA CHIARO/SCURO -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Bottone Chiaro / Scuro -->
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          title="Cambia tema Chiaro / Scuro"
+          class="btn-tactile w-9 h-9 rounded-xl pill-neutral flex items-center justify-center text-base cursor-pointer shadow-sm"
+          aria-label="Cambia tema chiaro o scuro"
+        >
+          <span id="theme-toggle-icon">☀️</span>
+        </button>
+
         <button
           type="button"
           onclick="openNewPlantModal()"
-          class="btn-tactile bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1"
+          class="btn-tactile bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-bold px-2.5 sm:px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1"
+          style="color: var(--accent-leaf);"
         >
           <span>🌱</span>
-          <span>+ Pianta</span>
+          <span class="hidden sm:inline">+ Pianta</span>
+          <span class="sm:hidden">+🌿</span>
         </button>
+
         <button
           type="button"
           onclick="openNewReptileModal()"
-          class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl cursor-pointer shadow-md shadow-emerald-500/20"
+          class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl cursor-pointer shadow-md shadow-emerald-500/20"
         >
           + Rettile
         </button>
@@ -321,12 +411,12 @@
 
     <!-- BARRA DI NAVIGAZIONE BOTANICA -->
     <div class="max-w-2xl mx-auto px-4 pb-3">
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-black/45 border border-emerald-500/15">
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-emerald-500/15" style="background: var(--nav-bg);">
         <button
           type="button"
           id="tab-today"
           onclick="switchTab('today')"
-          class="py-2 px-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer flex items-center justify-center gap-1.5"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition cursor-pointer flex items-center justify-center gap-1.5"
         >
           <span>Oggi · 14:00</span>
         </button>
@@ -335,9 +425,9 @@
           type="button"
           id="tab-plants"
           onclick="switchTab('plants')"
-          class="py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-200 transition cursor-pointer flex items-center justify-center gap-1.5"
+          class="py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5"
         >
-          <span>🌿 Piante (8)</span>
+          <span>🌿 Piante (<span id="plants-count-tab">8</span>)</span>
           <span id="plants-due-badge" class="hidden bg-sky-400 text-slate-950 font-mono-num text-[10px] font-extrabold px-1.5 rounded-full">0</span>
         </button>
 
@@ -345,7 +435,7 @@
           type="button"
           id="tab-reptiles"
           onclick="switchTab('reptiles')"
-          class="py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-200 transition cursor-pointer flex items-center justify-center gap-1.5"
+          class="py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5"
         >
           <span>🦎 Terrari (<span id="reptiles-count-tab">0</span>)</span>
         </button>
@@ -356,46 +446,84 @@
   <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-4 py-5 space-y-6">
 
     <!-- =================================================================== -->
-    <!-- SCHEDA 1: PANORAMICA GIORNALIERA & NOTIFICHE ORE 14:00              -->
+    <!-- SCHEDA 1: PANORAMICA GIORNALIERA, TELEMETRIA & NOTIFICHE ORE 14:00   -->
     <!-- =================================================================== -->
     <section id="section-today" class="space-y-6">
 
-      <!-- BARRA DEI 3 TERRARI CON FOGLIOLINE CHE SPUNTANO DAGLI ANGOLI -->
-      <div class="grid grid-cols-3 gap-2.5 pt-1">
-        <!-- Terrario 1 -->
-        <div class="relative botanical-card rounded-2xl p-3 border-t-2 border-t-emerald-400">
-          <!-- Germoglio che spunta in alto a destra -->
-          <svg class="absolute -top-3 right-2 w-5 h-5 text-emerald-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 20C12 13 16.5 8 21 7C20 12 16 16 12 20ZM12 20C12 15 8 11 4 10.5C5 14.5 8.5 17.5 12 20Z"/>
-          </svg>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">Terrario 1</span>
-          <span class="text-xs font-bold text-white mt-0.5 block truncate">🦎 Camaleonte</span>
-          <span class="text-[11px] text-emerald-200/80 block truncate">🌴 Palma Bambù</span>
+      <!-- BARRA DI STATO & TELEMETRIA GIORNALIERA (ANELLO COMPLETAMENTO) -->
+      <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Bio-Telemetry · Oggi</span>
+          </div>
+          <h2 id="daily-progress-title" class="text-base sm:text-lg font-extrabold text-theme-main">Routine Giornaliera</h2>
+          <p id="daily-progress-subtitle" class="text-xs text-theme-muted">Controllo acqua, pasti e irrigazione piante</p>
         </div>
 
-        <!-- Terrario 2 -->
-        <div class="relative botanical-card rounded-2xl p-3 border-t-2 border-t-amber-400">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">Terrario 2</span>
-          <span class="text-xs font-bold text-white mt-0.5 block truncate">🐉 Pogona</span>
-          <span class="text-[11px] text-amber-200/80 block truncate">Calcio & D3</span>
-        </div>
-
-        <!-- Terrario 3 -->
-        <div class="relative botanical-card rounded-2xl p-3 border-t-2 border-t-teal-400">
-          <!-- Doppia foglia che spunta in alto a destra -->
-          <svg class="absolute -top-3.5 right-1.5 w-6 h-6 text-teal-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11 21V12M11 12C11 7 15.5 4 20 4C19.5 9 16 12 11 12ZM11 15C11 11 7 8 3 8.5C3.5 12.5 7 15 11 15Z" stroke="currentColor" stroke-width="1.3"/>
+        <!-- Anello Circolare SVG -->
+        <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="6" fill="none" class="text-emerald-500/15" />
+            <circle
+              id="progress-ring-circle"
+              cx="32" cy="32" r="26"
+              stroke="#10B981"
+              stroke-width="6"
+              stroke-linecap="round"
+              fill="none"
+              stroke-dasharray="163.36"
+              stroke-dashoffset="163.36"
+              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);"
+            />
           </svg>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300 block">Terrario 3</span>
-          <span class="text-xs font-bold text-white mt-0.5 block truncate">🌿 Bio-Attivo</span>
-          <span class="text-[11px] text-teal-200/80 block truncate">7 Piante</span>
+          <span id="progress-ring-text" class="absolute font-mono-num text-xs font-extrabold text-theme-main">0%</span>
         </div>
       </div>
 
+      <!-- I TUOI 3 TERRARI INTERATTIVI (CLICCA PER VEDERE MICROCLIMA) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">I Tuoi 3 Terrari (tocca per parametri)</span>
+          <span class="text-[11px] font-semibold text-emerald-500">Microclima & Habitat</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <!-- Terrario 1 -->
+          <button type="button" onclick="toggleTerrariumSpecs(1)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-emerald-400 cursor-pointer">
+            <svg class="absolute -top-3 right-2 w-5 h-5 text-emerald-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 20C12 13 16.5 8 21 7C20 12 16 16 12 20ZM12 20C12 15 8 11 4 10.5C5 14.5 8.5 17.5 12 20Z"/>
+            </svg>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">Terrario 1</span>
+            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🦎 Camaleonte</span>
+            <span class="text-[11px] text-theme-muted block truncate">🌴 Palma Bambù</span>
+          </button>
+
+          <!-- Terrario 2 -->
+          <button type="button" onclick="toggleTerrariumSpecs(2)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-amber-400 cursor-pointer">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500 block">Terrario 2</span>
+            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🐉 Pogona</span>
+            <span class="text-[11px] text-theme-muted block truncate">Calcio & D3</span>
+          </button>
+
+          <!-- Terrario 3 -->
+          <button type="button" onclick="toggleTerrariumSpecs(3)" class="relative botanical-card btn-tactile rounded-2xl p-3 text-left border-t-2 border-t-teal-400 cursor-pointer">
+            <svg class="absolute -top-3.5 right-1.5 w-6 h-6 text-teal-400 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11 21V12M11 12C11 7 15.5 4 20 4C19.5 9 16 12 11 12ZM11 15C11 11 7 8 3 8.5C3.5 12.5 7 15 11 15Z" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-500 block">Terrario 3</span>
+            <span class="text-xs font-bold text-theme-main mt-0.5 block truncate">🌿 Bio-Attivo</span>
+            <span class="text-[11px] text-theme-muted block truncate">7 Piante</span>
+          </button>
+        </div>
+
+        <!-- Pannello Parametri Microclima Espandibile -->
+        <div id="terrarium-specs-drawer" class="hidden botanical-card rounded-2xl p-4 border-emerald-400/40 space-y-2.5"></div>
+      </div>
+
       <!-- CENTRO NOTIFICHE INDIVIDUALI ORE 14:00 -->
-      <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-        <!-- Tralcio decorativo nell'angolo -->
-        <svg class="absolute top-0 right-0 w-24 h-24 text-emerald-400/[0.08] pointer-events-none" viewBox="0 0 100 100" fill="none">
+      <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5 overflow-hidden">
+        <svg class="absolute top-0 right-0 w-24 h-24 text-emerald-400/[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none">
           <path d="M100 0 C 70 15, 45 40, 30 75" stroke="currentColor" stroke-width="2"/>
           <path d="M72 22 C 55 15, 42 22, 38 34 C 50 36, 63 32, 72 22 Z" fill="currentColor"/>
           <path d="M52 44 C 36 38, 24 46, 20 58 C 32 60, 44 54, 52 44 Z" fill="currentColor"/>
@@ -403,17 +531,17 @@
 
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-lg shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-500 flex items-center justify-center text-lg shrink-0">
               🔔
             </div>
             <div>
-              <h2 class="text-sm font-bold text-white">Notifiche Individuali · Ore 14:00</h2>
-              <p id="notif-status-text" class="text-xs text-slate-300/85 mt-0.5">
+              <h2 class="text-sm font-bold text-theme-main">Notifiche Individuali · Ore 14:00</h2>
+              <p id="notif-status-text" class="text-xs text-theme-muted mt-0.5">
                 Una notifica dedicata per ogni rettile e ogni singola pianta.
               </p>
             </div>
           </div>
-          <span id="countdown-14" class="font-mono-num text-xs font-bold bg-black/50 text-amber-300 border border-emerald-500/20 px-2.5 py-1 rounded-lg shrink-0">
+          <span id="countdown-14" class="font-mono-num text-xs font-bold pill-neutral px-2.5 py-1 rounded-lg shrink-0">
             14:00
           </span>
         </div>
@@ -423,7 +551,7 @@
             type="button"
             id="btn-enable-notif"
             onclick="enableBrowserNotifications()"
-            class="btn-tactile py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+            class="btn-tactile py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-sm"
           >
             <span>Attiva Notifiche App (14:00)</span>
           </button>
@@ -431,15 +559,15 @@
           <button
             type="button"
             onclick="downloadAllIndividualAlarms14()"
-            class="btn-tactile py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-emerald-400/20 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+            class="btn-tactile py-2.5 px-4 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Scarica Tutte le Sveglie (.ICS)</span>
           </button>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t border-white/[0.07] text-[11px] text-slate-400">
+        <div class="flex items-center justify-between pt-2 border-t border-emerald-500/15 text-[11px] text-theme-muted">
           <span>Verifica funzionamento notifiche separate:</span>
-          <button type="button" onclick="sendIndividualNotifications(true)" class="text-emerald-400 hover:text-emerald-300 font-semibold underline cursor-pointer">
+          <button type="button" onclick="sendIndividualNotifications(true)" class="text-emerald-500 hover:underline font-bold cursor-pointer">
             Invia test adesso
           </button>
         </div>
@@ -458,20 +586,19 @@
               💧
             </div>
             <div>
-              <span class="block text-sm font-bold text-white">Acqua Rettili</span>
-              <span class="block text-xs text-slate-400">Ciotole & gocciolatoio</span>
+              <span class="block text-sm font-bold text-theme-main">Acqua Rettili</span>
+              <span class="block text-xs text-theme-muted">Ciotole & gocciolatoio</span>
             </div>
           </div>
-          <span id="task-water-check" class="w-6 h-6 rounded-lg border border-slate-600 flex items-center justify-center font-bold text-xs shrink-0"></span>
+          <span id="task-water-check" class="w-6 h-6 rounded-lg border border-slate-400/50 flex items-center justify-center font-bold text-xs shrink-0"></span>
         </button>
 
         <button
           type="button"
           onclick="switchTab('plants')"
-          class="relative botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 hover:border-emerald-400/45"
+          class="relative botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 hover:border-emerald-400/50"
         >
-          <!-- Fogliolina che spunta dal bordo -->
-          <svg class="absolute -bottom-2 right-6 w-5 h-5 text-emerald-400/70 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="absolute -bottom-2 right-6 w-5 h-5 text-emerald-500/70 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
             <path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"/>
           </svg>
           <div class="flex items-center gap-3">
@@ -479,25 +606,25 @@
               🌿
             </div>
             <div>
-              <span class="block text-sm font-bold text-white">Irrigazione Piante</span>
-              <span id="today-plants-summary" class="block text-xs font-semibold text-emerald-300">Verifica scadenze →</span>
+              <span class="block text-sm font-bold text-theme-main">Irrigazione Piante</span>
+              <span id="today-plants-summary" class="block text-xs font-semibold text-emerald-500">Verifica scadenze →</span>
             </div>
           </div>
-          <span class="text-emerald-400 font-bold text-sm">→</span>
+          <span class="text-emerald-500 font-bold text-sm">→</span>
         </button>
       </div>
 
       <!-- SEPARATORE BOTANICO SIMMETRICO -->
       <div class="flex items-center gap-3 px-2" aria-hidden="true">
         <div class="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-500/30 to-emerald-500/10"></div>
-        <span class="text-xs text-emerald-400/80">🌱 🍃 🌱</span>
+        <span class="text-xs text-emerald-500/80">🌱 🍃 🌱</span>
         <div class="h-px flex-1 bg-gradient-to-l from-transparent via-emerald-500/30 to-emerald-500/10"></div>
       </div>
 
       <!-- PIANO ALIMENTARE GIORNALIERO RETTILI -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-200/90">Alimentazione & Calcio</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-theme-sub">Alimentazione & Calcio</h2>
           <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
         </div>
 
@@ -505,16 +632,16 @@
       </div>
 
       <!-- LEGENDA INTEGRATORI -->
-      <div class="botanical-subpanel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
+      <div class="botanical-subpanel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-theme-muted">
         <span>Legenda integratori:</span>
         <div class="flex items-center gap-4">
-          <span class="inline-flex items-center gap-1.5 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span> Calcio Puro
+          <span class="inline-flex items-center gap-1.5 text-theme-main">
+            <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 inline-block"></span> Calcio Puro
           </span>
-          <span class="inline-flex items-center gap-1.5 text-amber-300">
+          <span class="inline-flex items-center gap-1.5 text-amber-500">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Calcio + D3
           </span>
-          <span class="inline-flex items-center gap-1.5 text-purple-300">
+          <span class="inline-flex items-center gap-1.5 text-purple-500">
             <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> Multivitaminico
           </span>
         </div>
@@ -527,7 +654,6 @@
     <section id="section-plants" class="hidden space-y-5">
 
       <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-4 overflow-hidden">
-        <!-- Rametto con foglie che spunta dall'angolo in alto a destra -->
         <svg class="absolute -top-2 -right-2 w-28 h-28 text-emerald-400/15 pointer-events-none" viewBox="0 0 120 120" fill="none">
           <path d="M115 5 C 85 20, 60 48, 42 85" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           <path d="M88 22 C 70 12, 54 18, 48 32 C 62 36, 78 32, 88 22 Z" fill="currentColor"/>
@@ -537,14 +663,14 @@
 
         <div class="flex items-center justify-between gap-3 relative z-10">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">Giardino Bio-Attivo & Terrari</span>
-            <h2 class="text-lg font-bold text-white mt-0.5">Piante dei Terrari</h2>
-            <p class="text-xs text-slate-300/85 mt-0.5">Frequenza d'acqua, tipologia idrica e sveglia dedicata alle 14:00 per ogni specie.</p>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">Giardino Bio-Attivo & Terrari</span>
+            <h2 class="text-lg font-bold text-theme-main mt-0.5">Piante dei Terrari</h2>
+            <p class="text-xs text-theme-muted mt-0.5">Frequenza d'acqua, tipologia idrica e sveglia dedicata alle 14:00 per ogni specie.</p>
           </div>
           <button
             type="button"
             onclick="openNewPlantModal()"
-            class="btn-tactile bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer shrink-0 shadow-md shadow-emerald-500/20"
+            class="btn-tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer shrink-0 shadow-md shadow-emerald-500/20"
           >
             + Pianta
           </button>
@@ -562,8 +688,8 @@
     <section id="section-reptiles" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-base font-bold text-white">Esemplari & Piano Settimanale</h2>
-          <p class="text-xs text-slate-400">Personalizza dieta, integratori D3/Calcio Puro e sveglie singole.</p>
+          <h2 class="text-base font-bold text-theme-main">Esemplari & Piano Settimanale</h2>
+          <p class="text-xs text-theme-muted">Personalizza dieta, integratori D3/Calcio Puro e sveglie singole.</p>
         </div>
         <button
           type="button"
@@ -581,9 +707,9 @@
 
   <script type="module">
     // =========================================================================
-    // 0. VERSIONE APP E CONFIGURAZIONE CLOUD (FIREBASE rettili-care)
+    // 0. VERSIONE APP, GESTIONE TEMA CHIARO/SCURO E FIREBASE CLOUD
     // =========================================================================
-    const APP_VERSION = "3.1.0";
+    const APP_VERSION = "4.0.0";
     const SHARED_DOC_ID = "gestione_rettili_3_terrari";
 
     const firebaseConfig = {
@@ -594,6 +720,39 @@
       messagingSenderId: "1084068153978",
       appId: "1:1084068153978:web:84d839f0ad0ddfce7dc9c3"
     };
+
+    // Inizializza Tema Chiaro / Scuro
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('reptilecare_theme', theme);
+      const iconEl = document.getElementById('theme-toggle-icon');
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (iconEl) iconEl.textContent = theme === 'dark' ? '☀️' : '🌙';
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#05120E' : '#F2F7F4');
+    }
+
+    const savedTheme = localStorage.getItem('reptilecare_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    window.toggleTheme = function() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'light' ? '☀️ Tema Serra di Giorno attivato' : '🌙 Tema Notte Tropicale attivato');
+    };
+
+    // Toast elegante di feedback
+    let toastTimer = null;
+    function showToast(msg, icon = '🌿') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
 
     // =========================================================================
     // 1. ICONA PNG BOTANICA PER LA SCHERMATA HOME
@@ -638,9 +797,74 @@
     })();
 
     // =========================================================================
-    // 2. CONFIGURAZIONE ESATTA DEI TUOI 3 TERRARI (CAMALEONTE, POGONA, PIANTE)
+    // 2. CONFIGURAZIONE ESATTA DEI TUOI 3 TERRARI & MICROCLIMI
     // =========================================================================
     const DAY_MS = 86400000;
+
+    const TERRARIUM_SPECS = {
+      1: {
+        title: "Terrario 1 · Camaleonte & Palma di Bambù",
+        tempDay: "24–26 °C (Basking 30 °C)",
+        tempNight: "18–20 °C",
+        humidity: "60–80% (picchi serali)",
+        uvb: "UVB 5.0 / 6% · Fotoperiodo 12h",
+        note: "Ventilazione alta (rete), gocciolatoio attivo e nebulizzazioni quotidiane su foglie di Palma di Bambù."
+      },
+      2: {
+        title: "Terrario 2 · Pogona (Drago Barbuto)",
+        tempDay: "28–32 °C (Basking 38–40 °C)",
+        tempNight: "20–22 °C",
+        humidity: "30–40% (clima arido)",
+        uvb: "UVB 10.0 / 12% · Fotoperiodo 12h",
+        note: "Zona calda ben asciutta per termoregolazione e sintesi D3; ciotola acqua fresca sempre disponibile."
+      },
+      3: {
+        title: "Terrario 3 · Giardino Bio-Attivo (7 Piante)",
+        tempDay: "22–25 °C",
+        tempNight: "18–20 °C",
+        humidity: "65–80% (tropicale)",
+        uvb: "Luce LED Fitostimolante 6500K",
+        note: "Ospita 1× Falangio, 1× Goeppertia, 2× Asparagina, 2× Pianta del Mosaico e 1× Olmo Cinese."
+      }
+    };
+
+    let openSpecId = null;
+    window.toggleTerrariumSpecs = function(id) {
+      const drawer = document.getElementById('terrarium-specs-drawer');
+      if (openSpecId === id) {
+        openSpecId = null;
+        drawer.classList.add('hidden');
+        return;
+      }
+      openSpecId = id;
+      const spec = TERRARIUM_SPECS[id];
+      drawer.innerHTML = `
+        <div class="flex items-center justify-between border-b border-emerald-500/15 pb-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">${spec.title}</h4>
+          <button type="button" onclick="toggleTerrariumSpecs(${id})" class="text-xs font-bold text-theme-muted hover:text-theme-main cursor-pointer">✕</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-1">
+          <div class="botanical-subpanel rounded-xl p-2">
+            <span class="block text-[9px] font-bold uppercase text-theme-muted">Temp. Giorno</span>
+            <span class="font-mono-num text-[11px] font-bold text-theme-main mt-0.5 block">${spec.tempDay}</span>
+          </div>
+          <div class="botanical-subpanel rounded-xl p-2">
+            <span class="block text-[9px] font-bold uppercase text-theme-muted">Temp. Notte</span>
+            <span class="font-mono-num text-[11px] font-bold text-theme-main mt-0.5 block">${spec.tempNight}</span>
+          </div>
+          <div class="botanical-subpanel rounded-xl p-2">
+            <span class="block text-[9px] font-bold uppercase text-theme-muted">Umidità</span>
+            <span class="font-mono-num text-[11px] font-bold text-sky-500 mt-0.5 block">${spec.humidity}</span>
+          </div>
+          <div class="botanical-subpanel rounded-xl p-2">
+            <span class="block text-[9px] font-bold uppercase text-theme-muted">Illuminazione</span>
+            <span class="text-[11px] font-bold text-amber-500 mt-0.5 block">${spec.uvb}</span>
+          </div>
+        </div>
+        <p class="text-xs text-theme-sub pt-1">🌱 ${spec.note}</p>
+      `;
+      drawer.classList.remove('hidden');
+    };
 
     const DEFAULT_REPTILES = [
       {
@@ -769,8 +993,8 @@
     ];
 
     const CALCIUM_TYPES = {
-      NONE: { label: "Nessuno / Digiuno", badge: "bg-slate-800/80 text-slate-400 border-slate-700" },
-      CALCIO_PURO: { label: "Calcio Puro", badge: "bg-white text-slate-950 border-white" },
+      NONE: { label: "Nessuno / Digiuno", badge: "pill-neutral" },
+      CALCIO_PURO: { label: "Calcio Puro", badge: "bg-white text-slate-950 border-slate-300 shadow-xs" },
       CALCIO_D3: { label: "Calcio + D3", badge: "bg-amber-400 text-slate-950 border-amber-300" },
       VITAMINE: { label: "Multivitaminico", badge: "bg-purple-500 text-white border-purple-300" }
     };
@@ -891,6 +1115,7 @@
       const plant = state.plants.find(p => p.id === plantId);
       if (!plant) return;
       plant.lastWateredAt = Date.now();
+      showToast(`Irrigata: ${plant.name}`, '💧');
       await saveState();
     };
 
@@ -1040,6 +1265,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('Sveglia calendario 14:00 scaricata', '🔔');
     }
 
     function getToday14Timestamps() {
@@ -1124,10 +1350,10 @@
 
       Object.entries(tabs).forEach(([key, obj]) => {
         if (key === tab) {
-          obj.btn.className = `py-2 px-2 rounded-xl text-xs font-extrabold ${obj.activeBg} transition cursor-pointer flex items-center justify-center gap-1.5`;
+          obj.btn.className = `py-2 px-2 rounded-xl text-xs font-extrabold ${obj.activeBg} transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm`;
           obj.sec.classList.remove('hidden');
         } else {
-          obj.btn.className = "py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-200 transition cursor-pointer flex items-center justify-center gap-1.5";
+          obj.btn.className = "py-2 px-2 rounded-xl text-xs font-semibold text-theme-muted transition cursor-pointer flex items-center justify-center gap-1.5";
           obj.sec.classList.add('hidden');
         }
       });
@@ -1135,15 +1361,23 @@
 
     window.toggleDailyTask = async function(type) {
       ensureTodayLog();
-      if (type === 'water') state.dailyLog.waterDone = !state.dailyLog.waterDone;
+      if (type === 'water') {
+        state.dailyLog.waterDone = !state.dailyLog.waterDone;
+        showToast(state.dailyLog.waterDone ? 'Acqua rettili controllata ✓' : 'Acqua rettili da controllare', '💧');
+      }
       await saveState();
     };
 
     window.toggleReptileFed = async function(reptileId) {
       ensureTodayLog();
       const idx = state.dailyLog.fedIds.indexOf(reptileId);
-      if (idx >= 0) state.dailyLog.fedIds.splice(idx, 1);
-      else state.dailyLog.fedIds.push(reptileId);
+      if (idx >= 0) {
+        state.dailyLog.fedIds.splice(idx, 1);
+      } else {
+        state.dailyLog.fedIds.push(reptileId);
+        const rep = state.reptiles.find(r => r.id === reptileId);
+        showToast(`Pasto registrato per ${rep ? rep.name : 'rettile'} ✓`, '🍽️');
+      }
       await saveState();
     };
 
@@ -1222,6 +1456,7 @@
       }
 
       closePlantModal();
+      showToast('Scheda pianta salvata ✓', '🌿');
       await saveState();
     });
 
@@ -1237,17 +1472,17 @@
         const entry = existingSchedule[d.key] || { food: '', supplement: 'NONE' };
         return `
           <div class="botanical-subpanel rounded-xl p-2 grid grid-cols-12 gap-2 items-center">
-            <span class="col-span-2 text-xs font-bold text-emerald-400 pl-1">${d.short}</span>
+            <span class="col-span-2 text-xs font-bold text-emerald-500 pl-1">${d.short}</span>
             <input
               type="text"
               data-day-food="${d.key}"
               value="${escapeAttr(entry.food || '')}"
               placeholder="Cibo..."
-              class="col-span-5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-emerald-500/20 bg-[#071511] text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+              class="col-span-5 px-2.5 py-1.5 text-xs font-semibold rounded-lg botanical-input focus:border-emerald-400 focus:outline-none"
             />
             <select
               data-day-supp="${d.key}"
-              class="col-span-5 px-2 py-1.5 text-xs font-bold rounded-lg border border-emerald-500/20 bg-[#071511] text-white focus:border-emerald-400 focus:outline-none"
+              class="col-span-5 px-2 py-1.5 text-xs font-bold rounded-lg botanical-input focus:border-emerald-400 focus:outline-none"
             >
               <option value="NONE" ${entry.supplement === 'NONE' ? 'selected' : ''}>Nessun calcio</option>
               <option value="CALCIO_PURO" ${entry.supplement === 'CALCIO_PURO' ? 'selected' : ''}>⚪ Calcio Puro</option>
@@ -1321,6 +1556,7 @@
       }
 
       closeReptileModal();
+      showToast('Scheda rettile aggiornata ✓', '🦎');
       await saveState();
     });
 
@@ -1331,17 +1567,55 @@
     };
 
     // =========================================================================
-    // 8. RENDERING INTERFACCIA BOTANICA CON FOGLIE CHE SPUNTANO
+    // 8. RENDERING INTERFACCIA BOTANICA + ANELLO TELEMETRIA
     // =========================================================================
+    function updateTelemetryRing() {
+      const realTodayKey = new Date().getDay();
+      const repsEatingToday = state.reptiles.filter(r => r.schedule?.[realTodayKey]?.food?.trim());
+      const plantsDueOrWateredToday = state.plants.filter(p => {
+        const st = getPlantWaterStatus(p);
+        return st.isDueToday || st.wateredToday;
+      });
+
+      const totalTasks = 1 + repsEatingToday.length + plantsDueOrWateredToday.length;
+      const completedTasks =
+        (state.dailyLog.waterDone ? 1 : 0) +
+        repsEatingToday.filter(r => state.dailyLog.fedIds.includes(r.id)).length +
+        plantsDueOrWateredToday.filter(p => getPlantWaterStatus(p).wateredToday).length;
+
+      const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 100;
+      const circumference = 163.36;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const circle = document.getElementById('progress-ring-circle');
+      const text = document.getElementById('progress-ring-text');
+      const title = document.getElementById('daily-progress-title');
+      const sub = document.getElementById('daily-progress-subtitle');
+
+      if (circle) circle.style.strokeDashoffset = offset;
+      if (text) text.textContent = `${pct}%`;
+
+      if (pct === 100) {
+        title.textContent = "Terrari al 100% · Tutto perfetto!";
+        sub.textContent = "Tutti i parametri, pasti e piante di oggi completati";
+      } else {
+        title.textContent = `${completedTasks} di ${totalTasks} attività completate`;
+        sub.textContent = "Controllo acqua, pasti e irrigazione piante";
+      }
+    }
+
     function renderPlantsSection() {
+      const totalAllPlants = state.plants.reduce((s, p) => s + (p.qty || 1), 0);
+      document.getElementById('plants-count-tab').textContent = totalAllPlants;
+
       const terrariums = [...new Set(state.plants.map(p => p.terrarium || 'Terrario 3 · Piante'))].sort();
       const filterBar = document.getElementById('terrarium-filter-bar');
 
       filterBar.innerHTML = [
-        `<button type="button" onclick="setTerrariumFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === 'ALL' ? 'bg-emerald-400 text-slate-950' : 'bg-white/[0.06] text-slate-300 hover:text-white'}">Tutti i terrari</button>`,
+        `<button type="button" onclick="setTerrariumFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === 'ALL' ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'}">Tutti i terrari</button>`,
         ...terrariums.map(t => {
           const totalQty = state.plants.filter(p => p.terrarium === t).reduce((s, p) => s + (p.qty || 1), 0);
-          return `<button type="button" onclick="setTerrariumFilter('${escapeAttr(t)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === t ? 'bg-emerald-400 text-slate-950' : 'bg-white/[0.06] text-slate-300 hover:text-white'}">${escapeHtml(t)} (${totalQty})</button>`;
+          return `<button type="button" onclick="setTerrariumFilter('${escapeAttr(t)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition ${activeTerrariumFilter === t ? 'bg-emerald-500 text-slate-950' : 'pill-neutral'}">${escapeHtml(t)} (${totalQty})</button>`;
         })
       ].join('');
 
@@ -1359,9 +1633,9 @@
             <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2 px-1">
               <div class="flex items-center gap-2">
                 <span class="text-sm">🌿</span>
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">${escapeHtml(terrName)}</h3>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-theme-main">${escapeHtml(terrName)}</h3>
               </div>
-              <span class="font-mono-num text-[11px] font-semibold text-emerald-300/80">${totalQty} ${totalQty === 1 ? 'esemplare' : 'esemplari'}</span>
+              <span class="font-mono-num text-[11px] font-semibold text-emerald-500">${totalQty} ${totalQty === 1 ? 'esemplare' : 'esemplari'}</span>
             </div>
 
             <div class="space-y-3.5">
@@ -1369,60 +1643,60 @@
                 const st = getPlantWaterStatus(plant);
                 let statusBadge = '';
                 if (st.wateredToday) {
-                  statusBadge = `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Bagnata oggi ✓</span>`;
+                  statusBadge = `<span class="bg-emerald-500/20 text-emerald-500 border border-emerald-500/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Bagnata oggi ✓</span>`;
                 } else if (st.isDueToday) {
                   statusBadge = `<span class="bg-sky-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">💧 Da bagnare oggi</span>`;
                 } else if (st.isDueTomorrow) {
-                  statusBadge = `<span class="bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Domani</span>`;
+                  statusBadge = `<span class="bg-amber-400/20 text-amber-500 border border-amber-400/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Domani</span>`;
                 } else {
-                  statusBadge = `<span class="bg-white/[0.06] text-slate-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full">Tra ${st.daysRemaining} gg</span>`;
+                  statusBadge = `<span class="pill-neutral text-[10px] font-semibold px-2.5 py-0.5 rounded-full">Tra ${st.daysRemaining} gg</span>`;
                 }
 
                 return `
                   <div class="relative botanical-card rounded-3xl p-4 sm:p-5 space-y-3.5 ${st.isDueToday ? 'border-sky-400/60' : ''}">
                     <!-- Germoglio botanico che spunta dal bordo superiore -->
-                    <svg class="absolute -top-3 left-6 w-5 h-5 text-emerald-400/80 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                    <svg class="absolute -top-3 left-6 w-5 h-5 text-emerald-500/80 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 21C12 14 16 9 20.5 8C19.5 13 15.5 17 12 21ZM12 21C12 16 8 12 4 11.5C5 15.5 8.5 18.5 12 21Z"/>
                     </svg>
 
                     <div class="flex items-start justify-between gap-3">
                       <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-sky-500/15 border border-emerald-400/30 flex items-center justify-center text-2xl shrink-0 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-sky-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0 relative">
                           <span>${escapeHtml(plant.icon || '🌿')}</span>
                           ${plant.qty > 1 ? `<span class="absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 font-mono-num text-[10px] font-extrabold px-1.5 rounded-full shadow">×${plant.qty}</span>` : ''}
                         </div>
                         <div class="min-w-0">
                           <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="text-base font-bold text-white">${plant.qty > 1 ? `${plant.qty}× ` : ''}${escapeHtml(plant.name)}</h4>
+                            <h4 class="text-base font-bold text-theme-main">${plant.qty > 1 ? `${plant.qty}× ` : ''}${escapeHtml(plant.name)}</h4>
                             ${statusBadge}
                           </div>
-                          ${plant.botanical ? `<p class="text-xs italic text-emerald-200/65 mt-0.5">${escapeHtml(plant.botanical)}</p>` : ''}
+                          ${plant.botanical ? `<p class="text-xs italic text-theme-muted mt-0.5">${escapeHtml(plant.botanical)}</p>` : ''}
                         </div>
                       </div>
 
                       <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openEditPlantModal('${plant.id}')" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-slate-300 flex items-center justify-center cursor-pointer">✎</button>
-                        <button type="button" onclick="deletePlant('${plant.id}')" class="w-8 h-8 rounded-xl bg-red-500/10 hover:bg-red-500/25 text-xs font-bold text-red-300 flex items-center justify-center cursor-pointer">✕</button>
+                        <button type="button" onclick="openEditPlantModal('${plant.id}')" class="w-8 h-8 rounded-xl pill-neutral text-xs font-bold flex items-center justify-center cursor-pointer">✎</button>
+                        <button type="button" onclick="deletePlant('${plant.id}')" class="w-8 h-8 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-bold text-red-500 flex items-center justify-center cursor-pointer">✕</button>
                       </div>
                     </div>
 
                     <div class="botanical-subpanel grid grid-cols-3 divide-x divide-emerald-500/15 rounded-2xl py-2.5 text-center">
                       <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Frequenza</span>
-                        <span class="font-mono-num text-xs font-bold text-sky-300 mt-0.5 block">Ogni ${plant.freqDays} gg</span>
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Frequenza</span>
+                        <span class="font-mono-num text-xs font-bold text-sky-500 mt-0.5 block">Ogni ${plant.freqDays} gg</span>
                       </div>
                       <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Acqua</span>
-                        <span class="text-[11px] font-semibold text-white mt-0.5 block truncate">${escapeHtml(plant.waterType.split(' ')[0])}</span>
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Acqua</span>
+                        <span class="text-[11px] font-semibold text-theme-main mt-0.5 block truncate">${escapeHtml(plant.waterType.split(' ')[0])}</span>
                       </div>
                       <div class="px-2">
-                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Nebulizza</span>
-                        <span class="text-[11px] font-semibold text-emerald-300 mt-0.5 block truncate">${escapeHtml(plant.mistFreq.split(' ')[0])}</span>
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Nebulizza</span>
+                        <span class="text-[11px] font-semibold text-emerald-500 mt-0.5 block truncate">${escapeHtml(plant.mistFreq.split(' ')[0])}</span>
                       </div>
                     </div>
 
                     ${plant.notes ? `
-                      <p class="text-xs text-slate-300/90 leading-relaxed px-1">
+                      <p class="text-xs text-theme-sub leading-relaxed px-1">
                         🌱 ${escapeHtml(plant.notes)}
                       </p>
                     ` : ''}
@@ -1433,8 +1707,8 @@
                         onclick="waterSinglePlant('${plant.id}')"
                         class="col-span-8 btn-tactile py-2.5 px-3 rounded-xl font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5 ${
                           st.wateredToday
-                            ? 'bg-emerald-500/20 border border-emerald-400/35 text-emerald-200'
-                            : 'bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-emerald-950/50'
+                            ? 'bg-emerald-500/20 border border-emerald-500/35 text-emerald-500'
+                            : 'bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold shadow-sm'
                         }"
                       >
                         <span>💧</span>
@@ -1445,7 +1719,7 @@
                         type="button"
                         onclick="downloadSinglePlantAlarm('${plant.id}')"
                         title="Scarica sveglia telefono dedicata per questa pianta alle 14:00"
-                        class="col-span-4 btn-tactile py-2.5 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-emerald-400/20 text-amber-300 font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
+                        class="col-span-4 btn-tactile py-2.5 px-2 rounded-xl pill-neutral text-amber-500 font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
                       >
                         <span>🔔</span>
                         <span class="font-mono-num">14:00</span>
@@ -1475,8 +1749,8 @@
               isSelected
                 ? 'bg-emerald-500 text-slate-950'
                 : isToday
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
-                  : 'bg-white/[0.04] text-slate-400 hover:text-white'
+                  ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+                  : 'pill-neutral'
             }"
           >
             ${d.short}
@@ -1497,24 +1771,24 @@
           <div class="relative botanical-card rounded-3xl p-4 sm:p-5 transition ${isFed ? 'border-emerald-400/50 opacity-85' : ''}">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3.5 min-w-0">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-2xl shrink-0 mt-0.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl shrink-0 mt-0.5">
                   ${escapeHtml(rep.icon || '🦎')}
                 </div>
                 <div class="min-w-0">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">
                     ${escapeHtml(rep.terrarium || 'Terrario')}
                   </span>
-                  <h3 class="text-base font-bold text-white truncate">${escapeHtml(rep.name)}</h3>
+                  <h3 class="text-base font-bold text-theme-main truncate">${escapeHtml(rep.name)}</h3>
 
                   ${hasFood ? `
-                    <p class="text-sm font-semibold text-slate-100 mt-1.5">🍽️ ${escapeHtml(dayPlan.food)}</p>
+                    <p class="text-sm font-semibold text-theme-sub mt-1.5">🍽️ ${escapeHtml(dayPlan.food)}</p>
                     <div class="mt-2">
                       <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${suppMeta.badge}">
                         ${suppMeta.label}
                       </span>
                     </div>
                   ` : `
-                    <p class="text-xs font-medium text-slate-400 mt-1">Giorno di digiuno · Solo acqua fresca</p>
+                    <p class="text-xs font-medium text-theme-muted mt-1">Giorno di digiuno · Solo acqua fresca</p>
                   `}
                 </div>
               </div>
@@ -1527,7 +1801,7 @@
                     class="btn-tactile px-3 py-2 rounded-xl font-bold text-xs cursor-pointer transition ${
                       isFed
                         ? 'bg-emerald-500 text-slate-950 font-extrabold'
-                        : 'bg-white/[0.08] hover:bg-emerald-500/20 border border-emerald-400/20 text-white'
+                        : 'pill-neutral font-bold'
                     }"
                   >
                     ${isFed ? 'Dato ✓' : 'Segna dato'}
@@ -1538,7 +1812,7 @@
                   type="button"
                   onclick="downloadSingleReptileAlarm('${rep.id}')"
                   title="Scarica sveglia telefono dedicata per ${escapeAttr(rep.name)} alle 14:00"
-                  class="btn-tactile px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-emerald-400/20 text-amber-300 font-bold text-[11px] cursor-pointer flex items-center gap-1"
+                  class="btn-tactile px-2.5 py-1.5 rounded-lg pill-neutral text-amber-500 font-bold text-[11px] cursor-pointer flex items-center gap-1"
                 >
                   <span>🔔</span>
                   <span class="font-mono-num">14:00</span>
@@ -1559,13 +1833,13 @@
         return `
           <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-2xl shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl shrink-0">
                 ${escapeHtml(rep.icon || '🦎')}
               </div>
               <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">${escapeHtml(rep.terrarium || 'Terrario')}</span>
-                <h3 class="text-base font-bold text-white truncate">${escapeHtml(rep.name)}</h3>
-                <p class="text-[11px] font-medium text-slate-400 mt-0.5 truncate">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 block">${escapeHtml(rep.terrarium || 'Terrario')}</span>
+                <h3 class="text-base font-bold text-theme-main truncate">${escapeHtml(rep.name)}</h3>
+                <p class="text-[11px] font-medium text-theme-muted mt-0.5 truncate">
                   Pasti: ${activeDays || 'Nessun giorno impostato'}
                 </p>
               </div>
@@ -1576,14 +1850,14 @@
                 type="button"
                 onclick="downloadSingleReptileAlarm('${rep.id}')"
                 title="Scarica sveglia 14:00 per ${escapeAttr(rep.name)}"
-                class="px-2.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-emerald-400/20 text-amber-300 text-xs font-bold cursor-pointer"
+                class="px-2.5 py-2 rounded-xl pill-neutral text-amber-500 text-xs font-bold cursor-pointer"
               >
                 🔔 14:00
               </button>
-              <button type="button" onclick="openEditReptileModal('${rep.id}')" class="px-3 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-bold cursor-pointer">
+              <button type="button" onclick="openEditReptileModal('${rep.id}')" class="px-3 py-2 rounded-xl pill-neutral text-xs font-bold cursor-pointer">
                 Modifica
               </button>
-              <button type="button" onclick="deleteReptile('${rep.id}')" class="px-2.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/25 text-red-300 text-xs font-bold cursor-pointer">
+              <button type="button" onclick="deleteReptile('${rep.id}')" class="px-2.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-500 text-xs font-bold cursor-pointer">
                 ✕
               </button>
             </div>
@@ -1601,12 +1875,12 @@
       const waterBtn = document.getElementById('task-water-btn');
       const waterCheck = document.getElementById('task-water-check');
       if (state.dailyLog.waterDone) {
-        waterBtn.className = "botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 border-sky-400/60 bg-sky-500/15";
+        waterBtn.className = "botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3 border-sky-400/60";
         waterCheck.className = "w-6 h-6 rounded-lg bg-sky-400 text-slate-950 flex items-center justify-center font-extrabold text-xs shrink-0";
         waterCheck.textContent = "✓";
       } else {
         waterBtn.className = "botanical-card btn-tactile p-4 rounded-2xl text-left transition cursor-pointer flex items-center justify-between gap-3";
-        waterCheck.className = "w-6 h-6 rounded-lg border border-slate-600 flex items-center justify-center font-bold text-xs shrink-0";
+        waterCheck.className = "w-6 h-6 rounded-lg border border-slate-400/50 flex items-center justify-center font-bold text-xs shrink-0";
         waterCheck.textContent = "";
       }
 
@@ -1624,6 +1898,7 @@
       }
 
       updateNotificationUI();
+      updateTelemetryRing();
       renderTodayFeedings();
       renderPlantsSection();
       renderAllReptilesTab();
