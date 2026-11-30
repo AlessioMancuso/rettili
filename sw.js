@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reptilecare-pwa-v1';
+const CACHE_NAME = 'reptilecare-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,20 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
+// Riceve il conteggio delle attività rimaste dall'app e aggiorna il puntino rosso sull'icona Home
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'UPDATE_BADGE') {
+    const count = event.data.count || 0;
+    if (self.navigator && 'setAppBadge' in self.navigator) {
+      if (count > 0) {
+        self.navigator.setAppBadge(count).catch(() => {});
+      } else if ('clearAppBadge' in self.navigator) {
+        self.navigator.clearAppBadge().catch(() => {});
+      }
+    }
+  }
+});
+
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : { title: 'ReptileCare', body: 'Promemoria terrari attivo' };
   event.waitUntil(
@@ -58,7 +72,7 @@ self.addEventListener('notificationclick', (event) => {
       if (clientList.length > 0) {
         return clientList[0].focus();
       }
-      return self.clients.openWindow('./');
+      return self.clients.openWindow('./index.html');
     })
   );
 });
