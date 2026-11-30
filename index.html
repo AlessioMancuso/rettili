@@ -10,7 +10,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <!-- Collegamento Diretto ai File Reali PWA (manifest.json & Icona iOS) -->
+  <!-- Collegamento PWA (manifest.json & Icona iOS) -->
   <meta name="theme-color" id="meta-theme-color" content="#05120E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -334,26 +334,26 @@
     </div>
   </div>
 
-  <!-- MODALE GUIDA INSTALLAZIONE PWA -->
+  <!-- MODALE GUIDA INSTALLAZIONE PWA E NOTIFICHE -->
   <div id="pwa-install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
     <div class="botanical-card max-w-md w-full rounded-3xl overflow-hidden border border-emerald-500/35">
       <div class="px-6 py-4 flex items-center justify-between border-b border-emerald-500/15" style="background: var(--subpanel-bg);">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">App Nativa PWA</span>
-          <h3 class="text-base font-extrabold text-theme-main">Installa su iPhone o Android</h3>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">App Nativa PWA & Badge</span>
+          <h3 class="text-base font-extrabold text-theme-main">Installa & Attiva Puntino Rosso</h3>
         </div>
         <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-xl pill-neutral font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs leading-relaxed text-theme-sub">
         <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1">
           <h4 class="font-extrabold text-theme-main">🍎 Su iPhone / iPad (Safari)</h4>
-          <p>1. Tocca il tasto <strong>Condividi</strong> (quadrato con freccia in su) in basso su Safari.</p>
-          <p>2. Scorri e tocca <strong>"Aggiungi alla schermata Home"</strong>.</p>
-          <p>3. Apri l'app dall'icona sulla Home per usarla a schermo intero anche offline.</p>
+          <p>1. Apri il sito con <strong>Safari</strong> (non Chrome).</p>
+          <p>2. Tocca <strong>Condividi</strong> (quadrato con freccia in su) → <strong>"Aggiungi alla schermata Home"</strong>.</p>
+          <p>3. <strong>Apri l'app dall'icona sulla Home</strong> (non da Safari!) e poi tocca il tasto giallo <strong>"🔔 Attiva"</strong> per abilitare notifiche e pallino rosso con il numero.</p>
         </div>
         <div class="botanical-subpanel rounded-2xl p-3.5 space-y-1">
           <h4 class="font-extrabold text-theme-main">🤖 Su Android (Chrome)</h4>
-          <p>Tocca i <strong>3 puntini ⋮</strong> in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</p>
+          <p>Tocca i <strong>3 puntini ⋮</strong> → <strong>"Installa app"</strong>, aprila dalla Home e tocca <strong>"🔔 Attiva"</strong>.</p>
         </div>
         <div class="flex items-center justify-between pt-1">
           <span id="sw-status-badge" class="text-[11px] font-bold text-emerald-500">Verifica Service Worker...</span>
@@ -528,8 +528,9 @@
   <header class="top-header-bar sticky top-0 z-30 backdrop-blur-xl border-b border-emerald-500/15 transition-colors duration-300">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg shrink-0">
+        <div class="relative w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg shrink-0">
           <span id="header-env-icon">🌿</span>
+          <span id="header-pending-dot" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white font-mono-num text-[9px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow">0</span>
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-theme-main truncate">ReptileCare Studio</h1>
@@ -569,7 +570,10 @@
       <!-- ANELLO TELEMETRIA GIORNALIERA -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4">
         <div class="space-y-1 min-w-0">
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Riepilogo Giornaliero</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-500">Riepilogo Giornaliero</span>
+            <span id="home-badge-pill" class="hidden bg-rose-500 text-white font-mono-num text-[10px] font-extrabold px-2 py-0.5 rounded-full">0 da fare</span>
+          </div>
           <h2 id="daily-progress-title" class="text-base sm:text-lg font-extrabold text-theme-main">Stato Terrari Oggi</h2>
           <p id="daily-progress-subtitle" class="text-xs text-theme-muted">Controllo acqua, cibo e irrigazione</p>
         </div>
@@ -632,7 +636,7 @@
               </div>
               <div class="min-w-0">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-sky-500 block">Terrario 3 · Piante</span>
-                <span class="text-sm font-extrabold text-theme-main mt-0.5 block truncate">🌿 7 Piante Tropicali</span>
+                <span class="text-sm font-extrabold text-theme-main mt-0.5 block truncate">🌿 5 Specie (7 Piante)</span>
                 <span class="font-mono-num text-[11px] text-theme-muted block mt-0.5">40×40×60 cm</span>
               </div>
             </div>
@@ -647,13 +651,13 @@
         <div id="home-today-checklist" class="space-y-2.5"></div>
       </div>
 
-      <!-- ORARI PROMEMORIA PERSONALIZZABILI -->
+      <!-- ORARI PROMEMORIA PERSONALIZZABILI & BADGE -->
       <div class="botanical-card rounded-3xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-500">Notifiche PWA & Sveglie</span>
-            <h3 class="text-base font-extrabold text-theme-main">Orari Promemoria Personalizzati</h3>
-            <p id="notif-status-text" class="text-xs text-theme-muted mt-0.5">Imposta l'orario per ciascun rettile e per le piante.</p>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-500">Notifiche PWA & Puntino Rosso</span>
+            <h3 class="text-base font-extrabold text-theme-main">Orari & Avvisi Giornalieri</h3>
+            <p id="notif-status-text" class="text-xs text-theme-muted mt-0.5">Installala sulla Home da Safari/Chrome per abilitare il badge rosso.</p>
           </div>
           <button
             type="button"
@@ -680,7 +684,7 @@
             onclick="sendIndividualNotifications(true)"
             class="btn-tactile py-2.5 px-3 rounded-xl pill-neutral text-xs font-bold text-emerald-500 flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span>🔔 Test Notifica Push</span>
+            <span>🔔 Test Notifica & Badge</span>
           </button>
         </div>
       </div>
@@ -945,30 +949,33 @@
         type="button"
         id="nav-home"
         onclick="switchPage('home')"
-        class="btn-tactile py-2 px-1 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
+        class="relative btn-tactile py-2 px-1 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
       >
         <span class="text-base leading-none">🏠</span>
         <span class="text-[11px] leading-none">Home</span>
+        <span id="home-due-badge" class="hidden absolute top-1 right-4 bg-rose-500 text-white font-mono-num text-[9px] font-extrabold px-1.5 rounded-full shadow">0</span>
       </button>
 
       <button
         type="button"
         id="nav-jack"
         onclick="switchPage('jack')"
-        class="btn-tactile py-2 px-1 rounded-2xl text-theme-muted font-semibold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
+        class="relative btn-tactile py-2 px-1 rounded-2xl text-theme-muted font-semibold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
       >
         <span class="text-base leading-none">🦎</span>
         <span class="text-[11px] leading-none">Jack</span>
+        <span id="jack-due-badge" class="hidden absolute top-1 right-4 bg-rose-500 text-white font-mono-num text-[9px] font-extrabold px-1.5 rounded-full shadow">!</span>
       </button>
 
       <button
         type="button"
         id="nav-rex"
         onclick="switchPage('rex')"
-        class="btn-tactile py-2 px-1 rounded-2xl text-theme-muted font-semibold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
+        class="relative btn-tactile py-2 px-1 rounded-2xl text-theme-muted font-semibold transition cursor-pointer flex flex-col items-center justify-center gap-0.5"
       >
         <span class="text-base leading-none">🐉</span>
         <span class="text-[11px] leading-none">Rex</span>
+        <span id="rex-due-badge" class="hidden absolute top-1 right-4 bg-rose-500 text-white font-mono-num text-[9px] font-extrabold px-1.5 rounded-full shadow">!</span>
       </button>
 
       <button
@@ -979,7 +986,7 @@
       >
         <span class="text-base leading-none">🌿</span>
         <span class="text-[11px] leading-none">Piante</span>
-        <span id="plants-due-badge" class="hidden absolute top-1 right-4 bg-sky-400 text-slate-950 font-mono-num text-[9px] font-extrabold px-1.5 rounded-full shadow">0</span>
+        <span id="plants-due-badge" class="hidden absolute top-1 right-4 bg-rose-500 text-white font-mono-num text-[9px] font-extrabold px-1.5 rounded-full shadow">0</span>
       </button>
     </div>
   </nav>
@@ -1023,9 +1030,30 @@
     };
 
     // =========================================================================
-    // 1. REGISTRAZIONE SERVICE WORKER REALE (./sw.js) & INSTALLAZIONE PWA
+    // 1. APP BADGE (PUNTINO ROSSO SULL'ICONA HOME) & SERVICE WORKER PWA
     // =========================================================================
     let deferredInstallPrompt = null;
+
+    function updateHomeAppBadge(pendingCount) {
+      // Aggiorna il puntino rosso sull'icona nella Home del telefono (iOS PWA & Android)
+      try {
+        if ('setAppBadge' in navigator) {
+          if (pendingCount > 0) {
+            navigator.setAppBadge(pendingCount).catch(() => {});
+          } else if ('clearAppBadge' in navigator) {
+            navigator.clearAppBadge().catch(() => {});
+          }
+        }
+      } catch (e) {}
+
+      // Invia conteggio anche al Service Worker se attivo
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'UPDATE_BADGE',
+          count: pendingCount
+        });
+      }
+    }
 
     function checkStandaloneMode() {
       const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
@@ -1543,14 +1571,25 @@
     };
 
     window.enableBrowserNotifications = async function() {
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
       if (!("Notification" in window)) {
-        alert("Usa 'Scarica Sveglie (.ICS)' per salvare gli avvisi direttamente nel Calendario del telefono!");
+        if (isIOS && !isStandalone) {
+          document.getElementById('pwa-install-modal').classList.remove('hidden');
+        } else {
+          alert("Usa 'Scarica Sveglie (.ICS)' per salvare gli avvisi direttamente nel Calendario del telefono!");
+        }
         return;
       }
+
       const perm = await Notification.requestPermission();
       updateNotificationUI();
       if (perm === "granted") {
+        showToast("Notifiche & Puntino Rosso attivati ✓", "🔔");
         await window.sendIndividualNotifications(true);
+      } else if (perm === "denied") {
+        alert("Le notifiche risultano bloccate nelle impostazioni del telefono/browser. Vai su Impostazioni → Notifiche → ReptileCare e attivale.");
       }
     };
 
@@ -1564,16 +1603,18 @@
       const todayKey = new Date().getDay();
       let sentCount = 0;
 
+      // Notifiche dedicate nei giorni dei pasti di Jack e Rex
       state.reptiles.forEach((rep) => {
         const dayPlan = rep.schedule?.[todayKey];
         const hasFood = Boolean(dayPlan && dayPlan.food && dayPlan.food.trim());
+        const isFed = state.dailyLog.fedIds.includes(rep.id);
         const calcLabel = CALCIUM_TYPES[dayPlan?.supplement]?.label || 'Nessun calcio';
 
-        if (isManualTest || hasFood) {
+        if (hasFood && (!isFed || isManualTest)) {
           setTimeout(() => {
             dispatchSystemNotification(
-              `${rep.icon || '🦎'} ${rep.name} (${rep.reminderTime || '14:00'})`,
-              hasFood ? `🍽️ ${dayPlan.food} · 🦴 ${calcLabel}` : `💤 Giorno di digiuno · 💧 Controlla acqua`,
+              `${rep.icon || '🦎'} È il giorno del pasto di ${rep.name}!`,
+              `🍽️ ${dayPlan.food} · 🦴 ${calcLabel} (ore ${rep.reminderTime || '14:00'})`,
               `reptile_${rep.id}`
             );
           }, sentCount * 350);
@@ -1581,20 +1622,29 @@
         }
       });
 
+      // Notifiche per le piante da bagnare oggi
       state.plants.forEach((plant) => {
         const st = getPlantWaterStatus(plant);
-        if (isManualTest || st.isDueToday) {
+        if (st.isDueToday) {
           setTimeout(() => {
             const qtyPrefix = plant.qty > 1 ? `${plant.qty}× ` : '';
             dispatchSystemNotification(
-              `${plant.icon || '🌿'} ${qtyPrefix}${plant.name} (${plant.reminderTime || '14:00'})`,
-              `💧 Irrigazione (ogni ${plant.freqDays} gg) · Acqua: ${plant.waterType}`,
+              `${plant.icon || '🌿'} Bagna ${qtyPrefix}${plant.name}`,
+              `💧 Turno ogni ${plant.freqDays} gg · Acqua: ${plant.waterType}`,
               `plant_${plant.id}`
             );
           }, sentCount * 350);
           sentCount++;
         }
       });
+
+      if (isManualTest && sentCount === 0) {
+        dispatchSystemNotification(
+          `✅ Tutto completato per oggi!`,
+          `Nessun pasto o irrigazione rimasta in sospeso.`,
+          `all_done`
+        );
+      }
     };
 
     function getCustomTimeTimestamps(timeStr = "14:00") {
@@ -1722,7 +1772,7 @@
       const btn = document.getElementById('btn-enable-notif');
       if (!("Notification" in window) || !btn) return;
       if (Notification.permission === "granted") {
-        btn.textContent = "✓ PWA Attive";
+        btn.textContent = "✓ Attive";
         btn.className = "btn-tactile px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold cursor-pointer shrink-0";
       }
     }
@@ -1737,13 +1787,15 @@
       state.reptiles.forEach(rep => {
         const targetTime = rep.reminderTime || "14:00";
         const storageKey = `notified_rep_${rep.id}_${todayKey}_${targetTime}`;
-        if (currentHHMM === targetTime && !localStorage.getItem(storageKey)) {
+        const plan = rep.schedule?.[dayOfWeek];
+        const hasFood = Boolean(plan && plan.food && plan.food.trim());
+        const isFed = state.dailyLog.fedIds.includes(rep.id);
+
+        if (currentHHMM === targetTime && hasFood && !isFed && !localStorage.getItem(storageKey)) {
           localStorage.setItem(storageKey, "1");
-          const plan = rep.schedule?.[dayOfWeek];
-          const hasFood = Boolean(plan && plan.food && plan.food.trim());
           dispatchSystemNotification(
-            `${rep.icon} ${rep.name} (${targetTime})`,
-            hasFood ? `🍽️ ${plan.food} · ${CALCIUM_TYPES[plan.supplement]?.label || ''}` : `💧 Controlla acqua fresca`,
+            `${rep.icon} Pasto di ${rep.name} (${targetTime})`,
+            `🍽️ ${plan.food} · ${CALCIUM_TYPES[plan.supplement]?.label || ''}`,
             `rep_${rep.id}`
           );
         }
@@ -2169,9 +2221,9 @@
     }
 
     // =========================================================================
-    // 10. RENDERING GLOBALE
+    // 10. RENDERING GLOBALE & CALCOLO BADGE ROSSO DINAMICO
     // =========================================================================
-    function renderHomePage() {
+    function renderHomePage(pendingTotal) {
       const realTodayKey = new Date().getDay();
       const repsEatingToday = state.reptiles.filter(r => r.schedule?.[realTodayKey]?.food?.trim());
       const plantsDueOrWateredToday = state.plants.filter(p => {
@@ -2192,7 +2244,15 @@
       document.getElementById('progress-ring-circle').style.strokeDashoffset = offset;
       document.getElementById('progress-ring-text').textContent = `${pct}%`;
       document.getElementById('daily-progress-title').textContent =
-        pct === 100 ? "Tutto completato oggi!" : `${completedTasks} di ${totalTasks} attività completate`;
+        pendingTotal === 0 ? "Tutto completato oggi!" : `${completedTasks} di ${totalTasks} attività completate`;
+
+      const badgePill = document.getElementById('home-badge-pill');
+      if (pendingTotal > 0) {
+        badgePill.classList.remove('hidden');
+        badgePill.textContent = `${pendingTotal} da fare`;
+      } else {
+        badgePill.classList.add('hidden');
+      }
 
       const checklist = document.getElementById('home-today-checklist');
       const duePlants = state.plants.filter(p => getPlantWaterStatus(p).isDueToday);
@@ -2383,21 +2443,64 @@
 
     function renderAll() {
       const now = new Date();
+      const realTodayKey = now.getDay();
       const dateFormatted = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
       document.getElementById('today-date-subtitle').textContent =
         dateFormatted.charAt(0).toUpperCase() + dateFormatted.slice(1);
 
+      // Calcolo preciso di quante notifiche/attività restano da completare oggi
+      const pendingWater = state.dailyLog.waterDone ? 0 : 1;
+      const jackRep = state.reptiles.find(r => r.id === 'rep_jack');
+      const rexRep = state.reptiles.find(r => r.id === 'rep_rex');
+
+      const jackNeedsFoodToday = Boolean(jackRep?.schedule?.[realTodayKey]?.food?.trim()) && !state.dailyLog.fedIds.includes('rep_jack');
+      const rexNeedsFoodToday = Boolean(rexRep?.schedule?.[realTodayKey]?.food?.trim()) && !state.dailyLog.fedIds.includes('rep_rex');
+
       const duePlantsCount = state.plants.filter(p => getPlantWaterStatus(p).isDueToday).length;
-      const badge = document.getElementById('plants-due-badge');
-      if (duePlantsCount > 0) {
-        badge.classList.remove('hidden');
-        badge.textContent = duePlantsCount;
+      const pendingTotal = pendingWater + (jackNeedsFoodToday ? 1 : 0) + (rexNeedsFoodToday ? 1 : 0) + duePlantsCount;
+
+      // Aggiorna il puntino rosso sull'icona dell'app nella schermata Home del telefono
+      updateHomeAppBadge(pendingTotal);
+
+      // Aggiorna pallino rosso nell'header e nella barra inferiore
+      const headerDot = document.getElementById('header-pending-dot');
+      const homeBadge = document.getElementById('home-due-badge');
+      const jackBadge = document.getElementById('jack-due-badge');
+      const rexBadge = document.getElementById('rex-due-badge');
+      const plantsBadge = document.getElementById('plants-due-badge');
+
+      if (pendingTotal > 0) {
+        headerDot.classList.remove('hidden');
+        headerDot.textContent = pendingTotal;
+        homeBadge.classList.remove('hidden');
+        homeBadge.textContent = pendingTotal;
       } else {
-        badge.classList.add('hidden');
+        headerDot.classList.add('hidden');
+        homeBadge.classList.add('hidden');
+      }
+
+      const jackPlantDue = state.plants.some(p => ((p.terrarium || '').includes('Jack') || p.id === 'plant_palma_bambu') && getPlantWaterStatus(p).isDueToday);
+      if (jackNeedsFoodToday || jackPlantDue) {
+        jackBadge.classList.remove('hidden');
+      } else {
+        jackBadge.classList.add('hidden');
+      }
+
+      if (rexNeedsFoodToday) {
+        rexBadge.classList.remove('hidden');
+      } else {
+        rexBadge.classList.add('hidden');
+      }
+
+      if (duePlantsCount > 0) {
+        plantsBadge.classList.remove('hidden');
+        plantsBadge.textContent = duePlantsCount;
+      } else {
+        plantsBadge.classList.add('hidden');
       }
 
       updateNotificationUI();
-      renderHomePage();
+      renderHomePage(pendingTotal);
       renderJackPage();
       renderRexPage();
       renderPlantsPage();
